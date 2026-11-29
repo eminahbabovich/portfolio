@@ -374,12 +374,12 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku faze prvo napišem
 Prije instalacije provjeravam trenutnu dokumentaciju za Astro i `@astrojs/cloudflare`, jer se API-ji brzo mijenjaju.
 
 ### Faza 2: dizajn sistem i design spike (dani 2 i 3)
-- [ ] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
-- [ ] Početna bento stranica sa **pravim sadržajem** (statički podaci, bez API-ja još)
-- [ ] Animacija imena i ulazak kartica
-- [ ] Wow varijante A i B na stranici `/lab`
-- [ ] Screenshotovi desktop i mobitel, obje teme
-- [ ] Biram varijantu A ili B i šta mijenjati. Iteracije dok nisam zadovoljan.
+- [x] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
+- [x] Početna bento stranica sa **pravim sadržajem** (statički podaci, bez API-ja još)
+- [x] Animacija imena i ulazak kartica
+- [x] Wow varijante A i B na stranici `/lab`
+- [x] Screenshotovi desktop i mobitel, obje teme
+- [x] Biram varijantu A ili B i šta mijenjati. Iteracije dok nisam zadovoljan. Izabrao sam A (ploča); B (globus) je ostao u historiji, commit eb55747.
 - **Gotovo kad:** na screenshotovima i uživo na mobitelu mogu reći "to je to". `/lab` i neizabrana varijanta obrisani.
 
 Dizajn ide tačno po sekciji 3, a podaci iz `src/data`. Ako nešto iz sekcije 3 uživo izgleda generično, zapisujem bolje rješenje i mijenjam ga svjesno, ne usput.

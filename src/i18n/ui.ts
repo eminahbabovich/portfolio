@@ -4,7 +4,36 @@ export const defaultLocale: Locale = "en";
 
 const en = {
   "site.title": "Emin Ahbabović",
-  "home.hello": "Hello",
+  "a11y.skipToContent": "Skip to content",
+
+  "hero.role": "Software engineering student at PTF Zenica.",
+  "hero.intro":
+    "I build full-stack apps with React and Spring Boot, and I test the hard parts, like twenty people booking the same slot at once.",
+  "status.open": "Open to internships",
+
+  "action.downloadCv": "Download CV",
+  "action.askAboutMe": "Ask about me",
+
+  "project.live": "Live demo",
+  "project.code": "Code on GitHub",
+  "project.stack": "Built with",
+
+  "clock.title": "Local time",
+  "cv.title": "CV",
+  "cv.otherLanguage": "Bosnian version",
+
+  "ask.title": "Ask about my work",
+  "ask.hint": "An AI assistant answers from what I wrote about my projects.",
+  "ask.q1": "What did Emin build with Spring Boot?",
+  "ask.q2": "Is he available for an internship?",
+  "ask.q3": "What languages does he speak?",
+
+  "github.title": "GitHub",
+  "github.lead": "Code for SlotBook, RoomSplit and this site.",
+  "stack.title": "Stack",
+  "contact.title": "Contact",
+  "contact.lead": "The fastest way to reach me is email.",
+  "now.title": "Now",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -14,9 +43,41 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
   en,
   bs: {
     "site.title": "Emin Ahbabović",
-    "home.hello": "Zdravo",
+    "a11y.skipToContent": "Preskoči na sadržaj",
+
+    "hero.role": "Student softverskog inženjerstva na PTF-u u Zenici.",
+    "hero.intro":
+      "Pravim full-stack aplikacije u Reactu i Spring Bootu i testiram ono teže, recimo kad dvadeset ljudi u istoj sekundi uzima isti termin.",
+    "status.open": "Otvoren za praksu",
+
+    "action.downloadCv": "Preuzmi CV",
+    "action.askAboutMe": "Pitaj o meni",
+
+    "project.live": "Demo uživo",
+    "project.code": "Kod na GitHubu",
+    "project.stack": "Napravljeno sa",
+
+    "clock.title": "Lokalno vrijeme",
+    "cv.title": "CV",
+    "cv.otherLanguage": "Verzija na engleskom",
+
+    "ask.title": "Pitaj o mom radu",
+    "ask.hint":
+      "AI asistent odgovara na osnovu onoga što sam napisao o svojim projektima.",
+    "ask.q1": "Šta je Emin napravio u Spring Bootu?",
+    "ask.q2": "Je li slobodan za praksu?",
+    "ask.q3": "Koje jezike govori?",
+
+    "github.title": "GitHub",
+    "github.lead": "Kod za SlotBook, RoomSplit i ovaj sajt.",
+    "stack.title": "Tehnologije",
+    "contact.title": "Kontakt",
+    "contact.lead": "Najbrže ćeš me dobiti mailom.",
+    "now.title": "Trenutno",
   },
 };
+
+export type { UiKey };
 
 export function t(locale: Locale, key: UiKey): string {
   return ui[locale][key];

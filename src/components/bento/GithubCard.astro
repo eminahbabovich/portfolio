@@ -1,0 +1,24 @@
+---
+import Widget from "../ui/Widget.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { profile } from "../../data/profile";
+import { links } from "../../data/links";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+// The contribution heatmap and latest commit come from /api/github in phase 5.
+---
+
+<Widget title={t(locale, "github.title")} id="github-title" class={className}>
+  <p class="text-15 text-muted">{t(locale, "github.lead")}</p>
+  <a
+    href={links.github}
+    class="mt-auto w-fit text-22 font-bold wdth-112 underline decoration-line underline-offset-4 hover:decoration-text"
+  >
+    @{profile.githubUser}
+  </a>
+</Widget>

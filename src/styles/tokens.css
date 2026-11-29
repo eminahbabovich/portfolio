@@ -1,0 +1,77 @@
+/*
+ * Design tokens ("tempered steel"). Tailwind utilities read these variables, so
+ * switching data-theme on <html> re-themes the whole page without new classes.
+ * Light values live in @theme; dark values override them below.
+ */
+@theme {
+  /* Drop Tailwind's default palette, type scale, radii and shadows: tokens only. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  --color-bg: #e9ecef;
+  --color-surface: #f7f8f9;
+  --color-surface-2: #dde2e7;
+  --color-line: #c9d0d7;
+  --color-text: #171c23;
+  --color-muted: #56616d;
+  --color-accent: #ffb627;
+  --color-accent-ink: #171c23;
+  --color-focus: #171c23;
+
+  /* Temper colors: only for the sheen on the wow card. */
+  --color-temper-straw: #e9c46a;
+  --color-temper-bronze: #b87333;
+  --color-temper-purple: #6b4c9a;
+  --color-temper-blue: #2f6fd6;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+
+  --text-13: 0.8125rem;
+  --text-15: 0.9375rem;
+  --text-17: 1.0625rem;
+  --text-22: 1.375rem;
+  --text-30: 1.875rem;
+  --text-40: 2.5rem;
+  --text-53: 3.3125rem;
+  --text-display: clamp(3.5rem, 9vw, 7.5rem);
+  --text-display--line-height: 0.92;
+
+  --radius-widget: 12px;
+  --radius-card: 20px;
+
+  --container-page: 1240px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #171c23;
+    --color-surface: #1f262f;
+    --color-surface-2: #27303b;
+    --color-line: #34404d;
+    --color-text: #eef1f4;
+    --color-muted: #a7b1bc;
+    --color-focus: #ffb627;
+  }
+
+  /* Without JS the inline theme script never runs; follow the system setting instead. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --color-bg: #171c23;
+      --color-surface: #1f262f;
+      --color-surface-2: #27303b;
+      --color-line: #34404d;
+      --color-text: #eef1f4;
+      --color-muted: #a7b1bc;
+      --color-focus: #ffb627;
+    }
+  }
+}
