@@ -11,3 +11,85 @@ export function localeStaticPaths() {
 export interface LocaleProps {
   locale: Locale;
 }
+
+/** Prefix a site path for a locale and end it with a slash, the form the asset server serves without a redirect. */
+export function localizePath(locale: Locale, path: string): string {
+  const clean = `/${path.replace(/^\/+|\/+$/g, "")}`;
+  const prefixed =
+    locale === defaultLocale
+      ? clean
+      : `/${locale}${clean === "/" ? "" : clean}`;
+  return prefixed === "/" ? prefixed : `${prefixed}/`;
+}
+
+// Month names by hand: pages are prerendered in workerd, whose ICU has no Bosnian data.
+const months: Record<Locale, readonly string[]> = {
+  en: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ],
+  // Genitive, as in "10. novembra 2026."
+  bs: [
+    "januara",
+    "februara",
+    "marta",
+    "aprila",
+    "maja",
+    "juna",
+    "jula",
+    "augusta",
+    "septembra",
+    "oktobra",
+    "novembra",
+    "decembra",
+  ],
+};
+
+interface DateParts {
+  day: number;
+  month: string;
+  year: number;
+}
+
+function parts(locale: Locale, date: Date): DateParts {
+  return {
+    day: date.getUTCDate(),
+    month: months[locale][date.getUTCMonth()] ?? "",
+    year: date.getUTCFullYear(),
+  };
+}
+
+/** A date range for the case study meta row: "10–28 November 2026" or "10–28. novembra 2026." */
+export function formatDateRange(
+  locale: Locale,
+  start: Date,
+  end: Date,
+): string {
+  const a = parts(locale, start);
+  const b = parts(locale, end);
+  const sameYear = a.year === b.year;
+  const sameMonth = sameYear && a.month === b.month;
+
+  if (locale === "bs") {
+    if (sameMonth) return `${a.day}–${b.day}. ${b.month} ${b.year}.`;
+    const from = sameYear
+      ? `${a.day}. ${a.month}`
+      : `${a.day}. ${a.month} ${a.year}.`;
+    return `${from} – ${b.day}. ${b.month} ${b.year}.`;
+  }
+  if (sameMonth) return `${a.day}–${b.day} ${b.month} ${b.year}`;
+  const from = sameYear
+    ? `${a.day} ${a.month}`
+    : `${a.day} ${a.month} ${a.year}`;
+  return `${from} – ${b.day} ${b.month} ${b.year}`;
+}

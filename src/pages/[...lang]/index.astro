@@ -10,11 +10,13 @@ import ContactCard from "../../components/bento/ContactCard.astro";
 import ClockCard from "../../components/bento/ClockCard.astro";
 import NowCard from "../../components/bento/NowCard.astro";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
-import { projects } from "../../data/projects";
+import { getProject } from "../../lib/projects";
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
+const slotbook = await getProject(locale, "slotbook");
+const roomsplit = await getProject(locale, "roomsplit");
 
 // TODO(emin): the CV is written together in phase 3 and the PDFs go to public/cv/; until then these links 404.
 const cv = {
@@ -48,7 +50,7 @@ const otherCvHref = locale === "en" ? cv.bs : cv.en;
   -->
   <main
     id="main"
-    class="bento mx-auto grid max-w-page grid-cols-1 gap-3 px-4 py-4 sm:py-6 md:grid-cols-6 md:px-6 lg:grid-cols-12 lg:auto-rows-[minmax(10.5rem,auto)] lg:py-10"
+    class="bento mx-auto grid max-w-page grid-cols-1 gap-3 px-4 pt-2 pb-4 sm:pb-6 md:grid-cols-6 md:px-6 lg:grid-cols-12 lg:auto-rows-[minmax(10.5rem,auto)] lg:pt-4 lg:pb-10"
   >
     <HeroPlate
       locale={locale}
@@ -62,13 +64,13 @@ const otherCvHref = locale === "en" ? cv.bs : cv.en;
     />
     <ProjectCard
       locale={locale}
-      project={projects.slotbook}
+      project={slotbook}
       tall
       class="md:col-span-3 md:row-span-2 lg:col-span-4 lg:col-start-7 lg:row-span-2 lg:row-start-1"
     />
     <ProjectCard
       locale={locale}
-      project={projects.roomsplit}
+      project={roomsplit}
       class="md:col-span-3 lg:col-span-4 lg:col-start-9 lg:row-start-3"
     />
     <CvCard

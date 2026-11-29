@@ -387,7 +387,7 @@ Dizajn ide tačno po sekciji 3, a podaci iz `src/data`. Ako nešto iz sekcije 3 
 Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitelu", "SlotBook kartica izgleda prazno". "Nije to to" ne pomaže.
 
 ### Faza 3: stranice, sadržaj, domena → MVP (dani 4 do 6)
-- [ ] Content collections (projects, notes, ai) sa Zod shemama
+- [x] Content collections (projects, notes, ai) sa Zod shemama
 - [ ] `/projects` i case study SlotBook i RoomSplit (moj tekst)
 - [ ] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
 - [ ] Copy email + toast

@@ -14,9 +14,22 @@ const en = {
   "action.downloadCv": "Download CV",
   "action.askAboutMe": "Ask about me",
 
+  "nav.label": "Main",
+  "nav.home": "Home",
+  "nav.projects": "Projects",
+
+  "projects.title": "Projects",
+  "projects.lead": "What I built, how it works and what was hard about it.",
+
+  "project.caseStudy": "Case study",
   "project.live": "Live demo",
   "project.code": "Code on GitHub",
   "project.stack": "Built with",
+  "case.role": "Role",
+  "case.period": "Built",
+  "case.commits": "Commits",
+  "case.architecture": "How a request travels",
+  "case.allProjects": "All projects",
 
   "clock.title": "Local time",
   "cv.title": "CV",
@@ -53,9 +66,22 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "action.downloadCv": "Preuzmi CV",
     "action.askAboutMe": "Pitaj o meni",
 
+    "nav.label": "Glavna navigacija",
+    "nav.home": "Početna",
+    "nav.projects": "Projekti",
+
+    "projects.title": "Projekti",
+    "projects.lead": "Šta sam napravio, kako radi i šta je bilo najteže.",
+
+    "project.caseStudy": "Detalji projekta",
     "project.live": "Demo uživo",
     "project.code": "Kod na GitHubu",
     "project.stack": "Napravljeno sa",
+    "case.role": "Uloga",
+    "case.period": "Rađeno",
+    "case.commits": "Commitova",
+    "case.architecture": "Put jednog zahtjeva",
+    "case.allProjects": "Svi projekti",
 
     "clock.title": "Lokalno vrijeme",
     "cv.title": "CV",
