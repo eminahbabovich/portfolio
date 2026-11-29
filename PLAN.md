@@ -368,7 +368,7 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku faze prvo napišem
 - [x] `wrangler.jsonc` (za sad samo assets), i18n konfiguracija, prazna BaseLayout
 - [x] ESLint + Prettier, Vitest, Playwright, `npm run shots`
 - [x] GitHub Actions (lint, check, test, build)
-- [ ] Workers Builds povezan s repoom (podešavanje u Cloudflare dashboardu)
+- [x] Workers Builds povezan s repoom (podešavanje u Cloudflare dashboardu)
 - **Gotovo kad:** "Hello" stranica radi na `*.workers.dev`, CI je zelen, `npm run dev` radi lokalno.
 
 Prije instalacije provjeravam trenutnu dokumentaciju za Astro i `@astrojs/cloudflare`, jer se API-ji brzo mijenjaju.
