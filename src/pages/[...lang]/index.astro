@@ -16,7 +16,7 @@ export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
 
-// TODO(emin): PDFs go to public/cv/ (phase 3); until then these links 404.
+// TODO(emin): the CV is written together in phase 3 and the PDFs go to public/cv/; until then these links 404.
 const cv = {
   en: "/cv/emin-ahbabovic-cv-en.pdf",
   bs: "/cv/emin-ahbabovic-cv-bs.pdf",
@@ -26,13 +26,29 @@ const otherCvHref = locale === "en" ? cv.bs : cv.en;
 ---
 
 <BaseLayout locale={locale}>
+  <Fragment slot="head">
+    <!-- The intro plays once per session and never with reduced motion. Without JS nothing is hidden. -->
+    <script is:inline>
+      try {
+        if (
+          !sessionStorage.getItem("intro-played") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.intro = "";
+          sessionStorage.setItem("intro-played", "1");
+        }
+      } catch {
+        // Storage blocked: skip the intro rather than replay it on every visit.
+      }
+    </script>
+  </Fragment>
   <!--
     Source order is the phone order from the plan. Tablet uses 6 columns with auto placement;
     desktop places every card explicitly on the 12-column grid.
   -->
   <main
     id="main"
-    class="mx-auto grid max-w-page grid-cols-1 gap-3 px-4 py-4 sm:py-6 md:grid-cols-6 md:px-6 lg:grid-cols-12 lg:auto-rows-[minmax(10.5rem,auto)] lg:py-10"
+    class="bento mx-auto grid max-w-page grid-cols-1 gap-3 px-4 py-4 sm:py-6 md:grid-cols-6 md:px-6 lg:grid-cols-12 lg:auto-rows-[minmax(10.5rem,auto)] lg:py-10"
   >
     <HeroPlate
       locale={locale}
@@ -82,3 +98,88 @@ const otherCvHref = locale === "en" ? cv.bs : cv.en;
     />
   </main>
 </BaseLayout>
+
+<style is:global>
+  /* Intro: the name rolls from narrow to wide like steel through rollers, then the cards
+     appear one after another (opacity only). The hero itself never fades, it is the LCP. */
+  @keyframes roll-name {
+    from {
+      font-variation-settings: "wdth" 75;
+    }
+    to {
+      font-variation-settings: "wdth" 125;
+    }
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  :root[data-intro] .hero-name > span {
+    animation: roll-name 900ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+
+  :root[data-intro] .bento > :not(:first-child) {
+    animation: card-in 450ms ease-out both;
+    animation-delay: calc(500ms + var(--stagger, 0) * 70ms);
+  }
+
+  /* Phone and tablet: source order. */
+  .bento > :nth-child(3) {
+    --stagger: 1;
+  }
+  .bento > :nth-child(4) {
+    --stagger: 2;
+  }
+  .bento > :nth-child(5) {
+    --stagger: 3;
+  }
+  .bento > :nth-child(6) {
+    --stagger: 4;
+  }
+  .bento > :nth-child(7) {
+    --stagger: 5;
+  }
+  .bento > :nth-child(8) {
+    --stagger: 6;
+  }
+  .bento > :nth-child(9) {
+    --stagger: 7;
+  }
+  .bento > :nth-child(10) {
+    --stagger: 8;
+  }
+
+  /* Desktop: reading order of the 12-column layout. */
+  @media (min-width: 64rem) {
+    .bento > :nth-child(3) {
+      --stagger: 0;
+    }
+    .bento > :nth-child(9) {
+      --stagger: 1;
+    }
+    .bento > :nth-child(5) {
+      --stagger: 2;
+    }
+    .bento > :nth-child(2) {
+      --stagger: 3;
+    }
+    .bento > :nth-child(6) {
+      --stagger: 4;
+    }
+    .bento > :nth-child(4) {
+      --stagger: 5;
+    }
+    .bento > :nth-child(7) {
+      --stagger: 6;
+    }
+    .bento > :nth-child(8) {
+      --stagger: 7;
+    }
+    .bento > :nth-child(10) {
+      --stagger: 8;
+    }
+  }
+</style>

@@ -6,9 +6,9 @@ const en = {
   "site.title": "Emin Ahbabović",
   "a11y.skipToContent": "Skip to content",
 
-  // TODO(emin): hero copy is the working draft from the plan; rewrite it in your own words.
   "hero.role": "Software engineering student at PTF Zenica.",
-  "hero.intro": "I build full-stack web apps with React and Spring Boot.",
+  "hero.intro":
+    "I build full-stack apps with React and Spring Boot, and I test the hard parts, like twenty people booking the same slot at once.",
   "status.open": "Open to internships",
 
   "action.downloadCv": "Download CV",
@@ -29,7 +29,7 @@ const en = {
   "ask.q3": "What languages does he speak?",
 
   "github.title": "GitHub",
-  "github.activity": "Contribution activity",
+  "github.lead": "Code for SlotBook, RoomSplit and this site.",
   "stack.title": "Stack",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
@@ -46,7 +46,8 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "a11y.skipToContent": "Preskoči na sadržaj",
 
     "hero.role": "Student softverskog inženjerstva na PTF-u u Zenici.",
-    "hero.intro": "Pravim full-stack web aplikacije u Reactu i Spring Bootu.",
+    "hero.intro":
+      "Pravim full-stack aplikacije u Reactu i Spring Bootu i testiram ono teže, recimo kad dvadeset ljudi u istoj sekundi uzima isti termin.",
     "status.open": "Otvoren za praksu",
 
     "action.downloadCv": "Preuzmi CV",
@@ -68,7 +69,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "ask.q3": "Koje jezike govori?",
 
     "github.title": "GitHub",
-    "github.activity": "Aktivnost na GitHubu",
+    "github.lead": "Kod za SlotBook, RoomSplit i ovaj sajt.",
     "stack.title": "Tehnologije",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",

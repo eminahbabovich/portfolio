@@ -10,25 +10,15 @@ interface Props {
 }
 
 const { locale, class: className } = Astro.props;
-// Real contribution data comes from /api/github in phase 5; until then the grid is an empty frame.
-const weeks = 20;
-const days = 7;
+// The contribution heatmap and latest commit come from /api/github in phase 5.
 ---
 
 <Widget title={t(locale, "github.title")} id="github-title" class={className}>
+  <p class="text-15 text-muted">{t(locale, "github.lead")}</p>
   <a
     href={links.github}
-    class="w-fit text-22 font-bold wdth-112 underline decoration-line underline-offset-4 hover:decoration-text"
+    class="mt-auto w-fit text-22 font-bold wdth-112 underline decoration-line underline-offset-4 hover:decoration-text"
   >
     @{profile.githubUser}
   </a>
-  <div
-    class="mt-auto grid grid-flow-col grid-rows-7 gap-[3px]"
-    style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`}
-    aria-hidden="true"
-  >
-    {Array.from({ length: weeks * days }, () => (
-      <span class="aspect-square rounded-[2px] bg-surface-2" />
-    ))}
-  </div>
 </Widget>

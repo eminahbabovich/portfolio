@@ -1,0 +1,26 @@
+---
+// Temporary design spike for phase 2: both wow variants side by side. Deleted once one is chosen.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroPlate from "../components/bento/HeroPlate.astro";
+import GlobeCard from "../components/bento/GlobeCard.astro";
+import ClockCard from "../components/bento/ClockCard.astro";
+---
+
+<BaseLayout locale="en" title="Lab: wow variants">
+  <meta slot="head" name="robots" content="noindex" />
+  <main
+    id="main"
+    class="mx-auto grid max-w-page grid-cols-1 gap-3 px-4 py-10 lg:grid-cols-12"
+  >
+    <h2 class="text-30 lg:col-span-12">A) Plate: tilt and temper sheen</h2>
+    <HeroPlate
+      locale="en"
+      cvHref="#"
+      wow
+      class="lg:col-span-6 lg:min-h-[22rem]"
+    />
+    <h2 class="pt-10 text-30 lg:col-span-12">B) Globe: location card</h2>
+    <GlobeCard locale="en" class="lg:col-span-2 lg:min-h-[22rem]" />
+    <ClockCard locale="en" class="lg:col-span-2" />
+  </main>
+</BaseLayout>

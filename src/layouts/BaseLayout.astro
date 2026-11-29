@@ -35,6 +35,7 @@ const { locale, title = t(locale, "site.title") } = Astro.props;
       })();
     </script>
     <Font cssVariable="--font-mona" preload={[{ subset: "latin" }]} />
+    <slot name="head" />
   </head>
   <body>
     <a

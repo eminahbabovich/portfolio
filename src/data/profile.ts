@@ -3,6 +3,5 @@ export const profile = {
   city: "Zenica",
   timeZone: "Europe/Sarajevo",
   githubUser: "eminahbabovich",
-  // TODO(emin): address goes live with Email Routing in phase 3.
-  email: "hello@eminahbabovic.com",
+  email: "ahbabovicemin2005@gmail.com",
 } as const;

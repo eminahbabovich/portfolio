@@ -2,7 +2,6 @@ import { profile } from "./profile";
 
 export const links = {
   github: `https://github.com/${profile.githubUser}`,
-  // TODO(emin): LinkedIn profile URL.
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/emin-ahbabovic/" as string | null,
   email: `mailto:${profile.email}`,
 } as const;
