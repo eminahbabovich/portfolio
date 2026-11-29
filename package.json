@@ -17,7 +17,8 @@
     "test:e2e": "playwright test --project=e2e",
     "shots": "playwright test --project=shots",
     "deploy": "npm run build && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "postinstall": "node scripts/workers-ci-build.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.9",
