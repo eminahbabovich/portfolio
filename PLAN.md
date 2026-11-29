@@ -375,7 +375,7 @@ Prije instalacije provjeravam trenutnu dokumentaciju za Astro i `@astrojs/cloudf
 
 ### Faza 2: dizajn sistem i design spike (dani 2 i 3)
 - [x] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
-- [ ] Početna bento stranica sa **pravim sadržajem** (statički podaci, bez API-ja još)
+- [x] Početna bento stranica sa **pravim sadržajem** (statički podaci, bez API-ja još)
 - [ ] Animacija imena i ulazak kartica
 - [ ] Wow varijante A i B na stranici `/lab`
 - [ ] Screenshotovi desktop i mobitel, obje teme

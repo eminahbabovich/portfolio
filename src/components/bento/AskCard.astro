@@ -1,0 +1,26 @@
+---
+import Widget from "../ui/Widget.astro";
+import { t, type Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+// The input and chat panel arrive in phase 6; until then the card shows example questions only.
+const questions = [
+  t(locale, "ask.q1"),
+  t(locale, "ask.q2"),
+  t(locale, "ask.q3"),
+];
+---
+
+<Widget title={t(locale, "ask.title")} id="ask-title" class={className}>
+  <p class="text-15 text-muted">{t(locale, "ask.hint")}</p>
+  <ul class="mt-auto flex flex-col gap-2 text-15">
+    {questions.map((question) => (
+      <li class="rounded-widget bg-surface-2 px-3 py-2">{question}</li>
+    ))}
+  </ul>
+</Widget>

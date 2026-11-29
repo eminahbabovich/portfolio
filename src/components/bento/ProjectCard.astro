@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { t, type Locale } from "../../i18n/ui";
+import type { Project } from "../../data/projects";
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** Taller image area for the large SlotBook card. */
+  tall?: boolean;
+  class?: string;
+}
+
+const { locale, project, tall = false, class: className } = Astro.props;
+const titleId = `project-${project.slug}`;
+const linkClass =
+  "underline decoration-line underline-offset-4 hover:decoration-text";
+---
+
+<article
+  aria-labelledby={titleId}
+  class:list={[
+    "group flex flex-col overflow-hidden rounded-card bg-surface",
+    className,
+  ]}
+>
+  <div
+    class:list={[
+      "relative overflow-hidden bg-surface-2",
+      tall
+        ? "aspect-[16/10] lg:aspect-auto lg:min-h-64 lg:flex-1"
+        : "aspect-[16/7]",
+    ]}
+  >
+    <Image
+      src={project.image}
+      alt={project.imageAlt[locale]}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+    />
+  </div>
+  <div class="flex flex-col gap-3 p-5 sm:p-6">
+    <h2 id={titleId} class="text-30 wdth-112">
+      {project.name}
+    </h2>
+    <p class="max-w-[52ch] text-muted">{project.summary[locale]}</p>
+    <p class="sr-only">{t(locale, "project.stack")}</p>
+    <ul class="flex flex-wrap gap-2 text-13">
+      {project.stack.map((item) => (
+        <li class="rounded-full bg-surface-2 px-3 py-1">{item}</li>
+      ))}
+    </ul>
+    <div class="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-15 font-semibold">
+      <a href={project.live} class={linkClass}>
+        {t(locale, "project.live")}
+      </a>
+      <a href={project.repo} class={linkClass}>
+        {t(locale, "project.code")}
+      </a>
+    </div>
+  </div>
+</article>

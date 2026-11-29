@@ -14,8 +14,8 @@ describe("ui strings", () => {
   });
 
   it("returns the string for the requested locale", () => {
-    expect(t("en", "home.hello")).toBe("Hello");
-    expect(t("bs", "home.hello")).toBe("Zdravo");
+    expect(t("en", "status.open")).toBe("Open to internships");
+    expect(t("bs", "status.open")).toBe("Otvoren za praksu");
   });
 });
 

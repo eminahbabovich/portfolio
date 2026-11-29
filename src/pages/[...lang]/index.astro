@@ -1,17 +1,84 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { t } from "../../i18n/ui";
+import HeroPlate from "../../components/bento/HeroPlate.astro";
+import ProjectCard from "../../components/bento/ProjectCard.astro";
+import AskCard from "../../components/bento/AskCard.astro";
+import CvCard from "../../components/bento/CvCard.astro";
+import GithubCard from "../../components/bento/GithubCard.astro";
+import StackCard from "../../components/bento/StackCard.astro";
+import ContactCard from "../../components/bento/ContactCard.astro";
+import ClockCard from "../../components/bento/ClockCard.astro";
+import NowCard from "../../components/bento/NowCard.astro";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
+import { projects } from "../../data/projects";
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
+
+// TODO(emin): PDFs go to public/cv/ (phase 3); until then these links 404.
+const cv = {
+  en: "/cv/emin-ahbabovic-cv-en.pdf",
+  bs: "/cv/emin-ahbabovic-cv-bs.pdf",
+};
+const cvHref = cv[locale];
+const otherCvHref = locale === "en" ? cv.bs : cv.en;
 ---
 
 <BaseLayout locale={locale}>
-  <main id="main" class="mx-auto max-w-page px-4 py-16">
-    <h1 class="text-display font-extrabold tracking-tight wdth-125">
-      {t(locale, "home.hello")}
-    </h1>
+  <!--
+    Source order is the phone order from the plan. Tablet uses 6 columns with auto placement;
+    desktop places every card explicitly on the 12-column grid.
+  -->
+  <main
+    id="main"
+    class="mx-auto grid max-w-page grid-cols-1 gap-3 px-4 py-4 sm:py-6 md:grid-cols-6 md:px-6 lg:grid-cols-12 lg:auto-rows-[minmax(10.5rem,auto)] lg:py-10"
+  >
+    <HeroPlate
+      locale={locale}
+      cvHref={cvHref}
+      class="md:col-span-6 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1"
+    />
+    <AskCard
+      locale={locale}
+      class="md:col-span-3 lg:col-span-4 lg:col-start-1 lg:row-start-3"
+    />
+    <ProjectCard
+      locale={locale}
+      project={projects.slotbook}
+      tall
+      class="md:col-span-3 md:row-span-2 lg:col-span-4 lg:col-start-7 lg:row-span-2 lg:row-start-1"
+    />
+    <ProjectCard
+      locale={locale}
+      project={projects.roomsplit}
+      class="md:col-span-3 lg:col-span-4 lg:col-start-9 lg:row-start-3"
+    />
+    <CvCard
+      locale={locale}
+      cvHref={cvHref}
+      otherCvHref={otherCvHref}
+      class="md:col-span-3 lg:col-span-2 lg:col-start-11 lg:row-start-2"
+    />
+    <GithubCard
+      locale={locale}
+      class="md:col-span-3 lg:col-span-4 lg:col-start-5 lg:row-start-3"
+    />
+    <StackCard
+      locale={locale}
+      class="md:col-span-6 lg:col-span-5 lg:col-start-1 lg:row-start-4"
+    />
+    <ContactCard
+      locale={locale}
+      class="md:col-span-6 lg:col-span-4 lg:col-start-6 lg:row-start-4"
+    />
+    <ClockCard
+      locale={locale}
+      class="md:col-span-3 lg:col-span-2 lg:col-start-11 lg:row-start-1"
+    />
+    <NowCard
+      locale={locale}
+      class="md:col-span-3 lg:col-span-3 lg:col-start-10 lg:row-start-4"
+    />
   </main>
 </BaseLayout>
