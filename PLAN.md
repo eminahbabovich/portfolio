@@ -25,10 +25,10 @@ Ova tabela ti treba i za intervju: kad te pitaju "zašto Astro?", imaš odgovor.
 
 | Tema | Izbor | Zašto |
 |---|---|---|
-| Framework | **Astro 6** + React 19 "islands" + TypeScript (strict) | Stranice su statički HTML (brzo, dobar SEO), a React se učitava samo za interaktivne dijelove (paleta, terminal, chat, widgeti). Astro je od 2026. dio Cloudflarea i Astro 6 dev server radi na istom runtimeu kao produkcija. |
+| Framework | **Astro 7** + React 19 "islands" + TypeScript (strict) | Stranice su statički HTML (brzo, dobar SEO), a React se učitava samo za interaktivne dijelove (paleta, terminal, chat, widgeti). Astro je od 2026. dio Cloudflarea i od Astro 6 dev server radi na istom runtimeu kao produkcija. |
 | Stil | Tailwind CSS v4 + CSS varijable (dizajn tokeni) | Brzo se radi, tokeni drže dizajn dosljednim u obje teme. |
 | Animacije | CSS + Motion samo gdje stvarno treba | Manje JS-a, bolje performanse na mobitelu. |
-| Hosting | **Cloudflare Workers** (static assets) preko `@astrojs/cloudflare` v13 | Cloudflare za nove projekte preporučuje Workers umjesto Pages. Domena, DNS, hosting, AI i zaštita su na jednom mjestu. |
+| Hosting | **Cloudflare Workers** (static assets) preko `@astrojs/cloudflare` v14 | Cloudflare za nove projekte preporučuje Workers umjesto Pages. Domena, DNS, hosting, AI i zaštita su na jednom mjestu. |
 | Deploy | Workers Builds (push na `main` → automatski deploy) | Nema ručnog deploya; grane dobiju preview URL. |
 | AI | Workers AI (binding `AI`) | Besplatno 10.000 "neurona" dnevno, bez API ključa, bez kartice. |
 | Slanje maila iz forme | **Resend** (free: 100 mailova dnevno) | Cloudflareov Email Sending traži Workers Paid ($5/mj), Resend je besplatan za ovoliki saobraćaj. |
@@ -366,15 +366,15 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku svake faze Claude 
 - [ ] Node 22 ili noviji (`node -v`)
 
 ### Faza 1: setup i prvi deploy (dan 1)
-- [ ] Astro 6 + React + TypeScript strict + Tailwind v4 + `@astrojs/cloudflare`
-- [ ] `wrangler.jsonc` (za sad samo assets), i18n konfiguracija, prazna BaseLayout
+- [x] Astro 7 + React + TypeScript strict + Tailwind v4 + `@astrojs/cloudflare`
+- [x] `wrangler.jsonc` (za sad samo assets), i18n konfiguracija, prazna BaseLayout
 - [ ] ESLint + Prettier, Vitest, Playwright, `npm run shots`
 - [ ] GitHub Actions (lint, check, test, build)
 - [ ] Workers Builds povezan s repoom (ti klikćeš u dashboardu, Claude Code ti kaže šta)
 - **Gotovo kad:** "Hello" stranica radi na `*.workers.dev`, CI je zelen, `npm run dev` radi lokalno.
 
 > **Prompt za Claude Code:**
-> Pročitaj CLAUDE.md i PLAN.md, pa radimo Fazu 1. Napravi granu `phase-1-setup`. Prvo mi u plan modu predloži tačne korake i pakete s verzijama (provjeri trenutnu Astro 6 i @astrojs/cloudflare dokumentaciju, ne oslanjaj se na staro znanje). Kad odobrim, uradi, pokreni sve provjere i reci mi šta trebam kliknuti u Cloudflare dashboardu za Workers Builds.
+> Pročitaj CLAUDE.md i PLAN.md, pa radimo Fazu 1. Napravi granu `phase-1-setup`. Prvo mi u plan modu predloži tačne korake i pakete s verzijama (provjeri trenutnu Astro 7 i @astrojs/cloudflare dokumentaciju, ne oslanjaj se na staro znanje). Kad odobrim, uradi, pokreni sve provjere i reci mi šta trebam kliknuti u Cloudflare dashboardu za Workers Builds.
 
 ### Faza 2: dizajn sistem i design spike (dani 2 i 3)
 - [ ] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
@@ -422,7 +422,7 @@ Savjet za feedback: šalji screenshot i budi konkretan ("ime je preveliko na mob
 - **Gotovo kad:** GitHub kartica prikazuje prave podatke i preživi kad GitHub ne odgovara, poruka iz forme stigne na tvoj Gmail i Reply ide posjetiocu.
 
 > **Prompt za Claude Code:**
-> Faza 5 iz PLAN.md, grana `phase-5-live-data`. Bindings i secrets po sekciji 6. Za pristup bindinzima koristi `import { env } from "cloudflare:workers"` (Astro 6). Reci mi tačno koje secrets trebam postaviti i kojom komandom.
+> Faza 5 iz PLAN.md, grana `phase-5-live-data`. Bindings i secrets po sekciji 6. Za pristup bindinzima koristi `import { env } from "cloudflare:workers"` (Astro 7). Reci mi tačno koje secrets trebam postaviti i kojom komandom.
 
 ### Faza 6: AI asistent (dani 11 do 13)
 - [ ] `knowledge.md` (ti pišeš, Claude Code pomaže formatirati)
