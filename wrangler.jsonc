@@ -5,5 +5,7 @@
   "observability": {
     "enabled": true,
   },
+  // Workers Builds runs `wrangler preview` for non-production branches, which requires this block.
+  "previews": {},
   // Bindings (AI, KV, ratelimits, vars) are added in later phases.
 }
