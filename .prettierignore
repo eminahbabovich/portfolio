@@ -8,6 +8,6 @@ playwright-report/
 test-results/
 shots/
 
-# hand-written project docs
-CLAUDE.md
+
+# hand-written project plan
 PLAN.md
