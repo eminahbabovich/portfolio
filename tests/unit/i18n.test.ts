@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { defaultLocale, locales, t, ui } from "../../src/i18n/ui";
 import {
   formatDateRange,
+  formatMonthYear,
   localeStaticPaths,
   localizePath,
 } from "../../src/i18n/utils";
@@ -18,8 +19,8 @@ describe("ui strings", () => {
   });
 
   it("returns the string for the requested locale", () => {
-    expect(t("en", "status.open")).toBe("Open to internships");
-    expect(t("bs", "status.open")).toBe("Otvoren za praksu");
+    expect(t("en", "status.open")).toBe("Open to internships and junior roles");
+    expect(t("bs", "status.open")).toBe("Otvoren za praksu i junior poziciju");
   });
 });
 
@@ -78,5 +79,13 @@ describe("formatDateRange", () => {
     expect(
       formatDateRange("bs", new Date("2026-12-20"), new Date("2027-01-05")),
     ).toBe("20. decembra 2026. – 5. januara 2027.");
+  });
+});
+
+describe("formatMonthYear", () => {
+  it("uses the nominative month in Bosnian", () => {
+    const date = new Date("2026-11-29");
+    expect(formatMonthYear("en", date)).toBe("November 2026");
+    expect(formatMonthYear("bs", date)).toBe("novembar 2026.");
   });
 });

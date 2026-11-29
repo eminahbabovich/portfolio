@@ -5,6 +5,9 @@ const pages = [
   { name: "home", path: "/" },
   { name: "projects", path: "/projects/" },
   { name: "slotbook", path: "/projects/slotbook/" },
+  { name: "about", path: "/about/" },
+  { name: "cv", path: "/bs/cv/" },
+  { name: "404", path: "/missing/" },
 ] as const;
 const viewports = [
   { name: "1440", width: 1440, height: 900 },

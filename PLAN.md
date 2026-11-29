@@ -389,8 +389,8 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 ### Faza 3: stranice, sadržaj, domena → MVP (dani 4 do 6)
 - [x] Content collections (projects, notes, ai) sa Zod shemama
 - [ ] `/projects` i case study SlotBook i RoomSplit (moj tekst)
-- [ ] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
-- [ ] Copy email + toast
+- [x] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
+- [x] Copy email + toast
 - [ ] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
 - [ ] SEO: naslovi, opisi, OG slike, JSON-LD, sitemap, robots
 - [ ] Cloudflare Web Analytics

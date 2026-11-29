@@ -16,13 +16,19 @@ export default defineConfig({
   projects: [
     {
       name: "e2e",
-      testIgnore: "shots.spec.ts",
+      testIgnore: ["shots.spec.ts", "cv-pdf.spec.ts"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       // Design review screenshots, run with `npm run shots`.
       name: "shots",
       testMatch: "shots.spec.ts",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Prints /cv/ and /bs/cv/ to public/cv/, run with `npm run cv:pdf`.
+      name: "cv",
+      testMatch: "cv-pdf.spec.ts",
       use: { ...devices["Desktop Chrome"] },
     },
   ],

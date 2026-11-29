@@ -5,6 +5,9 @@ const paths = [
   "/projects/",
   "/projects/slotbook/",
   "/bs/projects/roomsplit/",
+  "/about/",
+  "/bs/cv/",
+  "/missing/",
 ];
 
 for (const path of paths) {

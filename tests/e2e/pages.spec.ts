@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+
+test("about lists education, languages and what I look for", async ({
+  page,
+}) => {
+  await page.goto("/about/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About");
+  await expect(
+    page.getByText("Polytechnic Faculty, University of Zenica"),
+  ).toBeVisible();
+  await expect(page.getByText("German")).toBeVisible();
+  await expect(page.getByText(/internship or a junior position/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "SlotBook" })).toHaveAttribute(
+    "href",
+    "/projects/slotbook/",
+  );
+});
+
+test("the Bosnian about page is in Bosnian", async ({ page }) => {
+  await page.goto("/bs/about/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("O meni");
+  await expect(
+    page.getByText("Politehnički fakultet", { exact: false }),
+  ).toBeVisible();
+});
+
+for (const [path, file] of [
+  ["/cv/", "/cv/emin-ahbabovic-cv-en.pdf"],
+  ["/bs/cv/", "/cv/emin-ahbabovic-cv-bs.pdf"],
+] as const) {
+  test(`${path} shows the CV and its PDF downloads`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Emin Ahbabović",
+    );
+    const download = page.locator(`main a[href="${file}"]`);
+    await expect(download).toBeVisible();
+    const response = await request.get(file);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+  });
+}
+
+test("an unknown path returns the 404 page with the requested path", async ({
+  page,
+}) => {
+  const response = await page.goto("/no-such-page/");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Page not found",
+  );
+  await expect(page.locator("pre")).toContainText("/no-such-page/");
+  await expect(
+    page.getByRole("link", { name: "Idi na početnu" }),
+  ).toHaveAttribute("href", "/bs/");
+});
+
+test("copy email puts the address on the clipboard and says so", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Copy email" }).click();
+  await expect(page.getByRole("status")).toHaveText("Email copied");
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe("ahbabovicemin2005@gmail.com");
+});
+
+test("copy email selects the address when the clipboard is blocked", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: () => Promise.reject(new Error("blocked")) },
+    });
+  });
+  await page.goto("/bs/");
+  await page.getByRole("button", { name: "Kopiraj email" }).click();
+  await expect(page.getByRole("status")).toContainText("Email je označen");
+  const selected = await page.evaluate(() => getSelection()?.toString());
+  expect(selected).toBe("ahbabovicemin2005@gmail.com");
+});

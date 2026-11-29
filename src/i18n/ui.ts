@@ -9,14 +9,39 @@ const en = {
   "hero.role": "Software engineering student at PTF Zenica.",
   "hero.intro":
     "I build full-stack apps with React and Spring Boot, and I test the hard parts, like twenty people booking the same slot at once.",
-  "status.open": "Open to internships",
+  "status.open": "Open to internships and junior roles",
 
   "action.downloadCv": "Download CV",
   "action.askAboutMe": "Ask about me",
+  "action.copyEmail": "Copy email",
+  "toast.emailCopied": "Email copied",
+  "toast.emailSelected": "Email selected. Copy it with Ctrl+C or ⌘C.",
 
   "nav.label": "Main",
   "nav.home": "Home",
   "nav.projects": "Projects",
+  "nav.about": "About",
+  "nav.cv": "CV",
+
+  "about.title": "About",
+  "about.education": "Education",
+  "about.languages": "Languages",
+  "about.lookingFor": "Looking for",
+  "about.basedIn": "Based in",
+  "about.timeline": "Timeline",
+  "about.thisSite": "This site",
+  "about.contact": "Get in touch",
+
+  "cv.download": "Download PDF",
+  "cv.updated": "Updated",
+  "cv.summary": "Profile",
+  "cv.projects": "Projects",
+  "cv.skills": "Skills",
+
+  "notFound.title": "Page not found",
+  "notFound.lead": "The address may have a typo, or the page has moved.",
+  "notFound.shell": "no such file or directory",
+  "notFound.home": "Go to the home page",
 
   "projects.title": "Projects",
   "projects.lead": "What I built, how it works and what was hard about it.",
@@ -61,14 +86,40 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "hero.role": "Student softverskog inženjerstva na PTF-u u Zenici.",
     "hero.intro":
       "Pravim full-stack aplikacije u Reactu i Spring Bootu i testiram ono teže, recimo kad dvadeset ljudi u istoj sekundi uzima isti termin.",
-    "status.open": "Otvoren za praksu",
+    "status.open": "Otvoren za praksu i junior poziciju",
 
     "action.downloadCv": "Preuzmi CV",
     "action.askAboutMe": "Pitaj o meni",
+    "action.copyEmail": "Kopiraj email",
+    "toast.emailCopied": "Email kopiran",
+    "toast.emailSelected": "Email je označen. Kopiraj ga s Ctrl+C ili ⌘C.",
 
     "nav.label": "Glavna navigacija",
     "nav.home": "Početna",
     "nav.projects": "Projekti",
+    "nav.about": "O meni",
+    "nav.cv": "CV",
+
+    "about.title": "O meni",
+    "about.education": "Obrazovanje",
+    "about.languages": "Jezici",
+    "about.lookingFor": "Tražim",
+    "about.basedIn": "Gdje sam",
+    "about.timeline": "Hronologija",
+    "about.thisSite": "Ovaj sajt",
+    "about.contact": "Javi mi se",
+
+    "cv.download": "Preuzmi PDF",
+    "cv.updated": "Ažurirano",
+    "cv.summary": "Profil",
+    "cv.projects": "Projekti",
+    "cv.skills": "Vještine",
+
+    "notFound.title": "Stranica ne postoji",
+    "notFound.lead":
+      "Možda je adresa pogrešno upisana ili je stranica premještena.",
+    "notFound.shell": "no such file or directory",
+    "notFound.home": "Idi na početnu",
 
     "projects.title": "Projekti",
     "projects.lead": "Šta sam napravio, kako radi i šta je bilo najteže.",

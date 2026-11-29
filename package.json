@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test --project=e2e",
     "shots": "playwright test --project=shots",
+    "cv:pdf": "playwright test --project=cv",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "postinstall": "node scripts/workers-ci-build.mjs"

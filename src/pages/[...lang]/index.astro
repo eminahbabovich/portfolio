@@ -11,6 +11,7 @@ import ClockCard from "../../components/bento/ClockCard.astro";
 import NowCard from "../../components/bento/NowCard.astro";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
 import { getProject } from "../../lib/projects";
+import { cv } from "../../data/cv";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -18,13 +19,7 @@ const { locale } = Astro.props as LocaleProps;
 const slotbook = await getProject(locale, "slotbook");
 const roomsplit = await getProject(locale, "roomsplit");
 
-// TODO(emin): the CV is written together in phase 3 and the PDFs go to public/cv/; until then these links 404.
-const cv = {
-  en: "/cv/emin-ahbabovic-cv-en.pdf",
-  bs: "/cv/emin-ahbabovic-cv-bs.pdf",
-};
-const cvHref = cv[locale];
-const otherCvHref = locale === "en" ? cv.bs : cv.en;
+const cvHref = cv.files[locale];
 ---
 
 <BaseLayout locale={locale}>
@@ -75,8 +70,6 @@ const otherCvHref = locale === "en" ? cv.bs : cv.en;
     />
     <CvCard
       locale={locale}
-      cvHref={cvHref}
-      otherCvHref={otherCvHref}
       class="md:col-span-3 lg:col-span-2 lg:col-start-11 lg:row-start-2"
     />
     <GithubCard

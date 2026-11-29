@@ -93,3 +93,28 @@ export function formatDateRange(
     : `${a.day} ${a.month} ${a.year}`;
   return `${from} – ${b.day} ${b.month} ${b.year}`;
 }
+
+const monthsNominative: Record<Locale, readonly string[]> = {
+  en: months.en,
+  bs: [
+    "januar",
+    "februar",
+    "mart",
+    "april",
+    "maj",
+    "juni",
+    "juli",
+    "august",
+    "septembar",
+    "oktobar",
+    "novembar",
+    "decembar",
+  ],
+};
+
+/** "November 2026" / "novembar 2026." */
+export function formatMonthYear(locale: Locale, date: Date): string {
+  const month = monthsNominative[locale][date.getUTCMonth()] ?? "";
+  const year = date.getUTCFullYear();
+  return locale === "bs" ? `${month} ${year}.` : `${month} ${year}`;
+}
