@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true,
+  },
+  // Workers Builds runs `wrangler preview` for non-production branches, which requires this block.
+  "previews": {},
+  // Bindings (AI, KV, ratelimits, vars) are added in later phases.
+}

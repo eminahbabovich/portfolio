@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { t } from "../../i18n/ui";
+import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as LocaleProps;
+---
+
+<BaseLayout locale={locale}>
+  <main>
+    <h1>{t(locale, "home.hello")}</h1>
+  </main>
+</BaseLayout>
