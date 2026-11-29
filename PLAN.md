@@ -369,7 +369,7 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku svake faze Claude 
 - [x] Astro 7 + React + TypeScript strict + Tailwind v4 + `@astrojs/cloudflare`
 - [x] `wrangler.jsonc` (za sad samo assets), i18n konfiguracija, prazna BaseLayout
 - [x] ESLint + Prettier, Vitest, Playwright, `npm run shots`
-- [ ] GitHub Actions (lint, check, test, build)
+- [x] GitHub Actions (lint, check, test, build)
 - [ ] Workers Builds povezan s repoom (ti klikćeš u dashboardu, Claude Code ti kaže šta)
 - **Gotovo kad:** "Hello" stranica radi na `*.workers.dev`, CI je zelen, `npm run dev` radi lokalno.
 
