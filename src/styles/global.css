@@ -1,1 +1,64 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+/* Mona Sans width axis. font-variation-settings is used because the generated
+   @font-face rules do not declare a font-stretch range. */
+@utility wdth-75 {
+  font-variation-settings: "wdth" 75;
+}
+@utility wdth-100 {
+  font-variation-settings: "wdth" 100;
+}
+@utility wdth-112 {
+  font-variation-settings: "wdth" 112;
+}
+@utility wdth-125 {
+  font-variation-settings: "wdth" 125;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-17);
+    line-height: 1.55;
+    font-variation-settings: "wdth" 100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    font-variation-settings: "wdth" 112;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

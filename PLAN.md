@@ -374,7 +374,7 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku faze prvo napišem
 Prije instalacije provjeravam trenutnu dokumentaciju za Astro i `@astrojs/cloudflare`, jer se API-ji brzo mijenjaju.
 
 ### Faza 2: dizajn sistem i design spike (dani 2 i 3)
-- [ ] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
+- [x] `tokens.css` (obje teme), font, tipografska skala, tema bez bljeska
 - [ ] Početna bento stranica sa **pravim sadržajem** (statički podaci, bez API-ja još)
 - [ ] Animacija imena i ulazak kartica
 - [ ] Wow varijante A i B na stranici `/lab`

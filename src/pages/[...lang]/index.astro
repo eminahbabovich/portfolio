@@ -9,7 +9,9 @@ const { locale } = Astro.props as LocaleProps;
 ---
 
 <BaseLayout locale={locale}>
-  <main>
-    <h1>{t(locale, "home.hello")}</h1>
+  <main id="main" class="mx-auto max-w-page px-4 py-16">
+    <h1 class="text-display font-extrabold tracking-tight wdth-125">
+      {t(locale, "home.hello")}
+    </h1>
   </main>
 </BaseLayout>

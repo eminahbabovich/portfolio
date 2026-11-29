@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
@@ -20,6 +20,18 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Mona Sans",
+      cssVariable: "--font-mona",
+      weights: ["200 900"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["sans-serif"],
+      display: "swap",
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -5,6 +5,7 @@ export const defaultLocale: Locale = "en";
 const en = {
   "site.title": "Emin Ahbabović",
   "home.hello": "Hello",
+  "a11y.skipToContent": "Skip to content",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -15,6 +16,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
   bs: {
     "site.title": "Emin Ahbabović",
     "home.hello": "Zdravo",
+    "a11y.skipToContent": "Preskoči na sadržaj",
   },
 };
 
