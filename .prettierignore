@@ -1,0 +1,13 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+package-lock.json
+worker-configuration.d.ts
+playwright-report/
+test-results/
+shots/
+
+# hand-written project docs
+CLAUDE.md
+PLAN.md

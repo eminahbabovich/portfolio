@@ -368,7 +368,7 @@ Pravilo: jedna faza = jedna git grana = jedan PR. Na početku svake faze Claude 
 ### Faza 1: setup i prvi deploy (dan 1)
 - [x] Astro 7 + React + TypeScript strict + Tailwind v4 + `@astrojs/cloudflare`
 - [x] `wrangler.jsonc` (za sad samo assets), i18n konfiguracija, prazna BaseLayout
-- [ ] ESLint + Prettier, Vitest, Playwright, `npm run shots`
+- [x] ESLint + Prettier, Vitest, Playwright, `npm run shots`
 - [ ] GitHub Actions (lint, check, test, build)
 - [ ] Workers Builds povezan s repoom (ti klikćeš u dashboardu, Claude Code ti kaže šta)
 - **Gotovo kad:** "Hello" stranica radi na `*.workers.dev`, CI je zelen, `npm run dev` radi lokalno.

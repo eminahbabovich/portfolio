@@ -8,4 +8,6 @@ export function localeStaticPaths() {
   }));
 }
 
-export type LocaleProps = { locale: Locale };
+export interface LocaleProps {
+  locale: Locale;
+}
