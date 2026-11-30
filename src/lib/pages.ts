@@ -1,0 +1,51 @@
+import { profile } from "../data/profile";
+import { status } from "../data/status";
+import { t, type Locale } from "../i18n/ui";
+import { getProjects } from "./projects";
+
+/** What the share image of a page says. */
+export interface PageCard {
+  /** Default-locale path, the key the sitemap and the share images are built from. */
+  path: string;
+  title: string;
+  description: string;
+  /** Short label in an accent pill above the title. */
+  kicker?: string;
+}
+
+/**
+ * Every translated page of the site in one locale. The sitemap and the share images both
+ * come from this list, so a new page needs one line here. The 404 page is left out.
+ */
+export async function pageCards(locale: Locale): Promise<PageCard[]> {
+  const projects = await getProjects(locale);
+  return [
+    {
+      path: "/",
+      title: profile.name,
+      description: t(locale, "hero.role"),
+      kicker: status.available ? t(locale, "status.open") : undefined,
+    },
+    {
+      path: "/projects/",
+      title: t(locale, "projects.title"),
+      description: t(locale, "meta.projects"),
+    },
+    ...projects.map((project) => ({
+      path: `/projects/${project.slug}/`,
+      title: project.data.title,
+      description: project.data.summary,
+      kicker: t(locale, "project.caseStudy"),
+    })),
+    {
+      path: "/about/",
+      title: t(locale, "about.title"),
+      description: t(locale, "meta.about"),
+    },
+    {
+      path: "/cv/",
+      title: t(locale, "cv.title"),
+      description: t(locale, "meta.cv"),
+    },
+  ];
+}

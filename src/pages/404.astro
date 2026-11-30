@@ -1,0 +1,47 @@
+---
+// One 404 page for both languages: the asset server serves it for every missing path.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import { t } from "../i18n/ui";
+import { localizePath } from "../i18n/utils";
+---
+
+<BaseLayout
+  locale="en"
+  translated={false}
+  description={t("en", "notFound.lead")}
+  title={`${t("en", "notFound.title")} · ${t("en", "site.title")}`}
+>
+  <main id="main" class="mx-auto max-w-page px-4 py-16 md:px-6 lg:py-24">
+    <pre class="overflow-x-auto rounded-widget border border-line bg-surface p-5 font-mono text-15"><code><span class="text-muted">$</span> cd <span data-path>/this-page</span>
+cd: {t("en", "notFound.shell")}: <span data-path>/this-page</span></code></pre>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-2">
+      <section>
+        <h1 class="text-40">{t("en", "notFound.title")}</h1>
+        <p class="mt-3 max-w-[40ch] text-muted">{t("en", "notFound.lead")}</p>
+        <div class="mt-6">
+          <ButtonLink href={localizePath("en", "/")}>
+            {t("en", "notFound.home")}
+          </ButtonLink>
+        </div>
+      </section>
+      <section lang="bs">
+        <h2 class="text-40">{t("bs", "notFound.title")}</h2>
+        <p class="mt-3 max-w-[40ch] text-muted">{t("bs", "notFound.lead")}</p>
+        <div class="mt-6">
+          <ButtonLink href={localizePath("bs", "/")} variant="secondary">
+            {t("bs", "notFound.home")}
+          </ButtonLink>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  // Show the path that was actually requested.
+  for (const el of document.querySelectorAll("[data-path]")) {
+    el.textContent = decodeURIComponent(location.pathname);
+  }
+</script>

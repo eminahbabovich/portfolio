@@ -1,22 +1,36 @@
 import { expect, test } from "@playwright/test";
 
-for (const width of [390, 768, 1440]) {
-  test(`no horizontal overflow at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(() => {
-      const name = document.querySelector("h1");
-      return {
-        page:
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-        name: name ? name.scrollWidth - name.clientWidth : 0,
-      };
+const paths = [
+  "/",
+  "/projects/",
+  "/projects/slotbook/",
+  "/bs/projects/roomsplit/",
+  "/about/",
+  "/bs/cv/",
+  "/missing/",
+];
+
+for (const path of paths) {
+  for (const width of [390, 768, 1440]) {
+    test(`no horizontal overflow on ${path} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(() => {
+        const name = document.querySelector("h1");
+        return {
+          page:
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+          name: name ? name.scrollWidth - name.clientWidth : 0,
+        };
+      });
+      expect(overflow.page).toBeLessThanOrEqual(0);
+      expect(overflow.name).toBeLessThanOrEqual(0);
     });
-    expect(overflow.page).toBeLessThanOrEqual(0);
-    expect(overflow.name).toBeLessThanOrEqual(0);
-  });
+  }
 }
 
 test("the surname stays on one line", async ({ page }) => {

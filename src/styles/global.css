@@ -16,6 +16,18 @@
   font-variation-settings: "wdth" 125;
 }
 
+/* Brushed steel: faint horizontal grain. Only the hero card and the share images use it.
+   The element needs position: relative and isolation: isolate. */
+.steel-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 @layer base {
   html {
     background-color: var(--color-bg);
@@ -60,5 +72,63 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Long-form text from Markdown (case studies, notes). */
+@layer components {
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose h2 {
+    margin-top: 3rem;
+    font-size: var(--text-30);
+  }
+
+  .prose h3 {
+    margin-top: 2rem;
+    font-size: var(--text-22);
+  }
+
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.75rem;
+  }
+
+  .prose a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 4px;
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--color-text);
+  }
+
+  .prose code {
+    border-radius: 6px;
+    background: var(--color-surface-2);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose img {
+    margin-top: 2.5rem;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-2);
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+    list-style: disc;
   }
 }

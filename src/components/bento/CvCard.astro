@@ -1,15 +1,16 @@
 ---
 import Widget from "../ui/Widget.astro";
 import { t, type Locale } from "../../i18n/ui";
+import { formatMonthYear } from "../../i18n/utils";
+import { cv } from "../../data/cv";
 
 interface Props {
   locale: Locale;
-  cvHref: string;
-  otherCvHref: string;
   class?: string;
 }
 
-const { locale, cvHref, otherCvHref, class: className } = Astro.props;
+const { locale, class: className } = Astro.props;
+const otherLocale: Locale = locale === "en" ? "bs" : "en";
 const linkClass =
   "underline decoration-line underline-offset-4 hover:decoration-text";
 ---
@@ -17,16 +18,20 @@ const linkClass =
 <Widget title={t(locale, "cv.title")} id="cv-title" class={className}>
   <div class="mt-auto flex flex-col gap-1">
     <a
-      href={cvHref}
+      href={cv.files[locale]}
       class:list={["text-22 font-bold wdth-112 lg:text-17", linkClass]}
     >
       {t(locale, "action.downloadCv")}
     </a>
     <a
-      href={otherCvHref}
+      href={cv.files[otherLocale]}
+      hreflang={otherLocale}
       class:list={["text-15 text-muted hover:text-text", linkClass]}
     >
       {t(locale, "cv.otherLanguage")}
     </a>
+    <p class="mt-2 text-13 text-muted">
+      {`${t(locale, "cv.updated")} ${formatMonthYear(locale, cv.updated)}`}
+    </p>
   </div>
 </Widget>

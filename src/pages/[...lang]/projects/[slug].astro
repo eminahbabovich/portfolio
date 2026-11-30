@@ -1,0 +1,135 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ButtonLink from "../../../components/ui/ButtonLink.astro";
+import { defaultLocale, locales, t } from "../../../i18n/ui";
+import { formatDateRange, localizePath } from "../../../i18n/utils";
+import { getProjects, type Project } from "../../../lib/projects";
+
+export const getStaticPaths = (async () => {
+  const perLocale = await Promise.all(locales.map(getProjects));
+  return perLocale.flat().map((project) => ({
+    params: {
+      lang: project.locale === defaultLocale ? undefined : project.locale,
+      slug: project.slug,
+    },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { locale, data } = project;
+const { Content } = await render(project.entry);
+const period = formatDateRange(locale, data.started, data.finished);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${data.title} · ${t(locale, "site.title")}`}
+  description={data.summary}
+>
+  <main id="main" class="mx-auto max-w-page px-4 py-8 md:px-6 lg:py-12">
+    <a
+      href={localizePath(locale, "/projects")}
+      class="text-15 text-muted underline decoration-line underline-offset-4 hover:text-text"
+    >
+      {t(locale, "case.allProjects")}
+    </a>
+
+    <article class="mt-6">
+      <header class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h1 class="text-53 leading-none">{data.title}</h1>
+          <p class="mt-5 max-w-[60ch] text-22 leading-snug">{data.lead}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={data.live}>
+              {t(locale, "project.live")}
+            </ButtonLink>
+            <ButtonLink href={data.repo} variant="secondary">
+              {t(locale, "project.code")}
+            </ButtonLink>
+          </div>
+        </div>
+        <dl class="grid content-start gap-4 rounded-widget border border-line p-5 text-15 lg:col-span-4 lg:col-start-9">
+          <div>
+            <dt class="text-13 text-muted">{t(locale, "case.role")}</dt>
+            <dd>{data.role}</dd>
+          </div>
+          <div>
+            <dt class="text-13 text-muted">{t(locale, "case.period")}</dt>
+            <dd>{period}</dd>
+          </div>
+          <div>
+            <dt class="text-13 text-muted">{t(locale, "case.commits")}</dt>
+            <dd class="tabular-nums">{data.commits}</dd>
+          </div>
+          <div>
+            <dt class="text-13 text-muted">{t(locale, "project.stack")}</dt>
+            <dd>
+              <ul class="mt-1 flex flex-wrap gap-2 text-13">
+                {data.stack.map((item) => (
+                  <li class="rounded-full bg-surface-2 px-3 py-1">{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 960, 1240]}
+        sizes="(min-width: 1240px) 1240px, 100vw"
+        loading="eager"
+        class="mt-10 w-full rounded-card bg-surface-2"
+      />
+
+      <section aria-labelledby="architecture" class="mt-12">
+        <h2 id="architecture" class="text-30">
+          {t(locale, "case.architecture")}
+        </h2>
+        <ol class="architecture mt-5 grid gap-3 md:grid-cols-3">
+          {data.architecture.map((tier) => (
+            <li class="relative rounded-widget border border-line bg-surface p-4">
+              <span class="block font-semibold">{tier.part}</span>
+              <span class="text-15 text-muted">{tier.runsOn}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div class="prose mt-4">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  /* A short line between the boxes reads as "then". Vertical on phones, horizontal from md. */
+  .architecture > li + li::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    top: -0.75rem;
+    width: 1px;
+    height: 0.75rem;
+    background: var(--color-line);
+  }
+
+  @media (min-width: 48rem) {
+    .architecture > li + li::before {
+      left: -0.75rem;
+      top: 50%;
+      width: 0.75rem;
+      height: 1px;
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import { t, type Locale } from "../../i18n/ui";
+import { profile } from "../../data/profile";
+import { links } from "../../data/links";
+
+interface Props {
+  locale: Locale;
+  /** Classes for the address link. */
+  linkClass?: string;
+  class?: string;
+}
+
+const { locale, linkClass, class: className } = Astro.props;
+// Let a long address wrap only after the @, never inside a word.
+const [user, domain] = profile.email.split("@");
+---
+
+<div
+  class:list={["flex flex-wrap items-center gap-x-4 gap-y-2", className]}
+  data-copy-email
+  data-copied={t(locale, "toast.emailCopied")}
+  data-selected={t(locale, "toast.emailSelected")}
+>
+  <a href={links.email} class={linkClass} data-email-text>
+    {user}@<wbr />
+    {domain}
+  </a>
+  <button
+    type="button"
+    class="min-h-9 rounded-widget border border-line px-3 text-15 font-semibold hover:bg-surface-2"
+    data-email={profile.email}
+  >
+    {t(locale, "action.copyEmail")}
+  </button>
+</div>
+
+<script>
+  import { showToast } from "./toast";
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-copy-email]",
+  )) {
+    const button = root.querySelector<HTMLButtonElement>("button[data-email]");
+    const text = root.querySelector<HTMLElement>("[data-email-text]");
+    button?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? "");
+        showToast(root.dataset.copied ?? "");
+      } catch {
+        // No clipboard access (old browser, insecure context): select the address instead.
+        if (text) {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const selection = getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        showToast(root.dataset.selected ?? "", 4000);
+      }
+    });
+  }
+</script>

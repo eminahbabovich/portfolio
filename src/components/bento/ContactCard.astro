@@ -1,8 +1,8 @@
 ---
 import Widget from "../ui/Widget.astro";
 import { t, type Locale } from "../../i18n/ui";
-import { profile } from "../../data/profile";
 import { links } from "../../data/links";
+import CopyEmail from "../ui/CopyEmail.astro";
 
 interface Props {
   locale: Locale;
@@ -10,21 +10,17 @@ interface Props {
 }
 
 const { locale, class: className } = Astro.props;
-// Let a long address wrap only after the @, never inside a word.
-const [emailUser, emailDomain] = profile.email.split("@");
 const linkClass =
   "underline decoration-line underline-offset-4 hover:decoration-text";
 ---
 
 <Widget title={t(locale, "contact.title")} id="contact-title" class={className}>
   <p class="text-15 text-muted">{t(locale, "contact.lead")}</p>
-  <a
-    href={links.email}
-    class:list={["mt-auto w-fit text-17 font-bold wdth-112", linkClass]}
-  >
-    {emailUser}@<wbr />
-    {emailDomain}
-  </a>
+  <CopyEmail
+    locale={locale}
+    class="mt-auto"
+    linkClass={`text-17 font-bold wdth-112 ${linkClass}`}
+  />
   <ul class="flex flex-wrap gap-x-5 text-15 font-semibold">
     <li>
       <a href={links.github} class={linkClass}>

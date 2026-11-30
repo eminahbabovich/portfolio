@@ -387,12 +387,12 @@ Dizajn ide tačno po sekciji 3, a podaci iz `src/data`. Ako nešto iz sekcije 3 
 Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitelu", "SlotBook kartica izgleda prazno". "Nije to to" ne pomaže.
 
 ### Faza 3: stranice, sadržaj, domena → MVP (dani 4 do 6)
-- [ ] Content collections (projects, notes, ai) sa Zod shemama
+- [x] Content collections (projects, notes, ai) sa Zod shemama
 - [ ] `/projects` i case study SlotBook i RoomSplit (moj tekst)
-- [ ] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
-- [ ] Copy email + toast
-- [ ] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
-- [ ] SEO: naslovi, opisi, OG slike, JSON-LD, sitemap, robots
+- [x] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
+- [x] Copy email + toast
+- [x] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
+- [x] SEO: naslovi, opisi, OG slike, JSON-LD, sitemap, robots
 - [ ] Cloudflare Web Analytics
 - [ ] Custom domena + www preusmjerenje + Email Routing (sekcija 10, koraci 6 do 8)
 - **Gotovo kad:** `https://eminahbabovic.com` radi na oba jezika, CV se skida, Lighthouse na mobitelu ≥ 95 u sve četiri kategorije.
