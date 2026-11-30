@@ -1,4 +1,9 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
+import { stubTurnstile } from "./fixtures/turnstile";
+
+test.beforeEach(async ({ page }) => {
+  await stubTurnstile(page);
+});
 
 const form = (page: Page) => page.locator("[data-contact-form]");
 const field = (page: Page, label: string | RegExp) =>
@@ -79,6 +84,7 @@ test("a sent message clears the form and says so", async ({ page }) => {
     name: "Amra Hodžić",
     email: "amra@example.com",
     website: "",
+    token: "stub-token",
   });
 });
 
@@ -158,4 +164,22 @@ test("the contact card links to the form", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Pošalji mi poruku" }),
   ).toBeInViewport();
+});
+
+test("a Turnstile that cannot load is reported and nothing is sent", async ({
+  page,
+}) => {
+  let calls = 0;
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.abort("failed"),
+  );
+  await page.route("**/api/contact", (route) => {
+    calls++;
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto("/about/");
+  await fillValid(page);
+  await form(page).getByRole("button", { name: "Send message" }).click();
+  await expect(status(page)).toContainText("The spam check did not pass.");
+  expect(calls).toBe(0);
 });

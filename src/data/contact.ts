@@ -5,9 +5,8 @@ export const contact = {
   from: "Portfolio <forma@eminahbabovic.com>",
   turnstileAction: "contact",
   hostnames: ["eminahbabovic.com"],
-  // TODO(emin): the site key of the Turnstile widget (it is public). Until it is set,
-  // the form sends without a token and the API refuses it once its secrets exist.
-  turnstileSiteKey: null as string | null,
+  // Public site key of the invisible "portfolio kontakt" widget, allowed on eminahbabovic.com only.
+  turnstileSiteKey: "0x4AAAAAAGaJr3WwImI7z-p4",
   // Cloudflare's test key for an invisible widget that always passes, for `npm run dev`.
   turnstileTestSiteKey: "1x00000000000000000000BB",
 } as const;
