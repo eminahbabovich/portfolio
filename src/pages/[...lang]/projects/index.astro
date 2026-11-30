@@ -22,8 +22,8 @@ const projects = await getProjects(locale);
       {t(locale, "projects.lead")}
     </p>
     <div class="mt-10 grid gap-3 md:grid-cols-2">
-      {projects.map((project) => (
-        <ProjectCard locale={locale} project={project} />
+      {projects.map((project, index) => (
+        <ProjectCard locale={locale} project={project} priority={index === 0} />
       ))}
     </div>
   </main>
