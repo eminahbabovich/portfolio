@@ -6,6 +6,14 @@
   "assets": {
     "not_found_handling": "404-page",
   },
+  // Cloudflare creates the DNS record and certificate on deploy. www is redirected to this
+  // hostname by a Redirect Rule in the dashboard, so it is not listed here.
+  "routes": [
+    {
+      "pattern": "eminahbabovic.com",
+      "custom_domain": true,
+    },
+  ],
   "observability": {
     "enabled": true,
   },
