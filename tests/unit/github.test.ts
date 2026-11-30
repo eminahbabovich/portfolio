@@ -129,6 +129,42 @@ describe("toSnapshot", () => {
     });
   });
 
+  it("lists the three newest real commits across repositories", () => {
+    const commit = (repo: string, message: string, date: string) => ({
+      messageHeadline: message,
+      committedDate: date,
+      url: `https://github.com/eminahbabovich/${repo}/commit/${message}`,
+      parents: { totalCount: 1 },
+    });
+    const repo = (name: string, nodes: ReturnType<typeof commit>[]) => ({
+      nameWithOwner: `eminahbabovich/${name}`,
+      url: `https://github.com/eminahbabovich/${name}`,
+      defaultBranchRef: { target: { history: { nodes } } },
+    });
+    const snapshot = toSnapshot(
+      "eminahbabovich",
+      graphql({
+        repos: [
+          repo("portfolio", [
+            commit("portfolio", "a", "2026-11-30T10:00:00Z"),
+            commit("portfolio", "c", "2026-11-28T10:00:00Z"),
+          ]),
+          repo("SlotBook", [
+            commit("SlotBook", "b", "2026-11-29T10:00:00Z"),
+            commit("SlotBook", "d", "2026-11-27T10:00:00Z"),
+          ]),
+        ],
+      }),
+      now,
+    );
+    expect(snapshot.recent.map((c) => [c.repo, c.message])).toEqual([
+      ["eminahbabovich/portfolio", "a"],
+      ["eminahbabovich/SlotBook", "b"],
+      ["eminahbabovich/portfolio", "c"],
+    ]);
+    expect(snapshot.latest).toEqual(snapshot.recent[0]);
+  });
+
   it("has no latest commit for an account without public repositories", () => {
     expect(
       toSnapshot("eminahbabovich", graphql({ repos: [] }), now).latest,

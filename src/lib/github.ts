@@ -1,12 +1,12 @@
 /**
- * GitHub data for the home page card: the contribution calendar and the latest commit,
+ * GitHub data for the home page: the contribution calendar and the latest public commits,
  * fetched in one GraphQL request and kept in KV for an hour. When GitHub fails, the last
  * cached snapshot is served instead of an empty card.
  */
 import { z } from "astro/zod";
 
-// v2: the latest commit skips merge commits.
-export const GITHUB_CACHE_KEY = "github:v2";
+// v3: the three most recent commits across repositories, merge commits skipped.
+export const GITHUB_CACHE_KEY = "github:v3";
 export const GITHUB_FRESH_MS = 60 * 60 * 1000;
 const ENDPOINT = "https://api.github.com/graphql";
 
@@ -19,15 +19,23 @@ export interface GithubSnapshot {
   /** One entry per day from `start`: contributions and GitHub's level 0 to 4. */
   counts: number[];
   levels: number[];
-  latest: {
-    repo: string;
-    repoUrl: string;
-    message: string;
-    url: string;
-    date: string;
-  } | null;
+  /** The newest public commit (HEAD in the hero), the same as recent[0]. */
+  latest: GithubCommit | null;
+  /** Up to three newest public commits across repositories, newest first. */
+  recent: GithubCommit[];
   fetchedAt: string;
 }
+
+export interface GithubCommit {
+  repo: string;
+  repoUrl: string;
+  message: string;
+  url: string;
+  date: string;
+}
+
+/** How many recent commits the Lately section lists. */
+export const RECENT_COMMITS = 3;
 
 export interface GithubResult {
   snapshot: GithubSnapshot;
@@ -49,7 +57,7 @@ const QUERY = `query ($login: String!) {
         weeks { contributionDays { date contributionCount contributionLevel } }
       }
     }
-    repositories(first: 1, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
+    repositories(first: 3, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
                  orderBy: { field: PUSHED_AT, direction: DESC }) {
       nodes {
         nameWithOwner
@@ -126,21 +134,22 @@ const responseSchema = z.object({
   }),
 });
 
+const commitSchema = z.object({
+  repo: z.string(),
+  repoUrl: z.string(),
+  message: z.string(),
+  url: z.string(),
+  date: z.string(),
+});
+
 const snapshotSchema = z.object({
   login: z.string(),
   total: z.number(),
   start: z.string(),
   counts: z.array(z.number()),
   levels: z.array(z.number()),
-  latest: z
-    .object({
-      repo: z.string(),
-      repoUrl: z.string(),
-      message: z.string(),
-      url: z.string(),
-      date: z.string(),
-    })
-    .nullable(),
+  latest: commitSchema.nullable(),
+  recent: z.array(commitSchema),
   fetchedAt: z.string(),
 });
 
@@ -153,27 +162,29 @@ export function toSnapshot(
   const { user } = responseSchema.parse(body).data;
   const calendar = user.contributionsCollection.contributionCalendar;
   const days = calendar.weeks.flatMap((week) => week.contributionDays);
-  const repo = user.repositories.nodes[0];
-  // "Merge pull request #6" says nothing on the card, so take the newest real commit.
-  const commit = repo?.defaultBranchRef?.target?.history?.nodes.find(
-    (node) => node.parents.totalCount < 2,
-  );
+  // "Merge pull request #6" says nothing on the page, so only real commits count.
+  const recent = user.repositories.nodes
+    .flatMap((repo) =>
+      (repo.defaultBranchRef?.target?.history?.nodes ?? [])
+        .filter((node) => node.parents.totalCount < 2)
+        .map((node) => ({
+          repo: repo.nameWithOwner,
+          repoUrl: repo.url,
+          message: node.messageHeadline,
+          url: node.url,
+          date: node.committedDate,
+        })),
+    )
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .slice(0, RECENT_COMMITS);
   return {
     login,
     total: calendar.totalContributions,
     start: days[0]?.date ?? now.toISOString().slice(0, 10),
     counts: days.map((day) => day.contributionCount),
     levels: days.map((day) => levelNames.indexOf(day.contributionLevel)),
-    latest:
-      repo && commit
-        ? {
-            repo: repo.nameWithOwner,
-            repoUrl: repo.url,
-            message: commit.messageHeadline,
-            url: commit.url,
-            date: commit.committedDate,
-          }
-        : null,
+    latest: recent[0] ?? null,
+    recent,
     fetchedAt: now.toISOString(),
   };
 }
