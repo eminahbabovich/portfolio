@@ -12,6 +12,8 @@ export default defineConfig({
   adapter: cloudflare({ imageService: "compile" }),
   // No sessions: avoids an auto-provisioned SESSION KV namespace.
   session: false,
+  // The whole stylesheet is ~5 KB gzipped: inlining it saves a render-blocking request.
+  build: { inlineStylesheets: "always" },
   integrations: [react()],
   i18n: {
     locales: ["en", "bs"],
