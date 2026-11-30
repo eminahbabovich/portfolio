@@ -1,6 +1,7 @@
 ---
 import Widget from "../ui/Widget.astro";
 import { t, type Locale } from "../../i18n/ui";
+import { localizePath } from "../../i18n/utils";
 import { links } from "../../data/links";
 import CopyEmail from "../ui/CopyEmail.astro";
 
@@ -22,6 +23,11 @@ const linkClass =
     linkClass={`text-17 font-bold wdth-112 ${linkClass}`}
   />
   <ul class="flex flex-wrap gap-x-5 text-15 font-semibold">
+    <li>
+      <a href={`${localizePath(locale, "/about")}#contact`} class={linkClass}>
+        {t(locale, "contact.writeMessage")}
+      </a>
+    </li>
     <li>
       <a href={links.github} class={linkClass}>
         GitHub
