@@ -12,9 +12,11 @@ interface Props {
   project: Project;
   /** Which side the screenshot sits on; projects alternate (REDESIGN.md §5). */
   side?: "left" | "right";
+  /** The first screenshot on /projects/ is the largest paint, so it loads eagerly. */
+  priority?: boolean;
 }
 
-const { locale, project, side = "right" } = Astro.props;
+const { locale, project, side = "right", priority = false } = Astro.props;
 const { data, slug } = project;
 const titleId = `branch-${slug}`;
 const caseStudy = localizePath(locale, `/projects/${slug}`);
@@ -93,7 +95,8 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
         alt=""
         widths={[640, 960, 1280]}
         sizes="(min-width: 76rem) 620px, (min-width: 64rem) 55vw, 100vw"
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
         class="block h-auto w-full"
       />
     </a>

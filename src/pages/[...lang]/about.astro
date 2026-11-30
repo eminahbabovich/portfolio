@@ -1,41 +1,21 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CopyEmail from "../../components/ui/CopyEmail.astro";
 import ContactForm from "../../components/contact/ContactForm.astro";
+import GitGraph from "../../components/home/GitGraph.astro";
+import HistorySection from "../../components/home/HistorySection.astro";
 import { t } from "../../i18n/ui";
-import {
-  formatMonthYear,
-  localeStaticPaths,
-  localizePath,
-  type LocaleProps,
-} from "../../i18n/utils";
+import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
 import { about } from "../../data/about";
+import { git } from "../../data/git";
 import { links } from "../../data/links";
-import { getProjects } from "../../lib/projects";
+import { profile } from "../../data/profile";
+import photo from "../../assets/images/emin-about.jpg";
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
-const projects = await getProjects(locale);
-
-// Newest first: this site, then the projects by start date.
-const timeline = [
-  {
-    date: about.siteStarted,
-    title: t(locale, "about.thisSite"),
-    href: localizePath(locale, "/"),
-  },
-  ...projects
-    .map((project) => ({
-      date: project.data.started,
-      title: project.data.title,
-      href: localizePath(locale, `/projects/${project.slug}`),
-    }))
-    .sort((a, b) => b.date.getTime() - a.date.getTime()),
-];
-
-const linkClass =
-  "underline decoration-line underline-offset-4 hover:decoration-text";
 ---
 
 <BaseLayout
@@ -43,94 +23,141 @@ const linkClass =
   title={`${t(locale, "about.title")} · ${t(locale, "site.title")}`}
   description={t(locale, "meta.about")}
 >
-  <main id="main" class="mx-auto max-w-page px-4 py-10 md:px-6 lg:py-16">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <h1 class="text-40 sm:text-53">{t(locale, "about.title")}</h1>
-        <p class="mt-5 max-w-[60ch] text-22 leading-snug">
+  <main id="main" class="mx-auto max-w-site px-4 pt-10 pb-24 md:px-6 md:pt-16">
+    <div data-graph class="graph-root relative">
+      <GitGraph />
+      <div class="max-w-content">
+        <h1 class="text-section">{t(locale, "about.title")}</h1>
+        <p class="mt-6 max-w-text text-22 leading-snug text-body">
           {about.intro[locale]}
         </p>
 
-        <section aria-labelledby="timeline" class="mt-12">
-          <h2 id="timeline" class="text-30">
-            {t(locale, "about.timeline")}
-          </h2>
-          <ol class="mt-4 border-l border-line">
-            {timeline.map((item) => (
-              <li class="relative py-2 pl-5">
-                <span
-                  class="absolute top-[1.15rem] -left-[5px] size-[9px] rounded-full bg-accent"
-                  aria-hidden="true"
+        <figure class="mt-12">
+          <Image
+            src={photo}
+            alt={t(locale, "about.photo")}
+            widths={[640, 960, 1280, 2160]}
+            sizes="(min-width: 76rem) 1080px, calc(100vw - 2rem)"
+            loading="eager"
+            class="block h-auto w-full rounded-frame border border-line"
+          />
+          <figcaption class="mt-3 font-mono text-13 text-muted">
+            {`${git.author} ${profile.name}`}
+          </figcaption>
+        </figure>
+
+        <div class="about-grid mt-24 md:mt-32">
+          <HistorySection locale={locale} />
+
+          <dl class="details">
+            <div>
+              <dt>{t(locale, "about.lookingFor")}</dt>
+              <dd>{about.lookingFor[locale]}</dd>
+            </div>
+            <div>
+              <dt>{t(locale, "about.education")}</dt>
+              <dd>
+                {about.education.programme[locale]},{" "}
+                {about.education.school[locale]}
+                <span class="block text-15 text-muted">
+                  {about.education.year[locale]}
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>{t(locale, "about.languages")}</dt>
+              <dd>
+                <ul>
+                  {about.languages.map((language) => (
+                    <li>
+                      {language.name[locale]}
+                      <span class="text-muted">{` · ${language.level[locale]}`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>{t(locale, "about.basedIn")}</dt>
+              <dd>{about.location[locale]}</dd>
+            </div>
+            <div>
+              <dt>{t(locale, "about.contact")}</dt>
+              <dd class="flex flex-col gap-3">
+                <CopyEmail
+                  locale={locale}
+                  linkClass="about-link font-semibold"
                 />
-                <p class="text-13 text-muted">
-                  {formatMonthYear(locale, item.date)}
+                <p class="flex gap-5 text-15 font-semibold">
+                  <a href={links.github} class="about-link">
+                    GitHub
+                  </a>
+                  {links.linkedin && (
+                    <a href={links.linkedin} class="about-link">
+                      LinkedIn
+                    </a>
+                  )}
                 </p>
-                <a
-                  href={item.href}
-                  class:list={["text-17 font-semibold", linkClass]}
-                >
-                  {item.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-        <ContactForm locale={locale} class="mt-12" />
+        <ContactForm locale={locale} class="mt-24 max-w-text md:mt-32" />
       </div>
-
-      <dl class="grid content-start gap-5 self-start rounded-card border border-line bg-surface p-6 lg:col-span-4 lg:col-start-9">
-        <div>
-          <dt class="text-13 text-muted">{t(locale, "about.lookingFor")}</dt>
-          <dd class="mt-1">{about.lookingFor[locale]}</dd>
-        </div>
-        <div>
-          <dt class="text-13 text-muted">{t(locale, "about.education")}</dt>
-          <dd class="mt-1">
-            {about.education.programme[locale]},{" "}
-            {about.education.school[locale]}
-            <span class="block text-15 text-muted">
-              {about.education.year[locale]}
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt class="text-13 text-muted">{t(locale, "about.languages")}</dt>
-          <dd class="mt-1">
-            <ul>
-              {about.languages.map((language) => (
-                <li>
-                  {language.name[locale]}
-                  <span class="text-muted">{` · ${language.level[locale]}`}</span>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt class="text-13 text-muted">{t(locale, "about.basedIn")}</dt>
-          <dd class="mt-1">{about.location[locale]}</dd>
-        </div>
-        <div>
-          <dt class="text-13 text-muted">{t(locale, "about.contact")}</dt>
-          <dd class="mt-2 flex flex-col gap-3">
-            <CopyEmail
-              locale={locale}
-              linkClass={`font-semibold ${linkClass}`}
-            />
-            <p class="flex gap-5 text-15 font-semibold">
-              <a href={links.github} class={linkClass}>
-                GitHub
-              </a>
-              {links.linkedin && (
-                <a href={links.linkedin} class={linkClass}>
-                  LinkedIn
-                </a>
-              )}
-            </p>
-          </dd>
-        </div>
-      </dl>
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  import { initGitGraph } from "../../components/home/git-graph";
+
+  initGitGraph();
+</script>
+
+<style>
+  .graph-root {
+    padding-left: var(--graph-gutter);
+  }
+
+  .about-grid {
+    display: grid;
+    gap: 4rem;
+  }
+
+  @media (min-width: 64rem) {
+    .about-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 4rem;
+    }
+  }
+
+  .details {
+    display: grid;
+    align-content: start;
+  }
+
+  .details > div {
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .details dt {
+    font-size: var(--text-13);
+    color: var(--color-muted);
+  }
+
+  .details dd {
+    margin-top: 0.25rem;
+  }
+
+  :global(.about-link) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 5px;
+  }
+
+  :global(.about-link:hover) {
+    text-decoration-color: var(--color-text);
+  }
+</style>

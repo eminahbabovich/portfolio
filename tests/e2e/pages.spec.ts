@@ -52,7 +52,8 @@ test("an unknown path returns the 404 page with the requested path", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Page not found",
   );
-  await expect(page.locator("pre")).toContainText("/no-such-page/");
+  await expect(page.getByText("git checkout /no-such-page/")).toBeVisible();
+  await expect(page.getByText("fatal: page not found")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Idi na početnu" }),
   ).toHaveAttribute("href", "/bs/");
