@@ -132,9 +132,10 @@ function messageRow(role: Turn["role"]) {
   const { strings } = readData();
   const row = element(
     "div",
+    // The visitor's question reads like a command line, the answer as plain prose.
     role === "user"
-      ? "ml-auto max-w-[85%] rounded-widget bg-surface-2 px-3 py-2"
-      : "max-w-full",
+      ? "flex gap-2 font-mono text-15 text-text"
+      : "max-w-full text-body",
   );
   row.appendChild(
     element(
@@ -143,7 +144,12 @@ function messageRow(role: Turn["role"]) {
       `${role === "user" ? strings.you : strings.assistant}: `,
     ),
   );
-  const body = element("div", "grid gap-2");
+  if (role === "user") {
+    const prompt = element("span", "text-muted", "$");
+    prompt.setAttribute("aria-hidden", "true");
+    row.appendChild(prompt);
+  }
+  const body = element("div", "grid min-w-0 gap-2 break-words");
   row.appendChild(body);
   return { row, body };
 }
@@ -170,7 +176,7 @@ function showError(message: string, offerEmail: boolean) {
     mail.href = `mailto:${email}`;
     const copy = element(
       "button",
-      "min-h-11 rounded-widget border border-line px-4 text-15 font-semibold hover:bg-surface-2",
+      "min-h-11 rounded-button border border-line-strong px-4 text-15 font-semibold hover:border-text",
       strings.copyEmail,
     );
     copy.type = "button";
@@ -206,7 +212,7 @@ function build(): Panel {
 
   const dialog = element(
     "dialog",
-    "chat m-0 mt-auto flex h-[min(85dvh,40rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-card border border-line bg-surface p-0 text-text backdrop:bg-bg/80 md:mt-0 md:ml-auto md:h-dvh md:w-[28rem] md:rounded-t-none md:rounded-l-card [&:not([open])]:hidden",
+    "chat m-0 mt-auto flex h-[min(85dvh,40rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-frame border border-line-strong bg-surface p-0 text-text backdrop:bg-bg/80 md:mt-0 md:ml-auto md:h-dvh md:w-[28rem] md:rounded-t-none md:rounded-l-frame [&:not([open])]:hidden",
   );
   dialog.setAttribute("aria-labelledby", "chat-title");
   // A click on the backdrop lands on the dialog itself.
@@ -222,7 +228,7 @@ function build(): Panel {
   title.id = "chat-title";
   const close = element(
     "button",
-    "flex size-11 items-center justify-center rounded-widget text-muted hover:bg-surface-2 hover:text-text",
+    "flex size-11 items-center justify-center rounded-button text-muted hover:text-text",
   );
   close.type = "button";
   close.setAttribute("aria-label", strings.close);
@@ -242,12 +248,12 @@ function build(): Panel {
 
   const intro = element("div", "grid gap-3");
   intro.appendChild(element("p", "text-muted", strings.hint));
-  const list = element("ul", "grid gap-2");
+  const list = element("ul", "flex flex-wrap gap-2");
   for (const suggestion of suggestions) {
     const li = element("li", "");
     const button = element(
       "button",
-      "w-full rounded-widget bg-surface-2 px-3 py-2 text-left hover:bg-line",
+      "rounded-pill border border-line px-2 py-1 text-left font-mono text-13 text-body hover:border-line-strong hover:text-text",
       suggestion,
     );
     button.type = "button";
@@ -267,7 +273,7 @@ function build(): Panel {
   const row = element("div", "flex gap-2");
   const input = element(
     "input",
-    "min-h-11 min-w-0 flex-1 rounded-widget border border-line bg-bg px-3 text-15",
+    "min-h-11 min-w-0 flex-1 rounded-button border border-line-strong bg-bg px-3 font-mono text-15",
   );
   input.id = "chat-input";
   input.type = "text";
@@ -276,7 +282,7 @@ function build(): Panel {
   input.autocomplete = "off";
   const button = element(
     "button",
-    "min-h-11 rounded-widget bg-accent px-5 text-15 font-semibold text-accent-ink aria-disabled:opacity-70",
+    "min-h-11 rounded-button border border-text bg-text px-5 text-15 font-semibold text-bg hover:border-body hover:bg-body aria-disabled:opacity-70",
     strings.send,
   );
   button.type = "submit";

@@ -249,6 +249,8 @@ test("the conversation survives a page change in the same tab", async ({
   );
   await panel(page).getByRole("link", { name: "the case study" }).click();
   await expect(page).toHaveURL("/projects/slotbook/");
+  // The shortcut listener is attached by the page's script, after the URL changes.
+  await page.waitForLoadState("load");
   await page.keyboard.press("Control+k");
   await page.getByRole("option", { name: "Ask about me" }).click();
   await expect(panel(page).getByRole("log")).toContainText("Who is Emin?");

@@ -9,6 +9,8 @@ export interface Line {
   tone?: "muted" | "error";
   /** Renders the line as a link. */
   href?: string;
+  /** Prints the line in this project's branch colour. */
+  branch?: string;
   /** Renders a button that copies this value. */
   copy?: string;
 }
@@ -36,7 +38,13 @@ export interface TerminalData {
   help: { title: string; entries: HelpEntry[] };
   whoami: string[];
   projects: {
-    list: { slug: string; title: string; summary: string; href: string }[];
+    list: {
+      slug: string;
+      title: string;
+      summary: string;
+      href: string;
+      branch: string;
+    }[];
     hint: string;
   };
   cv: { href: string; message: string };
@@ -128,7 +136,7 @@ export function runCommand(input: string, data: TerminalData): CommandResult {
       return {
         lines: [
           ...data.projects.list.flatMap((project) => [
-            { text: project.title, href: project.href },
+            { text: project.title, href: project.href, branch: project.branch },
             { text: `  ${project.summary}`, tone: "muted" as const },
           ]),
           { text: data.projects.hint, tone: "muted" },

@@ -9,8 +9,18 @@ import { profile } from "../../src/data/profile";
 import { buildTerminalData } from "../../src/lib/terminal";
 
 const projects = [
-  { slug: "slotbook", title: "SlotBook", summary: "Booking." },
-  { slug: "roomsplit", title: "RoomSplit", summary: "Expenses." },
+  {
+    slug: "slotbook",
+    title: "SlotBook",
+    summary: "Booking.",
+    branch: "slotbook",
+  },
+  {
+    slug: "roomsplit",
+    title: "RoomSplit",
+    summary: "Expenses.",
+    branch: "roomsplit",
+  },
 ];
 const en = buildTerminalData({
   locale: "en",
@@ -43,11 +53,12 @@ describe("runCommand", () => {
     expect(text("whoami")[0]).toBe(profile.name);
   });
 
-  it("lists projects as links to their case studies", () => {
+  it("lists projects as links to their case studies, in their branch colour", () => {
     const lines = runCommand("projects", bs).lines;
     expect(lines).toContainEqual({
       text: "SlotBook",
       href: "/bs/projects/slotbook/",
+      branch: "slotbook",
     });
   });
 
