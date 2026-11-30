@@ -421,11 +421,11 @@ Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi
 Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env } from "cloudflare:workers"`.
 
 ### Faza 6: AI asistent (dani 11 do 13)
-- [ ] `knowledge.md` (pišem sam)
+- [x] `knowledge.md` (pišem sam)
 - [x] Prompt builder + testovi
 - [x] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
-- [ ] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
-- [ ] `npm run eval:chat` i pregled odgovora
+- [x] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
+- [x] `npm run eval:chat` i pregled odgovora
 - **Gotovo kad:** svih ~15 eval pitanja daje tačne odgovore ili pošteno "ne znam", trik pitanja ne prolaze, odgovara na jeziku pitanja.
 
 Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free planu i koliko neurona troši tipičan odgovor, pa iz toga računam dnevni limit. Znanje dolazi samo iz `src/content/ai/` i case studyja.
