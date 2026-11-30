@@ -22,6 +22,16 @@ export function localizePath(locale: Locale, path: string): string {
   return prefixed === "/" ? prefixed : `${prefixed}/`;
 }
 
+/** The same page in another locale: drops the current locale prefix, then applies the target's. */
+export function switchLocalePath(pathname: string, target: Locale): string {
+  const segments = pathname.split("/").filter(Boolean);
+  const [first, ...rest] = segments;
+  const isPrefixed = locales.some(
+    (locale) => locale !== defaultLocale && locale === first,
+  );
+  return localizePath(target, (isPrefixed ? rest : segments).join("/"));
+}
+
 // Month names by hand: pages are prerendered in workerd, whose ICU has no Bosnian data.
 const months: Record<Locale, readonly string[]> = {
   en: [

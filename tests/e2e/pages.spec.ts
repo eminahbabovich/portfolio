@@ -84,3 +84,36 @@ test("copy email selects the address when the clipboard is blocked", async ({
   const selected = await page.evaluate(() => getSelection()?.toString());
   expect(selected).toBe("ahbabovicemin2005@gmail.com");
 });
+
+test("the language switch keeps the current page", async ({ page }) => {
+  await page.goto("/projects/slotbook/");
+  await page.getByRole("link", { name: "Bosanski" }).click();
+  await expect(page).toHaveURL("/bs/projects/slotbook/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "bs");
+
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL("/projects/slotbook/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("every page lists both languages as alternates", async ({ page }) => {
+  await page.goto("/bs/about/");
+  const alternates = page.locator('head link[rel="alternate"]');
+  await expect(alternates.and(page.locator('[hreflang="en"]'))).toHaveAttribute(
+    "href",
+    "https://eminahbabovic.com/about/",
+  );
+  await expect(alternates.and(page.locator('[hreflang="bs"]'))).toHaveAttribute(
+    "href",
+    "https://eminahbabovic.com/bs/about/",
+  );
+  await expect(
+    alternates.and(page.locator('[hreflang="x-default"]')),
+  ).toHaveAttribute("href", "https://eminahbabovic.com/about/");
+});
+
+test("the 404 page has no language switch or alternates", async ({ page }) => {
+  await page.goto("/no-such-page/");
+  await expect(page.locator('head link[rel="alternate"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Bosanski" })).toHaveCount(0);
+});

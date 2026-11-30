@@ -391,7 +391,7 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 - [ ] `/projects` i case study SlotBook i RoomSplit (moj tekst)
 - [x] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
 - [x] Copy email + toast
-- [ ] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
+- [x] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
 - [ ] SEO: naslovi, opisi, OG slike, JSON-LD, sitemap, robots
 - [ ] Cloudflare Web Analytics
 - [ ] Custom domena + www preusmjerenje + Email Routing (sekcija 10, koraci 6 do 8)

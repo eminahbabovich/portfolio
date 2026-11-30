@@ -1,15 +1,41 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { t, type Locale } from "../i18n/ui";
+import { defaultLocale, locales, t, type Locale } from "../i18n/ui";
+import { switchLocalePath } from "../i18n/utils";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 
 interface Props {
   locale: Locale;
   title?: string;
+  /** False for pages that exist only once, like the 404 that carries both languages. */
+  translated?: boolean;
 }
 
-const { locale, title = t(locale, "site.title") } = Astro.props;
+const {
+  locale,
+  title = t(locale, "site.title"),
+  translated = true,
+} = Astro.props;
+
+const alternates = translated
+  ? [
+      ...locales.map((hreflang) => ({
+        hreflang,
+        href: new URL(
+          switchLocalePath(Astro.url.pathname, hreflang),
+          Astro.site,
+        ).href,
+      })),
+      {
+        hreflang: "x-default",
+        href: new URL(
+          switchLocalePath(Astro.url.pathname, defaultLocale),
+          Astro.site,
+        ).href,
+      },
+    ]
+  : [];
 ---
 
 <!doctype html>
@@ -18,6 +44,9 @@ const { locale, title = t(locale, "site.title") } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
     <!-- Runs before first paint so the stored or system theme applies without a flash. -->
     <script is:inline>
       (() => {
@@ -45,7 +74,7 @@ const { locale, title = t(locale, "site.title") } = Astro.props;
     >
       {t(locale, "a11y.skipToContent")}
     </a>
-    <SiteHeader locale={locale} />
+    <SiteHeader locale={locale} translated={translated} />
     <slot />
     <div
       id="toast"

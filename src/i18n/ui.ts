@@ -5,6 +5,8 @@ export const defaultLocale: Locale = "en";
 const en = {
   "site.title": "Emin Ahbabović",
   "a11y.skipToContent": "Skip to content",
+  // The language's own name, shown on the switch that leads to it.
+  "lang.name": "English",
 
   "hero.role": "Software engineering student at PTF Zenica.",
   "hero.intro":
@@ -82,6 +84,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
   bs: {
     "site.title": "Emin Ahbabović",
     "a11y.skipToContent": "Preskoči na sadržaj",
+    "lang.name": "Bosanski",
 
     "hero.role": "Student softverskog inženjerstva na PTF-u u Zenici.",
     "hero.intro":

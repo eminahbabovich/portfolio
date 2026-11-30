@@ -5,6 +5,7 @@ import {
   formatMonthYear,
   localeStaticPaths,
   localizePath,
+  switchLocalePath,
 } from "../../src/i18n/utils";
 
 describe("ui strings", () => {
@@ -53,6 +54,29 @@ describe("localizePath", () => {
     expect(localizePath("bs", "/projects/slotbook")).toBe(
       "/bs/projects/slotbook/",
     );
+  });
+});
+
+describe("switchLocalePath", () => {
+  it("keeps the page when switching to Bosnian", () => {
+    expect(switchLocalePath("/", "bs")).toBe("/bs/");
+    expect(switchLocalePath("/projects/slotbook/", "bs")).toBe(
+      "/bs/projects/slotbook/",
+    );
+  });
+
+  it("keeps the page when switching to English", () => {
+    expect(switchLocalePath("/bs/", "en")).toBe("/");
+    expect(switchLocalePath("/bs/cv/", "en")).toBe("/cv/");
+  });
+
+  it("returns the same page for the current locale", () => {
+    expect(switchLocalePath("/about/", "en")).toBe("/about/");
+    expect(switchLocalePath("/bs/about", "bs")).toBe("/bs/about/");
+  });
+
+  it("only treats a whole first segment as a locale prefix", () => {
+    expect(switchLocalePath("/bsx/", "en")).toBe("/bsx/");
   });
 });
 
