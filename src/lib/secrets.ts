@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 
-export type SecretName = "GITHUB_TOKEN";
+export type SecretName =
+  "GITHUB_TOKEN" | "RESEND_API_KEY" | "TURNSTILE_SECRET_KEY";
 
 /**
  * A secret from the dashboard or .dev.vars, or undefined while it is not set. Generated

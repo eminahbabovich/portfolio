@@ -26,9 +26,17 @@
       "id": "84bf002349ad4a08af5c891913c3c338",
     },
   ],
-  // Secrets (GITHUB_TOKEN, later RESEND_API_KEY, TURNSTILE_SECRET_KEY) are set in the
+  // Secrets (GITHUB_TOKEN, RESEND_API_KEY, TURNSTILE_SECRET_KEY) are set in the
   // dashboard and in .dev.vars, and read through src/lib/secrets.ts. Not listed under
   // "secrets.required": wrangler then refuses to deploy until they exist, and the
   // dashboard only accepts secrets once the Worker has code.
-  // AI, ratelimits and the contact vars are added in later steps.
+  // Contact form: 3 messages a minute per IP. namespace_id is any number unique in the account.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
+  // AI and CHAT_LIMITER are added in phase 6.
 }
