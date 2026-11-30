@@ -7,6 +7,32 @@ started: 2026-10-31
 finished: 2026-11-14
 commitCount: 51
 branch: roomsplit
+# TODO(emin): confirm these three milestones. Hash, diffstat and date come from the roomsplit repo.
+commits:
+  - {
+      type: feat,
+      message: "Tačna podjela u feninzima, nijedan fening ne fali",
+      hash: 77b86931d75ba6ec0b959a8517e1c352903cd4d8,
+      added: 263,
+      removed: 0,
+      date: 2026-11-01T12:33:18Z,
+    }
+  - {
+      type: feat,
+      message: "Najmanje uplata da se izravnaju svi balansi",
+      hash: cdaf156e645e1f5226ff9f6c37f5256acd267b1c,
+      added: 481,
+      removed: 0,
+      date: 2026-11-01T12:53:42Z,
+    }
+  - {
+      type: chore,
+      message: "Dockerfile i health check za deploy",
+      hash: 721fd25271e22351c447fe0bf683b7eddb227608,
+      added: 66,
+      removed: 10,
+      date: 2026-11-08T11:16:05Z,
+    }
 stack: [Spring Boot, PostgreSQL, React, Docker]
 live: https://roomsplit-seven.vercel.app
 repo: https://github.com/eminahbabovich/roomsplit

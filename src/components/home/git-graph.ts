@@ -43,7 +43,7 @@ function dotElements(dot: GraphDot): SVGElement[] {
     cx: dot.x,
     cy: dot.y,
     r: 6,
-    class: "graph-dot graph-dot-main",
+    class: `graph-dot graph-dot-main${dot.kind === "end" ? " graph-dot-end" : ""}`,
     "data-row": dot.row,
   });
   if (dot.kind !== "head") return [ring];
@@ -58,6 +58,8 @@ function dotElements(dot: GraphDot): SVGElement[] {
  * resize, when fonts arrive and when images load. Positions always come from the real
  * rows, so the graph never drifts from the content.
  */
+let graphs = 0;
+
 function initGraph(root: HTMLElement): void {
   const canvas = root.querySelector<SVGSVGElement>("[data-graph-svg]");
   if (!canvas) return;
@@ -66,8 +68,35 @@ function initGraph(root: HTMLElement): void {
   // Redraws replace the lines and dots, but the HEAD pulse lives outside them: re-inserting
   // it would restart its one-time animation.
   const pulse = svg("circle", { r: 6, class: "graph-pulse" });
-  const drawing = svg("g", {});
-  canvas.replaceChildren(pulse, drawing);
+  // The graph draws itself as the page scrolls (REDESIGN.md §7): everything below the
+  // reveal line is clipped away. A branch leaves main when its project comes into view
+  // and merges back once you scroll past it. With reduced motion it is all there at once.
+  const clipId = `graph-clip-${++graphs}`;
+  const reveal = svg("rect", { x: -40, y: -40, width: 400, height: 0 });
+  const clip = svg("clipPath", { id: clipId });
+  clip.appendChild(reveal);
+  const defs = svg("defs", {});
+  defs.appendChild(clip);
+  const drawing = svg("g", { "clip-path": `url(#${clipId})` });
+  canvas.replaceChildren(defs, pulse, drawing);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let revealed = 0;
+  let revealFrame = 0;
+  const update = () => {
+    revealFrame = 0;
+    // Once drawn, a part stays drawn when you scroll back up.
+    const edge = still.matches
+      ? Number.MAX_SAFE_INTEGER / 2
+      : innerHeight * 0.85 - root.getBoundingClientRect().top;
+    revealed = Math.max(revealed, edge);
+    reveal.setAttribute("height", String(Math.round(revealed + 40)));
+  };
+  const scheduleReveal = () => {
+    if (!revealFrame) revealFrame = requestAnimationFrame(update);
+  };
+  update();
+  addEventListener("scroll", scheduleReveal, { passive: true });
+  addEventListener("resize", scheduleReveal, { passive: true });
 
   const draw = () => {
     frame = 0;

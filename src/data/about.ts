@@ -43,6 +43,8 @@ export const about = {
     },
     { name: { en: "German", bs: "Njemački" }, level: { en: "B1", bs: "B1" } },
   ] satisfies LanguageSkill[],
-  /** First commit of this site's repository. */
+  /** First commit of this site's repository (5af2c95). */
   siteStarted: new Date("2026-11-29"),
+  // TODO(emin): when did you enrol at PTF? History shows it once there is a date.
+  enrolled: null as Date | null,
 } as const;

@@ -1,0 +1,17 @@
+---
+// The heading of a home page section: one commit on main in the git graph.
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+}
+
+const { id, title, lead } = Astro.props;
+---
+
+<div>
+  <h2 id={id} class="text-section" data-commit="commit" data-lane="0">
+    {title}
+  </h2>
+  {lead && <p class="mt-4 max-w-text text-body">{lead}</p>}
+</div>

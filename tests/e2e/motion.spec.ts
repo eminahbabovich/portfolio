@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { githubResult } from "./fixtures/github";
 
 test.beforeEach(async ({ page }) => {
@@ -49,4 +49,39 @@ test.describe("photo", () => {
     await photo.focus();
     await expect(colour).toHaveCSS("opacity", "1");
   });
+});
+
+const revealed = (page: Page) =>
+  page.evaluate(() => {
+    const rect = document.querySelector("[data-graph-svg] clipPath rect");
+    const svg = document.querySelector("[data-graph-svg]");
+    return {
+      shown: Number(rect?.getAttribute("height") ?? 0),
+      total: Number(svg?.getAttribute("height") ?? 0),
+    };
+  });
+
+test("the graph draws itself as the page scrolls and stays drawn", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const start = await revealed(page);
+  expect(start.shown).toBeLessThan(start.total);
+  await page.mouse.wheel(0, 2500);
+  await expect
+    .poll(async () => (await revealed(page)).shown)
+    .toBeGreaterThan(start.shown + 1000);
+  const scrolled = (await revealed(page)).shown;
+  await page.mouse.wheel(0, -2500);
+  await page.waitForTimeout(200);
+  expect((await revealed(page)).shown).toBe(scrolled);
+});
+
+test("with reduced motion the whole graph is there at once", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const { shown, total } = await revealed(page);
+  expect(shown).toBeGreaterThan(total);
 });

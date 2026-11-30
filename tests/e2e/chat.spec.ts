@@ -2,7 +2,7 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 import { stubTurnstile } from "./fixtures/turnstile";
 
 const ANSWER =
-  "He built two projects with it:\n\n* **SlotBook**, see [the case study](/projects/slotbook/)\n* RoomSplit\n\nEmail ahbabovicemin2005@gmail.com for more.";
+  "He built two projects with it:\n\n* **SlotBook**, see [the case study](/projects/slotbook/)\n* RoomSplit\n\nEmail hello@eminahbabovic.com for more.";
 
 interface Sent {
   locale: string;
@@ -70,8 +70,8 @@ test("a suggested question gets a streamed, linked answer", async ({
     dialog.getByRole("link", { name: "the case study" }),
   ).toHaveAttribute("href", "/projects/slotbook/");
   await expect(
-    dialog.getByRole("link", { name: "ahbabovicemin2005@gmail.com" }),
-  ).toHaveAttribute("href", "mailto:ahbabovicemin2005@gmail.com");
+    dialog.getByRole("link", { name: "hello@eminahbabovic.com" }),
+  ).toHaveAttribute("href", "mailto:hello@eminahbabovic.com");
   expect(sent[0]).toMatchObject({
     locale: "en",
     messages: [
@@ -79,6 +79,42 @@ test("a suggested question gets a streamed, linked answer", async ({
     ],
     token: "stub-token",
     session: "",
+  });
+});
+
+test("the $ ask line opens the assistant with the typed question", async ({
+  page,
+}) => {
+  const sent = await mockChat(page);
+  await page.goto("/");
+  const ask = page.getByRole("region", { name: "Ask about my work" });
+  await ask
+    .getByRole("textbox", { name: "Your question" })
+    .fill("Does he know Docker?");
+  await ask.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(panel(page).getByRole("log")).toContainText(
+    "He built two projects",
+  );
+  expect(sent[0]?.messages).toEqual([
+    { role: "user", content: "Does he know Docker?" },
+  ]);
+});
+
+test("a suggested question under $ ask is sent as it is", async ({ page }) => {
+  const sent = await mockChat(page);
+  await page.goto("/bs/");
+  await page
+    .getByRole("region", { name: "Pitaj o mom radu" })
+    .getByRole("button", { name: "Šta je Emin napravio u Spring Bootu?" })
+    .click();
+  await expect(panel(page).getByRole("log")).toContainText(
+    "He built two projects",
+  );
+  expect(sent[0]).toMatchObject({
+    locale: "bs",
+    messages: [
+      { role: "user", content: "Šta je Emin napravio u Spring Bootu?" },
+    ],
   });
 });
 
@@ -165,7 +201,7 @@ test("when the assistant rests it offers the email", async ({ page }) => {
     dialog.getByRole("button", { name: "Kopiraj email" }),
   ).toBeVisible();
   await expect(
-    dialog.getByRole("link", { name: "ahbabovicemin2005@gmail.com" }),
+    dialog.getByRole("link", { name: "hello@eminahbabovic.com" }),
   ).toBeVisible();
 });
 

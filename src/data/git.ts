@@ -7,4 +7,8 @@ export const git = {
   tag: "open-to-internships",
   branchPrefix: "feature/",
   mergeType: "merge",
+  /** The last node at the bottom of the graph. */
+  initial: "initial commit",
+  prompt: "$",
+  ask: "ask",
 } as const;

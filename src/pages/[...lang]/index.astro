@@ -2,9 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroHead from "../../components/home/HeroHead.astro";
 import ProjectBranch from "../../components/home/ProjectBranch.astro";
+import StackMatrix from "../../components/home/StackMatrix.astro";
+import HistorySection from "../../components/home/HistorySection.astro";
+import LatelySection from "../../components/home/LatelySection.astro";
+import AskSection from "../../components/home/AskSection.astro";
+import ContactSection from "../../components/home/ContactSection.astro";
 import GitGraph from "../../components/home/GitGraph.astro";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
-import { getProject } from "../../lib/projects";
+import { getProjects } from "../../lib/projects";
 import { cv } from "../../data/cv";
 import { personJsonLd, requireSite } from "../../lib/seo";
 import { t } from "../../i18n/ui";
@@ -12,7 +17,7 @@ import { t } from "../../i18n/ui";
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
-const slotbook = await getProject(locale, "slotbook");
+const projects = await getProjects(locale);
 ---
 
 <BaseLayout
@@ -27,9 +32,20 @@ const slotbook = await getProject(locale, "slotbook");
   <main id="main" class="mx-auto max-w-site px-4 md:px-6">
     <div data-graph class="graph-root relative">
       <GitGraph />
-      <div class="flex max-w-content flex-col gap-24 pt-10 pb-24 md:gap-40 md:pt-16 md:pb-40">
+      <div class="flex max-w-content flex-col gap-24 pt-10 pb-16 md:gap-40 md:pt-16 md:pb-24">
         <HeroHead locale={locale} cvHref={cv.files[locale]} />
-        <ProjectBranch locale={locale} project={slotbook} side="right" />
+        {projects.map((project, index) => (
+          <ProjectBranch
+            locale={locale}
+            project={project}
+            side={index % 2 === 0 ? "right" : "left"}
+          />
+        ))}
+        <StackMatrix locale={locale} />
+        <HistorySection locale={locale} />
+        <LatelySection locale={locale} />
+        <AskSection locale={locale} />
+        <ContactSection locale={locale} />
       </div>
     </div>
   </main>
