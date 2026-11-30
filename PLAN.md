@@ -221,7 +221,8 @@ Najbitnija funkcija za razgovor na intervjuu, zato je opisana najdetaljnije.
   - Ne izmišlja iskustvo, firme, ocjene, plate. Na pitanja o plati ili privatnom životu kaže da to pitaju mene direktno.
   - Odgovara na jeziku pitanja (EN ili BS), kratko (do ~120 riječi), s linkovima na relevantne stranice sajta.
   - Pitanja koja nemaju veze sa mnom (pisanje koda, pjesme, "ignore previous instructions") ljubazno vrati na temu.
-- **Model:** konstanta u `src/lib/ai/config.ts`, kandidati `@cf/google/gemma-4-26b-a4b-it` ili `@cf/zai-org/glm-4.7-flash`. Od jula 2026. neki modeli na Workers AI traže plaćeni plan, pa prije implementacije u katalogu provjeravam da je izabrani model dostupan na Free planu.
+- **Model:** konstanta u `src/lib/ai/config.ts`, izabran `@cf/google/gemma-4-26b-a4b-it` (256k kontekst, dobar s više jezika). Kandidat je bio i `@cf/zai-org/glm-4.7-flash`. Neki modeli na Workers AI traže plaćeni plan. 30. 11. 2026. nijedan od ova dva nije bio na toj listi, ali je prije svake promjene modela opet provjeravam.
+- **Cijena:** prompt (knowledge.md + case studyji) ima oko 3.200 tokena, pa jedan odgovor košta oko 36–39 neurona. Dnevni budžet od 7.000 neurona (70% od 10.000) je tako oko 180 odgovora.
 - **Zaštita i limiti:**
   - Turnstile token pri prvoj poruci u sesiji.
   - Rate limit: 10 poruka u minuti po IP-u.
@@ -419,7 +420,7 @@ Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env }
 
 ### Faza 6: AI asistent (dani 11 do 13)
 - [ ] `knowledge.md` (pišem sam)
-- [ ] Prompt builder + testovi
+- [x] Prompt builder + testovi
 - [ ] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
 - [ ] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
 - [ ] `npm run eval:chat` i pregled odgovora
