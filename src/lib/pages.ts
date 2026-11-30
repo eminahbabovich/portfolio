@@ -9,8 +9,11 @@ export interface PageCard {
   path: string;
   title: string;
   description: string;
-  /** Short label in an accent pill above the title. */
+  /** Short label in an inverse pill above the title. */
   kicker?: string;
+  /** A project's branch: the share image draws it off main, in its colour. */
+  branch?: string;
+  slug?: string;
 }
 
 /**
@@ -36,6 +39,8 @@ export async function pageCards(locale: Locale): Promise<PageCard[]> {
       title: project.data.title,
       description: project.data.summary,
       kicker: t(locale, "project.caseStudy"),
+      branch: project.data.branch,
+      slug: project.slug,
     })),
     {
       path: "/about/",
