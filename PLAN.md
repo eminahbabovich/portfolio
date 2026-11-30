@@ -412,7 +412,7 @@ Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi
 ### Faza 5: živi podaci i kontakt forma (dani 9 i 10)
 - [x] `/api/github` + KV keš + GitHub kartica s heatmapom i zadnjim commitom
 - [x] Sat i status kartica
-- [ ] Kontakt forma: Turnstile, honeypot, rate limit, Resend
+- [x] Kontakt forma: Turnstile, honeypot, rate limit, Resend
 - **Gotovo kad:** GitHub kartica prikazuje prave podatke i preživi kad GitHub ne odgovara, poruka iz forme stigne na moj Gmail i Reply ide posjetiocu.
 
 Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env } from "cloudflare:workers"`.
