@@ -2,11 +2,9 @@ import { Command } from "cmdk";
 import { useEffect, useRef, useState } from "react";
 import type { PaletteData, PaletteRun } from "../../lib/palette";
 import { paletteScore } from "../../lib/palette-search";
+import { OPEN_PALETTE_EVENT, OPEN_TERMINAL_EVENT } from "../../lib/events";
 import { setThemePreference } from "../../lib/theme";
 import { showToast } from "../ui/toast";
-
-/** Dispatched on document to open the palette once it is mounted. */
-export const OPEN_PALETTE_EVENT = "palette:open";
 
 function download(href: string) {
   const link = document.createElement("a");
@@ -37,6 +35,9 @@ async function run(action: PaletteRun, data: PaletteData) {
     case "theme":
       setThemePreference(action.preference);
       showToast(data.toasts.theme[action.preference]);
+      return;
+    case "terminal":
+      document.dispatchEvent(new Event(OPEN_TERMINAL_EVENT));
       return;
   }
 }

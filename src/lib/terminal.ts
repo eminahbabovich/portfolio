@@ -7,6 +7,23 @@ import { stack } from "../data/stack";
 import { locales, t, type Locale } from "../i18n/ui";
 import { localizePath, switchLocalePath } from "../i18n/utils";
 
+/** Strings for the terminal window itself (the commands' text is in TerminalData). */
+export interface TerminalUi {
+  label: string;
+  greeting: string;
+  prompt: string;
+  input: string;
+  close: string;
+  emailCopied: string;
+  copyBlocked: string;
+  theme: { light: string; dark: string; system: string };
+}
+
+export interface TerminalPayload {
+  data: TerminalData;
+  ui: TerminalUi;
+}
+
 export interface TerminalInput {
   locale: Locale;
   pathname: string;
@@ -92,6 +109,27 @@ export function buildTerminalData({
       sudo: tl("terminal.sudo"),
       rm: tl("terminal.rm"),
       coffee: tl("terminal.coffee"),
+    },
+  };
+}
+
+export function buildTerminalPayload(input: TerminalInput): TerminalPayload {
+  const { locale } = input;
+  return {
+    data: buildTerminalData(input),
+    ui: {
+      label: t(locale, "terminal.label"),
+      greeting: t(locale, "terminal.greeting"),
+      prompt: t(locale, "terminal.prompt"),
+      input: t(locale, "terminal.input"),
+      close: t(locale, "terminal.close"),
+      emailCopied: t(locale, "toast.emailCopied"),
+      copyBlocked: t(locale, "toast.copyBlocked"),
+      theme: {
+        light: t(locale, "toast.themeLight"),
+        dark: t(locale, "toast.themeDark"),
+        system: t(locale, "toast.themeSystem"),
+      },
     },
   };
 }

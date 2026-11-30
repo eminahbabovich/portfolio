@@ -1,7 +1,8 @@
 // Loaded on first open (see PaletteTrigger.astro), so React and cmdk stay out of the first load.
 import { createRoot } from "react-dom/client";
 import type { PaletteData } from "../../lib/palette";
-import { CommandPalette, OPEN_PALETTE_EVENT } from "./CommandPalette";
+import { OPEN_PALETTE_EVENT } from "../../lib/events";
+import { CommandPalette } from "./CommandPalette";
 
 let mounted = false;
 

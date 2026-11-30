@@ -1,0 +1,66 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { getProjects } from "../../lib/projects";
+import { serializeJsonLd } from "../../lib/seo";
+import { buildTerminalPayload } from "../../lib/terminal";
+
+interface Props {
+  locale: Locale;
+  translated: boolean;
+}
+
+const { locale, translated } = Astro.props;
+const projects = (await getProjects(locale)).map((project) => ({
+  slug: project.slug,
+  title: project.data.title,
+  summary: project.data.summary,
+}));
+const payload = buildTerminalPayload({
+  locale,
+  pathname: Astro.url.pathname,
+  translated,
+  projects,
+});
+---
+
+<script
+  type="application/json"
+  id="terminal-data"
+  set:html={serializeJsonLd(payload)}
+/>
+<script>
+  import { OPEN_TERMINAL_EVENT } from "../../lib/events";
+  import type * as TerminalModule from "./terminal";
+
+  let terminal: Promise<typeof TerminalModule> | undefined;
+  const open = () => {
+    terminal ??= import("./terminal");
+    void terminal.then((module) => module.openTerminal());
+  };
+
+  const isTyping = (target: EventTarget | null) =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+  document.addEventListener(OPEN_TERMINAL_EVENT, open);
+  addEventListener("keydown", (event) => {
+    // The physical key left of 1, so it also works on layouts where ` is a dead key.
+    if (
+      event.code === "Backquote" &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      !isTyping(event.target)
+    ) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>
+
+<style is:global>
+  .terminal-font {
+    font-family: var(--font-jetbrains);
+  }
+</style>

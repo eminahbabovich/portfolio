@@ -11,7 +11,8 @@ export type PaletteRun =
   | { type: "download"; href: string }
   | { type: "external"; href: string }
   | { type: "copy-email"; email: string }
-  | { type: "theme"; preference: ThemePreference };
+  | { type: "theme"; preference: ThemePreference }
+  | { type: "terminal" };
 
 export interface PaletteItem {
   id: string;
@@ -140,6 +141,7 @@ export function buildPaletteData({
             type: "navigate",
             href: `${localizePath(locale, "/")}#ask-title`,
           }),
+          item("terminal", "palette.terminal", { type: "terminal" }),
           ...languageItems,
           item(
             "theme-light",
