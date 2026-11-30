@@ -13,6 +13,7 @@ import {
 } from "../lib/seo";
 import { profile } from "../data/profile";
 import SiteHeader from "../components/ui/SiteHeader.astro";
+import TerminalTrigger from "../components/terminal/TerminalTrigger.astro";
 
 interface Props {
   locale: Locale;
@@ -98,6 +99,7 @@ const ogImage = new URL(
       })();
     </script>
     <Font cssVariable="--font-mona" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-jetbrains" />
     <slot name="head" />
   </head>
   <body>
@@ -115,8 +117,13 @@ const ogImage = new URL(
       aria-live="polite"
       class="toast pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-widget bg-text px-4 py-3 text-15 font-semibold text-bg"
     ></div>
+    <TerminalTrigger locale={locale} translated={translated} />
   </body>
 </html>
+
+<script>
+  import "../scripts/site";
+</script>
 
 <style is:global>
   .toast {

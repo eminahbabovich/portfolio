@@ -33,6 +33,17 @@ export default defineConfig({
       fallbacks: ["sans-serif"],
       display: "swap",
     },
+    {
+      // Terminal only. Not preloaded: the file downloads when the terminal first shows text.
+      provider: fontProviders.fontsource(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains",
+      weights: ["400"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["monospace"],
+      display: "swap",
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

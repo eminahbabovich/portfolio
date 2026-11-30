@@ -1,0 +1,124 @@
+import { Command } from "cmdk";
+import { useEffect, useRef, useState } from "react";
+import type { PaletteData, PaletteRun } from "../../lib/palette";
+import { paletteScore } from "../../lib/palette-search";
+import { OPEN_PALETTE_EVENT, OPEN_TERMINAL_EVENT } from "../../lib/events";
+import { setThemePreference } from "../../lib/theme";
+import { showToast } from "../ui/toast";
+
+function download(href: string) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.download = "";
+  link.click();
+}
+
+async function run(action: PaletteRun, data: PaletteData) {
+  switch (action.type) {
+    case "navigate":
+      window.location.assign(action.href);
+      return;
+    case "download":
+      download(action.href);
+      return;
+    case "external":
+      window.open(action.href, "_blank", "noopener,noreferrer");
+      return;
+    case "copy-email":
+      try {
+        await navigator.clipboard.writeText(action.email);
+        showToast(data.toasts.emailCopied);
+      } catch {
+        showToast(`${data.toasts.copyBlocked} ${action.email}`, 6000);
+      }
+      return;
+    case "theme":
+      setThemePreference(action.preference);
+      showToast(data.toasts.theme[action.preference]);
+      return;
+    case "terminal":
+      document.dispatchEvent(new Event(OPEN_TERMINAL_EVENT));
+      return;
+  }
+}
+
+interface Props {
+  data: PaletteData;
+}
+
+export function CommandPalette({ data }: Props) {
+  // Mounted on the first open, so it starts open.
+  const [open, setOpen] = useState(true);
+  // Radix only refocuses its own Dialog.Trigger; this palette opens from outside, so it
+  // remembers what had focus (the header button, or the page for Ctrl+K) and returns there.
+  const returnFocus = useRef<Element | null>(document.activeElement);
+
+  useEffect(() => {
+    const show = () => {
+      returnFocus.current = document.activeElement;
+      setOpen(true);
+    };
+    document.addEventListener(OPEN_PALETTE_EVENT, show);
+    return () => document.removeEventListener(OPEN_PALETTE_EVENT, show);
+  }, []);
+
+  const changeOpen = (next: boolean) => {
+    setOpen(next);
+    if (next) return;
+    const target = returnFocus.current;
+    // After Radix has finished closing, or it would take focus away again.
+    setTimeout(() => {
+      if (target instanceof HTMLElement && target.isConnected) target.focus();
+    }, 0);
+  };
+
+  return (
+    <Command.Dialog
+      open={open}
+      onOpenChange={changeOpen}
+      label={data.label}
+      // Items pass their label as the first keyword (see below).
+      filter={(_value, search, keywords = []) =>
+        paletteScore(search, keywords[0] ?? "", keywords.slice(1))
+      }
+      overlayClassName="fixed inset-0 z-40 bg-bg/80"
+      contentClassName="fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[36rem] -translate-x-1/2 overflow-hidden rounded-card border border-line bg-surface text-text"
+    >
+      <div className="border-b border-line p-3">
+        <Command.Input
+          placeholder={data.placeholder}
+          className="w-full rounded-widget border border-line bg-bg px-4 py-3 text-17 placeholder:text-muted"
+        />
+      </div>
+      <Command.List className="max-h-[min(60vh,26rem)] overflow-y-auto overscroll-contain p-2">
+        <Command.Empty className="px-3 py-6 text-15 text-muted">
+          {data.empty}
+        </Command.Empty>
+        {data.groups
+          .filter((group) => group.items.length > 0)
+          .map((group) => (
+            <Command.Group
+              key={group.id}
+              heading={group.heading}
+              className="mb-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-13 [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted"
+            >
+              {group.items.map((item) => (
+                <Command.Item
+                  key={item.id}
+                  value={item.id}
+                  keywords={[item.label, ...item.keywords]}
+                  onSelect={() => {
+                    changeOpen(false);
+                    void run(item.run, data);
+                  }}
+                  className="cursor-pointer rounded-widget px-3 py-2.5 text-17 data-[selected=true]:bg-surface-2 data-[selected=true]:outline-2 data-[selected=true]:-outline-offset-2 data-[selected=true]:outline-focus"
+                >
+                  {item.label}
+                </Command.Item>
+              ))}
+            </Command.Group>
+          ))}
+      </Command.List>
+    </Command.Dialog>
+  );
+}

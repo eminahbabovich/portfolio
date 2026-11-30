@@ -1,0 +1,35 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { getProjects } from "../../lib/projects";
+import { serializeJsonLd } from "../../lib/seo";
+import { buildTerminalPayload } from "../../lib/terminal";
+
+interface Props {
+  locale: Locale;
+  translated: boolean;
+}
+
+const { locale, translated } = Astro.props;
+const projects = (await getProjects(locale)).map((project) => ({
+  slug: project.slug,
+  title: project.data.title,
+  summary: project.data.summary,
+}));
+const payload = buildTerminalPayload({
+  locale,
+  pathname: Astro.url.pathname,
+  translated,
+  projects,
+});
+---
+
+<script
+  type="application/json"
+  id="terminal-data"
+  set:html={serializeJsonLd(payload)}
+/>
+<style is:global>
+  .terminal-font {
+    font-family: var(--font-jetbrains);
+  }
+</style>

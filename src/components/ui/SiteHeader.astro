@@ -2,6 +2,7 @@
 import { locales, t, type Locale } from "../../i18n/ui";
 import { localizePath, switchLocalePath } from "../../i18n/utils";
 import { profile } from "../../data/profile";
+import PaletteTrigger from "../palette/PaletteTrigger.astro";
 
 interface Props {
   locale: Locale;
@@ -26,8 +27,13 @@ const home = localizePath(locale, "/");
 // The hero already carries the name on the home page.
 const onHome = current === home;
 
+// On phones Home is left out to keep one row: the name link (or being on it) covers it.
 const items = [
-  { href: localizePath(locale, "/"), label: t(locale, "nav.home") },
+  {
+    href: localizePath(locale, "/"),
+    label: t(locale, "nav.home"),
+    desktopOnly: true,
+  },
   { href: localizePath(locale, "/projects"), label: t(locale, "nav.projects") },
   { href: localizePath(locale, "/about"), label: t(locale, "nav.about") },
   { href: localizePath(locale, "/cv"), label: t(locale, "nav.cv") },
@@ -49,11 +55,11 @@ function isCurrent(href: string): boolean {
     <nav aria-label={t(locale, "nav.label")}>
       <ul class="flex text-15 sm:gap-1">
         {items.map((item) => (
-          <li>
+          <li class:list={[item.desktopOnly && "hidden sm:block"]}>
             <a
               href={item.href}
               aria-current={isCurrent(item.href) ? "page" : undefined}
-              class="block rounded-widget px-2 py-2 text-muted hover:bg-surface-2 hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-text sm:px-3"
+              class="block rounded-widget px-2 py-2 whitespace-nowrap text-muted hover:bg-surface-2 hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-text sm:px-3"
             >
               {item.label}
             </a>
@@ -71,5 +77,6 @@ function isCurrent(href: string): boolean {
         {item.label}
       </a>
     ))}
+    <PaletteTrigger locale={locale} translated={translated} />
   </div>
 </header>

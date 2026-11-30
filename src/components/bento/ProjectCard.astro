@@ -9,10 +9,18 @@ interface Props {
   project: Project;
   /** Taller image area for the large SlotBook card. */
   tall?: boolean;
+  /** The image is the largest thing on first view (first card on /projects/): load it first. */
+  priority?: boolean;
   class?: string;
 }
 
-const { locale, project, tall = false, class: className } = Astro.props;
+const {
+  locale,
+  project,
+  tall = false,
+  priority = false,
+  class: className,
+} = Astro.props;
 const { data } = project;
 const titleId = `project-${project.slug}`;
 const caseStudy = localizePath(locale, `/projects/${project.slug}`);
@@ -40,6 +48,8 @@ const linkClass =
       alt={data.coverAlt}
       widths={[480, 800, 1200]}
       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
       class="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
     />
   </div>

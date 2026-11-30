@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import { buildPaletteData, type PaletteData } from "../../src/lib/palette";
+
+const projects = [
+  { slug: "slotbook", title: "SlotBook" },
+  { slug: "roomsplit", title: "RoomSplit" },
+];
+
+function find(data: PaletteData, id: string) {
+  const item = data.groups.flatMap((g) => g.items).find((i) => i.id === id);
+  if (!item) throw new Error(`no item ${id}`);
+  return item;
+}
+
+describe("buildPaletteData", () => {
+  const en = buildPaletteData({
+    locale: "en",
+    pathname: "/projects/slotbook/",
+    translated: true,
+    projects,
+  });
+  const bs = buildPaletteData({
+    locale: "bs",
+    pathname: "/bs/about/",
+    translated: true,
+    projects,
+  });
+
+  it("links pages and projects in the page's language", () => {
+    expect(find(en, "about").run).toEqual({
+      type: "navigate",
+      href: "/about/",
+    });
+    expect(find(bs, "project-slotbook").run).toEqual({
+      type: "navigate",
+      href: "/bs/projects/slotbook/",
+    });
+  });
+
+  it("finds an action by its name in the other language too", () => {
+    const cv = find(en, "download-cv");
+    expect(cv.label).toBe("Download CV");
+    expect(cv.keywords).toContain("Preuzmi CV");
+    expect(find(bs, "theme-dark").keywords).toContain("Switch to dark theme");
+  });
+
+  it("switches language on the same page", () => {
+    expect(find(en, "lang-bs").run).toEqual({
+      type: "navigate",
+      href: "/bs/projects/slotbook/",
+    });
+    expect(find(bs, "lang-en").run).toEqual({
+      type: "navigate",
+      href: "/about/",
+    });
+    expect(find(en, "lang-bs").keywords).toEqual(
+      expect.arrayContaining(["Bosanski", "language", "jezik"]),
+    );
+  });
+
+  it("downloads the CV in the page's language", () => {
+    expect(find(bs, "download-cv").run).toEqual({
+      type: "download",
+      href: "/cv/emin-ahbabovic-cv-bs.pdf",
+    });
+  });
+
+  it("has no language switch on a page without a translation", () => {
+    const notFound = buildPaletteData({
+      locale: "en",
+      pathname: "/404/",
+      translated: false,
+      projects,
+    });
+    const ids = notFound.groups.flatMap((g) => g.items).map((i) => i.id);
+    expect(ids).not.toContain("lang-bs");
+  });
+
+  it("gives every item a unique id and a label", () => {
+    const items = en.groups.flatMap((g) => g.items);
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    for (const item of items) expect(item.label.trim()).not.toBe("");
+  });
+});
