@@ -14,6 +14,7 @@ import {
 import { profile } from "../data/profile";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import TerminalTrigger from "../components/terminal/TerminalTrigger.astro";
+import ChatData from "../components/chat/ChatData.astro";
 
 interface Props {
   locale: Locale;
@@ -118,6 +119,7 @@ const ogImage = new URL(
       class="toast pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-widget bg-text px-4 py-3 text-15 font-semibold text-bg"
     ></div>
     <TerminalTrigger locale={locale} translated={translated} />
+    <ChatData locale={locale} />
   </body>
 </html>
 

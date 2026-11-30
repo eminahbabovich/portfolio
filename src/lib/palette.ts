@@ -12,7 +12,8 @@ export type PaletteRun =
   | { type: "external"; href: string }
   | { type: "copy-email"; email: string }
   | { type: "theme"; preference: ThemePreference }
-  | { type: "terminal" };
+  | { type: "terminal" }
+  | { type: "chat" };
 
 export interface PaletteItem {
   id: string;
@@ -137,10 +138,7 @@ export function buildPaletteData({
             type: "copy-email",
             email: profile.email,
           }),
-          item("ask", "action.askAboutMe", {
-            type: "navigate",
-            href: `${localizePath(locale, "/")}#ask-title`,
-          }),
+          item("ask", "action.askAboutMe", { type: "chat" }),
           item("terminal", "palette.terminal", { type: "terminal" }),
           ...languageItems,
           item(

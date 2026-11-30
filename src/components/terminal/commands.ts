@@ -17,6 +17,7 @@ export type Effect =
   | { type: "navigate"; href: string }
   | { type: "download"; href: string }
   | { type: "theme"; preference: ThemePreference | "toggle" }
+  | { type: "chat"; question: string }
   | { type: "clear" }
   | { type: "exit" };
 
@@ -47,7 +48,6 @@ export interface TerminalData {
   stack: string[];
   /** Same page in each language; null on pages without a translation. */
   lang: { hrefs: Record<string, string> | null; current: string };
-  ask: { href: string };
   messages: {
     notFound: string;
     openUsage: string;
@@ -193,7 +193,7 @@ export function runCommand(input: string, data: TerminalData): CommandResult {
       if (!rest) return error(messages.askUsage);
       return {
         lines: [{ text: messages.askOpening }],
-        effect: { type: "navigate", href: data.ask.href },
+        effect: { type: "chat", question: rest },
       };
     case "clear":
       return { lines: [], effect: { type: "clear" } };

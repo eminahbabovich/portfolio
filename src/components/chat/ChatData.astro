@@ -1,0 +1,17 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { buildChatData } from "../../lib/ai/chat-data";
+import { serializeJsonLd } from "../../lib/seo";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<script
+  type="application/json"
+  id="chat-data"
+  set:html={serializeJsonLd(buildChatData(locale, import.meta.env.DEV))}
+/>

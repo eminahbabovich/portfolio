@@ -120,11 +120,11 @@ describe("runCommand", () => {
     expect(runCommand("theme blue", en).lines[0]?.tone).toBe("error");
   });
 
-  it("ask needs a question and goes to the assistant", () => {
+  it("ask needs a question and hands it to the assistant", () => {
     expect(runCommand("ask", en).lines[0]?.tone).toBe("error");
     expect(runCommand("ask what is SlotBook?", bs).effect).toEqual({
-      type: "navigate",
-      href: "/bs/#ask-title",
+      type: "chat",
+      question: "what is SlotBook?",
     });
   });
 

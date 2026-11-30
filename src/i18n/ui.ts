@@ -127,6 +127,16 @@ const en = {
   "chat.error.question_too_long": "Shorten the question to {max} characters.",
   "chat.error.invalid_request":
     "The question did not arrive in one piece. Reload the page and ask again.",
+  "ask.inputLabel": "Your question",
+  "ask.placeholder": "Ask a question",
+  "ask.send": "Ask",
+  "chat.close": "Close the assistant",
+  "chat.writing": "The assistant is writing…",
+  "chat.you": "You",
+  "chat.assistant": "Assistant",
+  "chat.disclaimer": "AI can make mistakes. For anything important, email me.",
+  "chat.error.network":
+    "The assistant did not answer. Check your connection and ask again.",
   "now.title": "Now",
 
   "palette.open": "Quick actions",
@@ -185,7 +195,7 @@ const en = {
   "terminal.themeUsage": "Usage: theme, or theme light, dark or system.",
   "terminal.askUsage":
     "Usage: ask <question>, for example: ask what did you build with Spring Boot?",
-  "terminal.askOpening": "The assistant is on the home page. Taking you there.",
+  "terminal.askOpening": "Opening the assistant with your question.",
   "terminal.sudo": "Nice try. Guests can't use sudo here.",
   "terminal.rm": "Permission denied. This site stays up.",
   "terminal.coffee": "Error 418: I'm a teapot.",
@@ -322,6 +332,16 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "chat.error.question_too_long": "Skrati pitanje na {max} znakova.",
     "chat.error.invalid_request":
       "Pitanje nije stiglo cijelo. Osvježi stranicu i pitaj ponovo.",
+    "ask.inputLabel": "Tvoje pitanje",
+    "ask.placeholder": "Postavi pitanje",
+    "ask.send": "Pitaj",
+    "chat.close": "Zatvori asistenta",
+    "chat.writing": "Asistent piše…",
+    "chat.you": "Ti",
+    "chat.assistant": "Asistent",
+    "chat.disclaimer": "AI može pogriješiti. Za sve važno piši mi mailom.",
+    "chat.error.network":
+      "Asistent nije odgovorio. Provjeri internet i pitaj ponovo.",
     "now.title": "Trenutno",
 
     "palette.open": "Brze akcije",
@@ -379,7 +399,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "terminal.themeUsage": "Upotreba: theme, ili theme light, dark ili system.",
     "terminal.askUsage":
       "Upotreba: ask <pitanje>, npr. ask šta si napravio u Spring Bootu?",
-    "terminal.askOpening": "Asistent je na početnoj stranici. Vodim te tamo.",
+    "terminal.askOpening": "Otvaram asistenta s tvojim pitanjem.",
     "terminal.sudo": "Dobar pokušaj. Gost ovdje ne može koristiti sudo.",
     "terminal.rm": "Pristup odbijen. Sajt ostaje gdje je.",
     "terminal.coffee": "Greška 418: ja sam čajnik.",

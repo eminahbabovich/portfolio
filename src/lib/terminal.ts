@@ -94,7 +94,6 @@ export function buildTerminalData({
         : null,
       current: locale,
     },
-    ask: { href: `${localizePath(locale, "/")}#ask-title` },
     messages: {
       notFound: tl("terminal.notFound"),
       openUsage: tl("terminal.openUsage"),
