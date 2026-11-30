@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /og-template/
 
 Sitemap: https://eminahbabovic.com/sitemap.xml

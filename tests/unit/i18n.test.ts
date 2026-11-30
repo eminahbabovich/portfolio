@@ -4,6 +4,7 @@ import {
   formatDateRange,
   formatMonthYear,
   localeStaticPaths,
+  localeOfPath,
   localizePath,
   switchLocalePath,
 } from "../../src/i18n/utils";
@@ -54,6 +55,16 @@ describe("localizePath", () => {
     expect(localizePath("bs", "/projects/slotbook")).toBe(
       "/bs/projects/slotbook/",
     );
+  });
+});
+
+describe("localeOfPath", () => {
+  it("reads the locale from the prefix", () => {
+    expect(localeOfPath("/")).toBe("en");
+    expect(localeOfPath("/projects/")).toBe("en");
+    expect(localeOfPath("/bs/")).toBe("bs");
+    expect(localeOfPath("/bs/cv/")).toBe("bs");
+    expect(localeOfPath("/bsx/")).toBe("en");
   });
 });
 

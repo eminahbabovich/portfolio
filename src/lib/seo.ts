@@ -16,6 +16,24 @@ export const ogLocale: Record<Locale, string> = {
   bs: "bs_BA",
 };
 
+/** Share images are 1200×630, the size LinkedIn and most other sites crop to. */
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+export function ogKey(pathname: string): string {
+  const neutral = switchLocalePath(pathname, defaultLocale);
+  return neutral.split("/").filter(Boolean).join("-") || "home";
+}
+
+/** Where the share image of a page lives: /og/bs/projects-slotbook.jpg. Made by `npm run og`. */
+export function ogImagePath(pathname: string, locale: Locale): string {
+  return `/og/${locale}/${ogKey(pathname)}.jpg`;
+}
+
+/** The page `npm run og` photographs for that image. */
+export function ogTemplatePath(pathname: string, locale: Locale): string {
+  return `/og-template/${locale}/${ogKey(pathname)}/`;
+}
+
 export interface Alternate {
   hreflang: Locale | "x-default";
   href: string;

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { links } from "../../src/data/links";
 import {
   alternatesFor,
+  ogImagePath,
+  ogTemplatePath,
   personJsonLd,
   requireSite,
   serializeJsonLd,
@@ -66,5 +68,16 @@ describe("sitemapXml", () => {
 describe("requireSite", () => {
   it("fails instead of guessing a domain", () => {
     expect(() => requireSite(undefined)).toThrow(/site/);
+  });
+});
+
+describe("ogImagePath", () => {
+  it("names the image after the page, per locale", () => {
+    expect(ogImagePath("/", "en")).toBe("/og/en/home.jpg");
+    expect(ogImagePath("/bs/", "bs")).toBe("/og/bs/home.jpg");
+    expect(ogImagePath("/bs/projects/slotbook/", "bs")).toBe(
+      "/og/bs/projects-slotbook.jpg",
+    );
+    expect(ogTemplatePath("/about/", "en")).toBe("/og-template/en/about/");
   });
 });

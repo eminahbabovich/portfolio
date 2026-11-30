@@ -160,6 +160,13 @@ test("every sitemap URL is a page that exists", async ({ page, request }) => {
       "href",
       url,
     );
+    // A missing image means `npm run og` was not run after adding the page.
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    const imageResponse = await request.get(new URL(image ?? "").pathname);
+    expect(imageResponse.status(), `${path} share image`).toBe(200);
+    expect(imageResponse.headers()["content-type"]).toContain("image/jpeg");
   }
 });
 

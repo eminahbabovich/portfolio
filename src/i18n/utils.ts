@@ -22,6 +22,15 @@ export function localizePath(locale: Locale, path: string): string {
   return prefixed === "/" ? prefixed : `${prefixed}/`;
 }
 
+/** The locale a site path belongs to, from its prefix. */
+export function localeOfPath(pathname: string): Locale {
+  const first = pathname.split("/").filter(Boolean)[0];
+  return (
+    locales.find((locale) => locale !== defaultLocale && locale === first) ??
+    defaultLocale
+  );
+}
+
 /** The same page in another locale: drops the current locale prefix, then applies the target's. */
 export function switchLocalePath(pathname: string, target: Locale): string {
   const segments = pathname.split("/").filter(Boolean);

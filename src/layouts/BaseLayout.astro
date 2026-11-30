@@ -5,6 +5,8 @@ import { locales, t, type Locale } from "../i18n/ui";
 import { switchLocalePath } from "../i18n/utils";
 import {
   alternatesFor,
+  ogImagePath,
+  ogImageSize,
   ogLocale,
   requireSite,
   serializeJsonLd,
@@ -36,6 +38,11 @@ const canonical = translated
   ? new URL(switchLocalePath(Astro.url.pathname, locale), site).href
   : null;
 const alternates = translated ? alternatesFor(Astro.url.pathname, site) : [];
+// Pages without their own image (the 404) share the home page's.
+const ogImage = new URL(
+  ogImagePath(translated ? Astro.url.pathname : "/", locale),
+  site,
+).href;
 ---
 
 <!doctype html>
@@ -60,7 +67,11 @@ const alternates = translated ? alternatesFor(Astro.url.pathname, site) : [];
       .map((other) => (
         <meta property="og:locale:alternate" content={ogLocale[other]} />
       ))}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(ogImageSize.width)} />
+    <meta property="og:image:height" content={String(ogImageSize.height)} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && (
       <script
         is:inline
