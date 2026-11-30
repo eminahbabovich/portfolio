@@ -70,7 +70,7 @@ Kontrasti su provjereni za WCAG AA (tekst na pozadini i muted na karticama u obj
 
 ### Tipografija
 
-Jedna porodica: **Mona Sans** (GitHubov open-source font, OFL licenca). Ima osu širine od 75 do 125, pa isti font daje i uske i široke naslove. Podržava č ć š ž đ (latin-ext). Učitava se self-hosted preko Fontsource (`@fontsource-variable/mona-sans`) ili Astro Fonts API.
+Jedna porodica: **Mona Sans** (GitHubov open-source font, OFL licenca). Ima osu širine od 75 do 125, pa isti font daje i uske i široke naslove. Podržava č ć š ž đ (latin-ext). Učitava se self-hosted preko Astro Fonts API, kao jedan smanjeni fajl od oko 62 KB (`scripts/subset-font.py`): samo znakovi koje sajt koristi i debljine 400 do 800. Fontsource verzija je bila dva fajla od ukupno 131 KB. Zbog OFL rezervisanog imena "Mona" smanjeni font se zove Tempered Sans.
 
 - Ime u hero kartici: širina 125, debljina 800, `clamp(56px, 9vw, 120px)`, line-height 0.92, blago stisnut razmak slova.
 - Naslovi: širina 112, debljina 700.

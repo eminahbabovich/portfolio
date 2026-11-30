@@ -24,14 +24,22 @@ export default defineConfig({
   },
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: "Mona Sans",
+      // Mona Sans cut down to what the site uses (scripts/subset-font.py, `npm run font`):
+      // one file of about 60 KB instead of two of 131 KB.
+      provider: fontProviders.local(),
+      name: "Tempered Sans",
       cssVariable: "--font-mona",
-      weights: ["200 900"],
-      styles: ["normal"],
-      subsets: ["latin", "latin-ext"],
       fallbacks: ["sans-serif"],
       display: "swap",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/tempered-sans.woff2"],
+            weight: "400 800",
+            style: "normal",
+          },
+        ],
+      },
     },
     {
       // Terminal only. Not preloaded: the file downloads when the terminal first shows text.
