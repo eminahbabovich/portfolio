@@ -222,7 +222,9 @@ Najbitnija funkcija za razgovor na intervjuu, zato je opisana najdetaljnije.
   - Odgovara na jeziku pitanja (EN ili BS), kratko (do ~120 riječi), s linkovima na relevantne stranice sajta.
   - Pitanja koja nemaju veze sa mnom (pisanje koda, pjesme, "ignore previous instructions") ljubazno vrati na temu.
 - **Model:** konstanta u `src/lib/ai/config.ts`, izabran `@cf/google/gemma-4-26b-a4b-it` (256k kontekst, dobar s više jezika). Kandidat je bio i `@cf/zai-org/glm-4.7-flash`. Neki modeli na Workers AI traže plaćeni plan. 30. 11. 2026. nijedan od ova dva nije bio na toj listi, ali je prije svake promjene modela opet provjeravam.
-- **Cijena:** prompt (knowledge.md + case studyji) ima oko 3.200 tokena, pa jedan odgovor košta oko 36–39 neurona. Dnevni budžet od 7.000 neurona (70% od 10.000) je tako oko 180 odgovora.
+- **Cijena:** prompt (knowledge.md + case studyji) ima oko 6.000 tokena, a jedan odgovor je u probama koštao 55–60 neurona. Dnevni budžet od 7.000 neurona (70% od 10.000) je tako oko 120 odgovora. Model po defaultu prvo "razmišlja". To je isključeno (`enable_thinking: false`), jer bi trošilo tokene i kasnilo s prvom riječi. Brojač u KV sabira neurone koje Workers AI javi u svakom dijelu streama.
+- **Turnstile i sesija:** prvo pitanje traži Turnstile token. Uz odgovor server vrati potpisanu sesiju (HMAC, 30 minuta), pa sljedeća pitanja u razgovoru ne traže novi token.
+- **Lokalno:** samo `npm run dev` zove pravi model (treba `wrangler login`). Build, preview i testovi rade bez prijave i ne troše neurone, a `/api/chat` tamo vrati fallback poruku.
 - **Zaštita i limiti:**
   - Turnstile token pri prvoj poruci u sesiji.
   - Rate limit: 10 poruka u minuti po IP-u.
@@ -421,7 +423,7 @@ Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env }
 ### Faza 6: AI asistent (dani 11 do 13)
 - [ ] `knowledge.md` (pišem sam)
 - [x] Prompt builder + testovi
-- [ ] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
+- [x] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
 - [ ] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
 - [ ] `npm run eval:chat` i pregled odgovora
 - **Gotovo kad:** svih ~15 eval pitanja daje tačne odgovore ili pošteno "ne znam", trik pitanja ne prolaze, odgovara na jeziku pitanja.

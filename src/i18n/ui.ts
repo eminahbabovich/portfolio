@@ -119,6 +119,14 @@ const en = {
     "The message was not sent. Email me at {email} instead.",
   "form.error.network":
     "The server did not answer. Check your connection and send again.",
+  "chat.fallback": "The assistant is resting for today. Email me instead.",
+  "chat.error.rate_limited":
+    "Several questions came from your network in the last minute. Wait a minute and ask again.",
+  "chat.error.turnstile_failed":
+    "The spam check did not pass. Reload the page and ask again.",
+  "chat.error.question_too_long": "Shorten the question to {max} characters.",
+  "chat.error.invalid_request":
+    "The question did not arrive in one piece. Reload the page and ask again.",
   "now.title": "Now",
 
   "palette.open": "Quick actions",
@@ -306,6 +314,14 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
       "Poruka nije poslana. Piši mi direktno na {email}.",
     "form.error.network":
       "Server nije odgovorio. Provjeri internet i pošalji ponovo.",
+    "chat.fallback": "Asistent se danas odmara. Piši mi mailom.",
+    "chat.error.rate_limited":
+      "S tvoje mreže je u zadnjoj minuti stiglo više pitanja. Sačekaj minutu pa pitaj ponovo.",
+    "chat.error.turnstile_failed":
+      "Provjera protiv spama nije prošla. Osvježi stranicu i pitaj ponovo.",
+    "chat.error.question_too_long": "Skrati pitanje na {max} znakova.",
+    "chat.error.invalid_request":
+      "Pitanje nije stiglo cijelo. Osvježi stranicu i pitaj ponovo.",
     "now.title": "Trenutno",
 
     "palette.open": "Brze akcije",

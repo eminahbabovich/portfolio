@@ -1,4 +1,5 @@
 // @ts-check
+import process from "node:process";
 import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
@@ -9,7 +10,13 @@ export default defineConfig({
   // Static by default: every page is prerendered, only src/pages/api/** opts out.
   output: "static",
   // Images are optimized at build time with Sharp, so production needs no IMAGES binding.
-  adapter: cloudflare({ imageService: "compile" }),
+  adapter: cloudflare({
+    imageService: "compile",
+    // Workers AI only runs on Cloudflare and needs `wrangler login`. Only `astro dev` talks
+    // to it; build, preview and the tests run without a login and never spend neurons,
+    // so there /api/chat answers with its fallback message.
+    remoteBindings: process.argv.includes("dev"),
+  }),
   // No sessions: avoids an auto-provisioned SESSION KV namespace.
   session: false,
   // The whole stylesheet is ~5 KB gzipped: inlining it saves a render-blocking request.
