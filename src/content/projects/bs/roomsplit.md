@@ -5,7 +5,8 @@ lead: RoomSplit vodi zajedničke troškove cimera i prijatelja na jednom mjestu,
 role: Radio sam sam, od backenda do deploya
 started: 2026-10-31
 finished: 2026-11-14
-commits: 51
+commitCount: 51
+branch: roomsplit
 stack: [Spring Boot, PostgreSQL, React, Docker]
 live: https://roomsplit-seven.vercel.app
 repo: https://github.com/eminahbabovich/roomsplit

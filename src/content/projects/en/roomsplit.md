@@ -5,7 +5,8 @@ lead: RoomSplit keeps shared expenses for roommates and friends in one place, fr
 role: Sole developer, backend to deployment
 started: 2026-10-31
 finished: 2026-11-14
-commits: 51
+commitCount: 51
+branch: roomsplit
 stack: [Spring Boot, PostgreSQL, React, Docker]
 live: https://roomsplit-seven.vercel.app
 repo: https://github.com/eminahbabovich/roomsplit

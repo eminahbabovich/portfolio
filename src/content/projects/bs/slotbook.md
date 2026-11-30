@@ -5,7 +5,34 @@ lead: SlotBook služi za rezervaciju stolova u čitaonici, treninga, sala za sas
 role: Radio sam sam, od backenda do deploya
 started: 2026-11-10
 finished: 2026-11-28
-commits: 235
+commitCount: 235
+branch: slotbook
+# TODO(emin): confirm these three milestones. Hash, diffstat and date come from the SlotBook repo.
+commits:
+  - {
+      type: feat,
+      message: "Baza odbija preklapanje rezervacija",
+      hash: 2b6d9e3aa9bef7f24ee32ec8c5336030e67cfab5,
+      added: 146,
+      removed: 0,
+      date: 2026-11-14T07:51:15Z,
+    }
+  - {
+      type: test,
+      message: "Dvadeset istovremenih rezervacija, prolazi jedna",
+      hash: b29346f60531907c82165e33b4cb7a3b130c5f15,
+      added: 156,
+      removed: 1,
+      date: 2026-11-14T09:08:15Z,
+    }
+  - {
+      type: feat,
+      message: "Frontend uživo na Vercelu",
+      hash: 87afe22c61857a111ff02504e10807948f075c6a,
+      added: 22,
+      removed: 12,
+      date: 2026-11-25T18:13:13Z,
+    }
 stack: [Spring Boot, PostgreSQL, React, Testcontainers]
 live: https://slot-book-delta.vercel.app
 repo: https://github.com/eminahbabovich/SlotBook
