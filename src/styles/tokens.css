@@ -21,6 +21,10 @@
   --color-accent-ink: #171c23;
   --color-focus: #171c23;
 
+  /* Form states only (contact form). Both pass AA on --color-surface. */
+  --color-error: #b3261e;
+  --color-success: #1e7b34;
+
   /* Temper colors: only for the sheen on the wow card. */
   --color-temper-straw: #e9c46a;
   --color-temper-bronze: #b87333;
@@ -61,6 +65,8 @@
     --color-text: #eef1f4;
     --color-muted: #a7b1bc;
     --color-focus: #ffb627;
+    --color-error: #ff8a80;
+    --color-success: #7bd88f;
   }
 
   /* Without JS the inline theme script never runs; follow the system setting instead. */
@@ -74,6 +80,8 @@
       --color-text: #eef1f4;
       --color-muted: #a7b1bc;
       --color-focus: #ffb627;
+      --color-error: #ff8a80;
+      --color-success: #7bd88f;
     }
   }
 }

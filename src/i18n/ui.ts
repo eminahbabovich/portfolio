@@ -85,6 +85,40 @@ const en = {
   "stack.title": "Stack",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
+  "contact.writeMessage": "Write a message",
+
+  "form.title": "Send me a message",
+  "form.lead":
+    "About an internship, a job or one of my projects. I reply to the email you enter.",
+  "form.name": "Name",
+  "form.email": "Email",
+  "form.message": "Message",
+  "form.counter": "{count} of {max} characters",
+  "form.honeypot": "Leave this field empty",
+  "form.send": "Send message",
+  "form.sending": "Sending…",
+  "form.sent": "Message sent. I'll reply within a few days.",
+  "form.turnstile": "Spam protection by Cloudflare Turnstile.",
+  "form.privacy": "Cloudflare privacy policy",
+  "form.error.name_missing": "Write your name.",
+  "form.error.name_too_long": "Shorten the name to {max} characters.",
+  "form.error.email_missing": "Write your email address, so I can reply.",
+  "form.error.email_invalid":
+    "The email address looks incomplete. Check it, for example name@example.com.",
+  "form.error.message_missing": "Write a message.",
+  "form.error.message_too_long": "Shorten the message to {max} characters.",
+  "form.error.invalid_request":
+    "Some fields need fixing. The messages are under them.",
+  "form.error.rate_limited":
+    "Several messages came from your network in the last minute. Wait a minute and send again.",
+  "form.error.turnstile_failed":
+    "The spam check did not pass. Reload the page and send again.",
+  "form.error.not_configured":
+    "The form is not set up yet. Email me at {email} instead.",
+  "form.error.send_failed":
+    "The message was not sent. Email me at {email} instead.",
+  "form.error.network":
+    "The server did not answer. Check your connection and send again.",
   "now.title": "Now",
 
   "palette.open": "Quick actions",
@@ -238,6 +272,40 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "stack.title": "Tehnologije",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",
+    "contact.writeMessage": "Napiši poruku",
+
+    "form.title": "Pošalji mi poruku",
+    "form.lead":
+      "Za praksu, posao ili pitanje o nekom projektu. Odgovaram na email koji upišeš.",
+    "form.name": "Ime",
+    "form.email": "Email",
+    "form.message": "Poruka",
+    "form.counter": "{count} od {max} znakova",
+    "form.honeypot": "Ovo polje ostavi prazno",
+    "form.send": "Pošalji poruku",
+    "form.sending": "Šaljem…",
+    "form.sent": "Poruka je poslana. Odgovaram u roku od nekoliko dana.",
+    "form.turnstile": "Zaštitu od spama radi Cloudflare Turnstile.",
+    "form.privacy": "Cloudflare pravila privatnosti",
+    "form.error.name_missing": "Upiši svoje ime.",
+    "form.error.name_too_long": "Skrati ime na {max} znakova.",
+    "form.error.email_missing": "Upiši email adresu, da ti mogu odgovoriti.",
+    "form.error.email_invalid":
+      "Email adresa izgleda nepotpuno. Provjeri je, npr. ime@primjer.com.",
+    "form.error.message_missing": "Napiši poruku.",
+    "form.error.message_too_long": "Skrati poruku na {max} znakova.",
+    "form.error.invalid_request":
+      "Neka polja treba ispraviti. Poruke su ispod njih.",
+    "form.error.rate_limited":
+      "S tvoje mreže je u zadnjoj minuti stiglo više poruka. Sačekaj minutu pa pošalji ponovo.",
+    "form.error.turnstile_failed":
+      "Provjera protiv spama nije prošla. Osvježi stranicu i pošalji ponovo.",
+    "form.error.not_configured":
+      "Forma još nije podešena. Piši mi direktno na {email}.",
+    "form.error.send_failed":
+      "Poruka nije poslana. Piši mi direktno na {email}.",
+    "form.error.network":
+      "Server nije odgovorio. Provjeri internet i pošalji ponovo.",
     "now.title": "Trenutno",
 
     "palette.open": "Brze akcije",

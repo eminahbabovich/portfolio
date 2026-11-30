@@ -1,0 +1,187 @@
+---
+import { contact } from "../../data/contact";
+import { profile } from "../../data/profile";
+import { t, type Locale } from "../../i18n/ui";
+import { CONTACT_LIMITS, type ContactErrorCode } from "../../lib/contact";
+import { serializeJsonLd } from "../../lib/seo";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const tl = (key: Parameters<typeof t>[1]) => t(locale, key);
+const fill = (text: string, values: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+
+const codes: ContactErrorCode[] = [
+  "name_missing",
+  "name_too_long",
+  "email_missing",
+  "email_invalid",
+  "message_missing",
+  "message_too_long",
+  "invalid_request",
+  "rate_limited",
+  "turnstile_failed",
+  "not_configured",
+  "send_failed",
+];
+const maxFor: Partial<Record<ContactErrorCode, number>> = {
+  name_too_long: CONTACT_LIMITS.name,
+  message_too_long: CONTACT_LIMITS.message,
+};
+// Everything the script says, already in this page's language.
+const strings = {
+  send: tl("form.send"),
+  sending: tl("form.sending"),
+  sent: tl("form.sent"),
+  counter: tl("form.counter"),
+  max: CONTACT_LIMITS.message,
+  network: tl("form.error.network"),
+  errors: Object.fromEntries(
+    codes.map((code) => [
+      code,
+      fill(tl(`form.error.${code}`), {
+        max: maxFor[code] ?? "",
+        email: profile.email,
+      }),
+    ]),
+  ),
+};
+const siteKey = import.meta.env.DEV
+  ? contact.turnstileTestSiteKey
+  : contact.turnstileSiteKey;
+
+const field =
+  "w-full rounded-widget border border-line bg-surface px-3 py-2 text-17 aria-invalid:border-error";
+const label = "text-15 font-semibold";
+const error = "text-15 text-error";
+---
+
+<section
+  id="contact"
+  aria-labelledby="form-title"
+  class:list={["scroll-mt-8", className]}
+>
+  <h2 id="form-title" class="text-30">
+    {tl("form.title")}
+  </h2>
+  <p class="mt-2 max-w-[60ch] text-17 text-muted">{tl("form.lead")}</p>
+
+  <form
+    class="mt-6 grid max-w-[40rem] gap-5"
+    novalidate
+    data-contact-form
+    data-site-key={siteKey}
+    data-action={contact.turnstileAction}
+  >
+    <div class="grid gap-1.5">
+      <label for="contact-name" class={label}>
+        {tl("form.name")}
+      </label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        maxlength={CONTACT_LIMITS.name}
+        aria-describedby="contact-name-error"
+        class={field}
+      />
+      <p id="contact-name-error" class={error} hidden></p>
+    </div>
+
+    <div class="grid gap-1.5">
+      <label for="contact-email" class={label}>
+        {tl("form.email")}
+      </label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        spellcheck="false"
+        required
+        maxlength={CONTACT_LIMITS.email}
+        aria-describedby="contact-email-error"
+        class={field}
+      />
+      <p id="contact-email-error" class={error} hidden></p>
+    </div>
+
+    <div class="grid gap-1.5">
+      <label for="contact-message" class={label}>
+        {tl("form.message")}
+      </label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="6"
+        required
+        maxlength={CONTACT_LIMITS.message}
+        aria-describedby="contact-message-error contact-message-count"
+        class:list={[field, "resize-y"]}
+      ></textarea>
+      <div class="flex flex-wrap justify-between gap-x-4">
+        <p id="contact-message-error" class={error} hidden></p>
+        <p
+          id="contact-message-count"
+          class="ml-auto text-13 text-muted"
+          data-counter
+        >
+          {fill(tl("form.counter"), { count: 0, max: CONTACT_LIMITS.message })}
+        </p>
+      </div>
+    </div>
+
+    <!-- Honeypot: off screen and out of the accessibility tree; only bots fill it in. -->
+    <div
+      class="absolute -left-[9999px] size-px overflow-hidden"
+      aria-hidden="true"
+    >
+      <label for="contact-website">{tl("form.honeypot")}</label>
+      <input
+        id="contact-website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div data-turnstile></div>
+
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <button
+        type="submit"
+        class="min-h-11 rounded-widget bg-accent px-5 font-semibold text-accent-ink aria-disabled:opacity-70"
+        data-submit
+      >
+        {tl("form.send")}
+      </button>
+      <p role="status" aria-live="polite" class="text-15" data-status></p>
+    </div>
+
+    <p class="text-13 text-muted">
+      {tl("form.turnstile")}{" "}
+      <a
+        href="https://www.cloudflare.com/privacypolicy/"
+        class="underline decoration-line underline-offset-4 hover:decoration-text"
+      >
+        {tl("form.privacy")}
+      </a>
+    </p>
+  </form>
+
+  <script
+    type="application/json"
+    id="contact-strings"
+    set:html={serializeJsonLd(strings)}
+  />
+</section>
