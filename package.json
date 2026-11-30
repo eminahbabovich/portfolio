@@ -19,6 +19,7 @@
     "cv:pdf": "playwright test --project=cv",
     "og": "playwright test --project=og",
     "font": "python scripts/subset-font.py",
+    "eval:chat": "node scripts/eval-chat.mjs",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "postinstall": "node scripts/workers-ci-build.mjs"

@@ -1,13 +1,16 @@
 ---
-interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
   href: string;
   variant?: "primary" | "secondary";
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, variant = "primary", ...attrs } = Astro.props;
 ---
 
 <a
+  {...attrs}
   href={href}
   class:list={[
     "inline-flex min-h-11 items-center rounded-widget px-5 text-15 font-semibold transition-colors",

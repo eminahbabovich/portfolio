@@ -2,7 +2,11 @@ import { Command } from "cmdk";
 import { useEffect, useRef, useState } from "react";
 import type { PaletteData, PaletteRun } from "../../lib/palette";
 import { paletteScore } from "../../lib/palette-search";
-import { OPEN_PALETTE_EVENT, OPEN_TERMINAL_EVENT } from "../../lib/events";
+import {
+  OPEN_PALETTE_EVENT,
+  OPEN_TERMINAL_EVENT,
+  openChat,
+} from "../../lib/events";
 import { setThemePreference } from "../../lib/theme";
 import { showToast } from "../ui/toast";
 
@@ -38,6 +42,9 @@ async function run(action: PaletteRun, data: PaletteData) {
       return;
     case "terminal":
       document.dispatchEvent(new Event(OPEN_TERMINAL_EVENT));
+      return;
+    case "chat":
+      openChat();
       return;
   }
 }

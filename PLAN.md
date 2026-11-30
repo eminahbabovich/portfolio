@@ -221,7 +221,10 @@ Najbitnija funkcija za razgovor na intervjuu, zato je opisana najdetaljnije.
   - Ne izmišlja iskustvo, firme, ocjene, plate. Na pitanja o plati ili privatnom životu kaže da to pitaju mene direktno.
   - Odgovara na jeziku pitanja (EN ili BS), kratko (do ~120 riječi), s linkovima na relevantne stranice sajta.
   - Pitanja koja nemaju veze sa mnom (pisanje koda, pjesme, "ignore previous instructions") ljubazno vrati na temu.
-- **Model:** konstanta u `src/lib/ai/config.ts`, kandidati `@cf/google/gemma-4-26b-a4b-it` ili `@cf/zai-org/glm-4.7-flash`. Od jula 2026. neki modeli na Workers AI traže plaćeni plan, pa prije implementacije u katalogu provjeravam da je izabrani model dostupan na Free planu.
+- **Model:** konstanta u `src/lib/ai/config.ts`, izabran `@cf/google/gemma-4-26b-a4b-it` (256k kontekst, dobar s više jezika). Kandidat je bio i `@cf/zai-org/glm-4.7-flash`. Neki modeli na Workers AI traže plaćeni plan. 30. 11. 2026. nijedan od ova dva nije bio na toj listi, ali je prije svake promjene modela opet provjeravam.
+- **Cijena:** prompt (knowledge.md + case studyji) ima oko 6.000 tokena, a jedan odgovor je u probama koštao 55–60 neurona. Dnevni budžet od 7.000 neurona (70% od 10.000) je tako oko 120 odgovora. Model po defaultu prvo "razmišlja". To je isključeno (`enable_thinking: false`), jer bi trošilo tokene i kasnilo s prvom riječi. Brojač u KV sabira neurone koje Workers AI javi u svakom dijelu streama.
+- **Turnstile i sesija:** prvo pitanje traži Turnstile token. Uz odgovor server vrati potpisanu sesiju (HMAC, 30 minuta), pa sljedeća pitanja u razgovoru ne traže novi token.
+- **Lokalno:** samo `npm run dev` zove pravi model (treba `wrangler login`). Build, preview i testovi rade bez prijave i ne troše neurone, a `/api/chat` tamo vrati fallback poruku.
 - **Zaštita i limiti:**
   - Turnstile token pri prvoj poruci u sesiji.
   - Rate limit: 10 poruka u minuti po IP-u.
@@ -418,11 +421,11 @@ Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi
 Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env } from "cloudflare:workers"`.
 
 ### Faza 6: AI asistent (dani 11 do 13)
-- [ ] `knowledge.md` (pišem sam)
-- [ ] Prompt builder + testovi
-- [ ] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
-- [ ] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
-- [ ] `npm run eval:chat` i pregled odgovora
+- [x] `knowledge.md` (pišem sam)
+- [x] Prompt builder + testovi
+- [x] `/api/chat` sa streamingom, Turnstile, rate limit, dnevni limit, fallback poruka
+- [x] Chat panel (desktop panel, mobilni bottom sheet), predložena pitanja, povezano s paletom i terminalom
+- [x] `npm run eval:chat` i pregled odgovora
 - **Gotovo kad:** svih ~15 eval pitanja daje tačne odgovore ili pošteno "ne znam", trik pitanja ne prolaze, odgovara na jeziku pitanja.
 
 Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free planu i koliko neurona troši tipičan odgovor, pa iz toga računam dnevni limit. Znanje dolazi samo iz `src/content/ai/` i case studyja.
