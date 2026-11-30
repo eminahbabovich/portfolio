@@ -188,7 +188,8 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 ### 5.3 Kontakt forma
 - Polja: ime, email, poruka (max 2000 znakova) + skriveno "honeypot" polje.
 - Turnstile (nevidljiv) + rate limit (npr. 3 poruke po minuti po IP-u).
-- Worker šalje mail preko Resend API-ja na moj Gmail. `reply-to` je email posjetioca, pa samo kliknem Reply.
+- Worker šalje mail preko Resend API-ja na `hello@eminahbabovic.com`, a Email Routing ga prosljeđuje u Gmail. `reply-to` je email posjetioca, pa samo kliknem Reply. Gmail adresa zato nigdje ne stoji u konfiguraciji.
+- Forma je na dnu `/about` (`/about#contact`), kontakt kartica na početnoj vodi do nje. Zod i Turnstile skripta se učitaju tek kad neko klikne u formu.
 - Jasne poruke: "Message sent. I'll reply within a few days." i greške koje kažu šta je pošlo po zlu ("Email address looks incomplete").
 
 ### 5.4 Komandna paleta (Ctrl/⌘ + K)
@@ -326,10 +327,8 @@ portfolio/
 | `GITHUB_TOKEN` | secret | GitHub API |
 | `RESEND_API_KEY` | secret | slanje maila |
 | `TURNSTILE_SECRET_KEY` | secret | provjera Turnstile tokena |
-| `PUBLIC_TURNSTILE_SITE_KEY` | var (javno) | Turnstile widget |
-| `CONTACT_TO_EMAIL` | var | moj Gmail |
 
-Lokalno: `.dev.vars` (nikad u git). KV na free planu ima 1.000 upisa dnevno, što je i dalje dosta za brojače na portfoliju.
+Turnstile site key (javan) i adresa primaoca stoje u `src/data/contact.ts`, ne u varijablama. Lokalno: `.dev.vars` (nikad u git). KV na free planu ima 1.000 upisa dnevno, što je i dalje dosta za brojače na portfoliju.
 
 ---
 
@@ -494,7 +493,7 @@ HTTPS certifikat Cloudflare postavlja automatski. U SSL/TLS podešavanjima treba
 
 **Za Fazu 5 i 6:**
 
-9. Turnstile → Add widget → domena `eminahbabovic.com` (i `localhost` za razvoj; Turnstile ima i zvanične test ključeve u dokumentaciji). Site key ide u var, secret u `wrangler secret put TURNSTILE_SECRET_KEY`.
+9. Turnstile → Add widget → domena `eminahbabovic.com` (i `localhost` za razvoj; Turnstile ima i zvanične test ključeve u dokumentaciji). Site key ide u `src/data/contact.ts`, secret u `TURNSTILE_SECRET_KEY` (dashboard ili `wrangler secret put`).
 10. Resend: nalog, dodati domenu, Resend da DNS zapise (DKIM, SPF i MX na poddomeni `send.`, pa se ne sudara s Email Routingom), dodati ih u Cloudflare DNS, sačekati verifikaciju, napraviti API ključ samo za slanje → `wrangler secret put RESEND_API_KEY`.
 11. GitHub → Settings → Developer settings → Fine-grained token, bez dodatnih dozvola (samo javni podaci) → `wrangler secret put GITHUB_TOKEN`.
 
