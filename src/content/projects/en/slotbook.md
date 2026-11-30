@@ -44,4 +44,8 @@ Stripe can deliver the same event more than once, even at the same moment. `Stri
 
 An admin can put a tablet by the door that shows today's slots. People who are not members yet scan the code and book from their phone.
 
-<!-- TODO(emin): "What I would do differently today", in your own words. -->
+## What I would do differently today
+
+I would test every kind of notification, not just the one I started with. `PushApiTest` only checked push for a waitlist offer. Once push notifications were in, a reminder created one row for email and one for each browser, but an older index allowed only one reminder row per booking. `sendReminders` runs as one transaction, so a single user with notifications turned on could break reminders for everyone in that batch. That code was in production. I only found the bug when a test for the reminder text failed on that index, and I don't know whether a batch actually failed there.
+
+I would also give every end-to-end test its own data. A Playwright test once failed after 90 seconds because I picked a slot that another test had already taken in the same organisation. The code was fine. The test wasn't.

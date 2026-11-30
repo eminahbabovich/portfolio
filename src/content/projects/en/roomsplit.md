@@ -46,4 +46,10 @@ Each expense has its shares. Fetching that list in the same query as a page woul
 
 When you add an expense, the split updates live as you change who takes part.
 
-<!-- TODO(emin): "What I would do differently today", in your own words. -->
+## What I would do differently today
+
+I would use Testcontainers from day one. The database tests ran against my local PostgreSQL and read variables from `.env`. Once I ran the command from the wrong folder and the tests started without them. In SlotBook the tests start their own database in Docker and don't depend on my machine.
+
+I would build login the way I did in SlotBook. RoomSplit has only a JWT that lasts 60 minutes, with no refresh token and no server-side logout. At first I kept the token in `localStorage`, so logging in in one tab overwrote the token in the others. I only saw it when I tried three users in the same browser. I moved it to `sessionStorage`, but now every new tab asks you to log in again. I also left rate limiting on login and on join codes for later. Today it would go in from the start.
+
+I would rotate the leftover cent. Right now it always goes to the first people in the list, so over many expenses the same people pay a cent or two more.

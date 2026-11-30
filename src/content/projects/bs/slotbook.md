@@ -44,4 +44,8 @@ Stripe isti događaj zna poslati više puta, i to u isto vrijeme. `StripeWebhook
 
 Admin može na vrata staviti tablet koji pokazuje današnje termine. Ko još nije član, skenira kod i rezerviše s telefona.
 
-<!-- TODO(emin): "Šta bih danas uradio drugačije", tvojim riječima. -->
+## Šta bih danas uradio drugačije
+
+Testirao bih svaku vrstu obavijesti, ne samo onu s kojom sam počeo. `PushApiTest` je provjeravao push samo za ponudu s liste čekanja. Kad su stigle push obavijesti, podsjetnik je pravio jedan red za mail i po jedan za svaki browser, a stari indeks je dozvoljavao samo jedan red podsjetnika po rezervaciji. `sendReminders` je jedna transakcija, pa je jedan korisnik s uključenim obavijestima mogao oboriti podsjetnike za sve u tom krugu. Taj kod je bio na produkciji. Grešku sam našao tek kad je test za tekst podsjetnika pao na tom indeksu, a da li je tamo neki krug stvarno pao, ne znam.
+
+Svaki e2e test bi dobio svoje podatke. Playwright test mi je jednom pao poslije 90 sekundi, jer sam izabrao termin koji je drugi test u istoj organizaciji već uzeo. Kod je bio dobar, test nije.

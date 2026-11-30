@@ -46,4 +46,10 @@ Svaki trošak ima svoje dijelove. Kad bi se ta lista dohvatala u istom upitu sa 
 
 Dok unosiš trošak, podjela se mijenja uživo, čim promijeniš ko učestvuje.
 
-<!-- TODO(emin): "Šta bih danas uradio drugačije", tvojim riječima. -->
+## Šta bih danas uradio drugačije
+
+Testcontainers bih uključio od prvog dana. Testovi s bazom su išli na moj lokalni PostgreSQL i čitali varijable iz `.env`. Kad sam jednom pokrenuo komandu iz pogrešnog foldera, test je krenuo bez njih. U SlotBooku testovi dižu svoju bazu u Dockeru i ne zavise od mog računara.
+
+Prijavu bih napravio kao u SlotBooku. RoomSplit ima samo JWT koji važi 60 minuta, bez refresh tokena i bez odjave na serveru. Token sam prvo čuvao u `localStorage`, pa je prijava u jednom tabu pregazila token u ostalim. To sam vidio tek kad sam probao s tri korisnika u istom browseru. Prešao sam na `sessionStorage`, ali sad svaki novi tab traži novu prijavu. Ograničenje broja pokušaja za prijavu i kod za pridruživanje sam ostavio za kasnije, a danas bi ušlo odmah.
+
+Ostatak od feninga bih rotirao. Sad uvijek ide prvima u listi, pa kroz mnogo troškova isti ljudi plate koji fening više.
