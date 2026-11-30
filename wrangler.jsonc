@@ -19,5 +19,16 @@
   },
   // Workers Builds runs `wrangler preview` for non-production branches, which requires this block.
   "previews": {},
-  // Bindings (AI, KV, ratelimits, vars) are added in later phases.
+  // GitHub cache and counters. TODO: add the namespace "id" once it exists in the dashboard.
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+    },
+  ],
+  // Set with `wrangler secret put` (production) and .dev.vars (local). Listed here so
+  // `wrangler types` knows them without a .dev.vars file, as in CI.
+  "secrets": {
+    "required": ["GITHUB_TOKEN"],
+  },
+  // AI, ratelimits and the contact vars are added in later steps.
 }
