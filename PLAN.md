@@ -203,7 +203,8 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 - Historija strelicama gore/dolje, Tab dopunjava komande, Esc zatvara.
 
 ### 5.6 Živi podaci
-- `/api/github`: Worker zove GitHub GraphQL (kalendar doprinosa) i REST (zadnji javni push), rezultat kešira 1 sat u KV. Token je fine-grained, samo čitanje javnih podataka, čuva se kao secret.
+- `/api/github`: Worker jednim GraphQL upitom uzme kalendar doprinosa i zadnji commit (bez merge commitova) s javnog repozitorija u koji je zadnje pushano. Rezultat kešira 1 sat u KV, a ispred toga 5 minuta u edge kešu. Token je fine-grained, samo čitanje javnih podataka, čuva se kao secret.
+- Kartica pokazuje zadnjih 26 sedmica: cijela godina bi u kartici širokoj oko 350 px dala ćelije od 6 px. Podaci se učitavaju tek kad je kartica blizu ekrana, a prostor je unaprijed rezervisan, pa se ništa ne pomjera.
 - Ako GitHub ne odgovori, prikazuje se zadnji keširani podatak umjesto prazne kartice.
 - Sat: `Intl.DateTimeFormat` sa `Europe/Sarajevo`, osvježava se svake minute.
 - Status ("Open to internships") i "Sada" su u `src/data/status.ts`. Promijenim red, pushnem, gotovo.
@@ -410,8 +411,8 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi na AI karticu na početnoj (chat dolazi u Fazi 6, tad pitanje ide direktno asistentu). Veličinu bundlea mjerim prije i poslije.
 
 ### Faza 5: živi podaci i kontakt forma (dani 9 i 10)
-- [ ] `/api/github` + KV keš + GitHub kartica s heatmapom i zadnjim commitom
-- [ ] Sat i status kartica
+- [x] `/api/github` + KV keš + GitHub kartica s heatmapom i zadnjim commitom
+- [x] Sat i status kartica
 - [ ] Kontakt forma: Turnstile, honeypot, rate limit, Resend
 - **Gotovo kad:** GitHub kartica prikazuje prave podatke i preživi kad GitHub ne odgovara, poruka iz forme stigne na moj Gmail i Reply ide posjetiocu.
 
