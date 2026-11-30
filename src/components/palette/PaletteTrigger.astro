@@ -1,0 +1,93 @@
+---
+import { t, type Locale } from "../../i18n/ui";
+import { buildPaletteData } from "../../lib/palette";
+import { getProjects } from "../../lib/projects";
+import { serializeJsonLd } from "../../lib/seo";
+
+interface Props {
+  locale: Locale;
+  translated: boolean;
+}
+
+const { locale, translated } = Astro.props;
+const projects = (await getProjects(locale)).map((project) => ({
+  slug: project.slug,
+  title: project.data.title,
+}));
+const data = buildPaletteData({
+  locale,
+  pathname: Astro.url.pathname,
+  translated,
+  projects,
+});
+const label = (shortcut: string) =>
+  `${t(locale, "palette.open")} (${shortcut})`;
+---
+
+<button
+  type="button"
+  data-palette-open
+  data-label-mac={label(t(locale, "palette.shortcutMac"))}
+  data-shortcut-mac={t(locale, "palette.shortcutMac")}
+  aria-label={label(t(locale, "palette.shortcut"))}
+  aria-haspopup="dialog"
+  class="flex h-[38px] min-w-[38px] items-center justify-center gap-2 rounded-widget border border-line px-2 text-15 text-muted hover:bg-surface-2 hover:text-text sm:px-3"
+>
+  <svg
+    aria-hidden="true"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  >
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="m20 20-3.5-3.5"></path>
+  </svg>
+  <kbd data-shortcut class="hidden font-sans sm:inline">
+    {t(locale, "palette.shortcut")}
+  </kbd>
+</button>
+<script
+  type="application/json"
+  id="palette-data"
+  set:html={serializeJsonLd(data)}
+/>
+<script>
+  import type * as PaletteModule from "./mount";
+
+  let palette: Promise<typeof PaletteModule> | undefined;
+  const load = () => (palette ??= import("./mount"));
+  const open = () => {
+    void load().then((module) => module.openPalette());
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "[data-palette-open]",
+  )) {
+    button.addEventListener("click", open);
+    // Start loading when a click looks likely, so the palette opens without a wait.
+    button.addEventListener("pointerenter", load, { once: true });
+    button.addEventListener("focus", load, { once: true });
+
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+      button.setAttribute("aria-label", button.dataset.labelMac ?? "");
+      const shortcut = button.querySelector("[data-shortcut]");
+      if (shortcut) shortcut.textContent = button.dataset.shortcutMac ?? "";
+    }
+  }
+
+  addEventListener("keydown", (event) => {
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      !event.altKey &&
+      !event.shiftKey &&
+      event.key.toLowerCase() === "k"
+    ) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

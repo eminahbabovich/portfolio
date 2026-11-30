@@ -56,12 +56,19 @@ export function buildPaletteData({
 }: PaletteInput): PaletteData {
   const others = locales.filter((other) => other !== locale);
   const inOtherLanguages = (key: UiKey) => others.map((o) => t(o, key));
-  const item = (id: string, key: UiKey, run: PaletteRun): PaletteItem => ({
+  const item = (
+    id: string,
+    key: UiKey,
+    run: PaletteRun,
+    extra: readonly string[] = [],
+  ): PaletteItem => ({
     id,
     label: t(locale, key),
-    keywords: inOtherLanguages(key),
+    keywords: [...inOtherLanguages(key), ...extra],
     run,
   });
+  // "tema" or "theme" finds all three theme items, whatever the inflection in the label.
+  const themeWords = locales.map((l) => t(l, "palette.themeWord"));
   const page = (id: string, key: UiKey, path: string) =>
     item(id, key, { type: "navigate", href: localizePath(locale, path) });
 
@@ -134,18 +141,33 @@ export function buildPaletteData({
             href: `${localizePath(locale, "/")}#ask-title`,
           }),
           ...languageItems,
-          item("theme-light", "palette.themeLight", {
-            type: "theme",
-            preference: "light",
-          }),
-          item("theme-dark", "palette.themeDark", {
-            type: "theme",
-            preference: "dark",
-          }),
-          item("theme-system", "palette.themeSystem", {
-            type: "theme",
-            preference: "system",
-          }),
+          item(
+            "theme-light",
+            "palette.themeLight",
+            {
+              type: "theme",
+              preference: "light",
+            },
+            themeWords,
+          ),
+          item(
+            "theme-dark",
+            "palette.themeDark",
+            {
+              type: "theme",
+              preference: "dark",
+            },
+            themeWords,
+          ),
+          item(
+            "theme-system",
+            "palette.themeSystem",
+            {
+              type: "theme",
+              preference: "system",
+            },
+            themeWords,
+          ),
         ],
       },
       {
