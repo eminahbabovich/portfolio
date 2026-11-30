@@ -98,7 +98,7 @@ const ogImage = new URL(
         document.documentElement.dataset.theme = theme;
       })();
     </script>
-    <Font cssVariable="--font-mona" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-mona" preload />
     <Font cssVariable="--font-jetbrains" />
     <slot name="head" />
   </head>
