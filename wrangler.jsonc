@@ -19,16 +19,16 @@
   },
   // Workers Builds runs `wrangler preview` for non-production branches, which requires this block.
   "previews": {},
-  // GitHub cache and counters. TODO: add the namespace "id" once it exists in the dashboard.
+  // GitHub cache and counters (namespace "portfolio-cache").
   "kv_namespaces": [
     {
       "binding": "CACHE",
+      "id": "84bf002349ad4a08af5c891913c3c338",
     },
   ],
-  // Set with `wrangler secret put` (production) and .dev.vars (local). Listed here so
-  // `wrangler types` knows them without a .dev.vars file, as in CI.
-  "secrets": {
-    "required": ["GITHUB_TOKEN"],
-  },
+  // Secrets (GITHUB_TOKEN, later RESEND_API_KEY, TURNSTILE_SECRET_KEY) are set in the
+  // dashboard and in .dev.vars, and read through src/lib/secrets.ts. Not listed under
+  // "secrets.required": wrangler then refuses to deploy until they exist, and the
+  // dashboard only accepts secrets once the Worker has code.
   // AI, ratelimits and the contact vars are added in later steps.
 }

@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { profile } from "../../data/profile";
 import { getGithubSnapshot } from "../../lib/github";
+import { readSecret } from "../../lib/secrets";
 
 export const prerender = false;
 
@@ -16,7 +17,7 @@ export const GET: APIRoute = async ({ request }) => {
 
   const result = await getGithubSnapshot({
     login: profile.githubUser,
-    token: env.GITHUB_TOKEN,
+    token: readSecret("GITHUB_TOKEN"),
     store: env.CACHE,
     fetcher: fetch,
     now: new Date(),
