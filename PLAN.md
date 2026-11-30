@@ -195,7 +195,7 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 - Otvara se prečicom ili dugmetom (dugme je bitno za mobitel i za ljude koji ne znaju prečicu).
 - Akcije: idi na stranicu ili projekat, Download CV, Copy email, promijeni jezik, promijeni temu, Ask about me, Open terminal, otvori GitHub/LinkedIn.
 - Pretraga radi i na bosanskom i na engleskom nazivu akcije.
-- Učitava se tek kad je browser slobodan (`client:idle`), ne usporava prvi load.
+- Učitava se tek pri prvom otvaranju (prečica ili dugme), a dugme je počne preuzimati već na hover ili fokus. Prvi load je ne dira. Prvobitno je pisalo `client:idle`, ali React i cmdk zajedno imaju oko 85 KB gzip, što je preko budžeta od 80 KB za početnu stranicu.
 
 ### 5.5 Skriveni terminal
 - Otvara se iz palete ("Open terminal") ili tipkom `` ` ``. Lazy load, ne ulazi u početni bundle.
@@ -402,12 +402,12 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 **Ovdje ide link na CV, LinkedIn (Website polje) i GitHub profil.**
 
 ### Faza 4: komandna paleta i terminal (dani 7 i 8)
-- [ ] Paleta po 5.4, dugme za mobitel
-- [ ] Terminal po 5.5, lazy load
+- [x] Paleta po 5.4, dugme za mobitel
+- [x] Terminal po 5.5, lazy load
 - [ ] Testovi za oba
 - **Gotovo kad:** sve iz palete radi tastaturom, terminal komande rade, početni JS i dalje < 80 KB.
 
-Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad samo otvara chat panel (chat dolazi u Fazi 6). Veličinu bundlea mjerim prije i poslije.
+Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi na AI karticu na početnoj (chat dolazi u Fazi 6, tad pitanje ide direktno asistentu). Veličinu bundlea mjerim prije i poslije.
 
 ### Faza 5: živi podaci i kontakt forma (dani 9 i 10)
 - [ ] `/api/github` + KV keš + GitHub kartica s heatmapom i zadnjim commitom
