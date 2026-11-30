@@ -1,9 +1,11 @@
 /*
- * Design tokens ("tempered steel"). Tailwind utilities read these variables, so
- * switching data-theme on <html> re-themes the whole page without new classes.
- * Light values live in @theme; dark values override them below.
+ * Design tokens ("git log --graph", REDESIGN.md §3). Tailwind utilities read these
+ * variables, so switching data-theme on <html> re-themes the page without new classes.
+ * Light values live in @theme; dark values override them below. `static` keeps every
+ * variable in the output: the branch colours are read with var() in scoped CSS and SVG,
+ * never through a utility, and would otherwise be dropped from the light theme.
  */
-@theme {
+@theme static {
   /* Drop Tailwind's default palette, type scale, radii and shadows: tokens only. */
   --color-*: initial;
   --text-*: initial;
@@ -11,30 +13,43 @@
   --shadow-*: initial;
   --font-*: initial;
 
-  --color-bg: #e9ecef;
-  --color-surface: #f7f8f9;
-  --color-surface-2: #dde2e7;
-  --color-line: #c9d0d7;
-  --color-text: #171c23;
-  --color-muted: #56616d;
-  --color-accent: #ffb627;
-  --color-accent-ink: #171c23;
-  --color-focus: #171c23;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-line: #dde2e9;
+  --color-line-strong: #bcc4cf;
+  --color-text: #12161d;
+  --color-body: #3b4452;
+  --color-muted: #5b6576;
+  --color-focus: #12161d;
+  /* Diffstat signs only. */
+  --color-add: #1a7f37;
+  --color-del: #cf222e;
+
+  /* One colour per project branch: the graph line, its nodes, the branch name and the
+     thin line on top of the screenshot. Nowhere else. */
+  --color-branch-slotbook: #9a5a00;
+  --color-branch-roomsplit: #0b7a6a;
+  --color-branch-esekretar: #5b48c9;
+  --color-branch-portfolio: #1f5fd1;
 
   /* Form states only (contact form). Both pass AA on --color-surface. */
   --color-error: #b3261e;
   --color-success: #1e7b34;
 
-  /* Temper colors: only for the sheen on the wow card. */
+  /* Old "tempered steel" tokens, still used by pages that step 3 redesigns.
+     Removed in step 4 of REDESIGN.md §11. */
+  --color-surface-2: #e9ecf0;
+  --color-accent: #ffb627;
+  --color-accent-ink: #171c23;
   --color-temper-straw: #e9c46a;
   --color-temper-bronze: #b87333;
   --color-temper-purple: #6b4c9a;
   --color-temper-blue: #2f6fd6;
 
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
-  /* JetBrains Mono replaces this inside the terminal in phase 4. */
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
 
+  --text-12: 0.75rem;
   --text-13: 0.8125rem;
   --text-15: 0.9375rem;
   --text-17: 1.0625rem;
@@ -42,46 +57,88 @@
   --text-30: 1.875rem;
   --text-40: 2.5rem;
   --text-53: 3.3125rem;
+  --text-section: clamp(2.125rem, 4.4vw, 3.5rem);
+  --text-section--line-height: 1;
+  --text-name: clamp(3.5rem, 10vw, 8.5rem);
+  --text-name--line-height: 0.9;
+  --text-name--letter-spacing: -0.015em;
+  /* Old hero size, still used by the share images. */
   --text-display: clamp(3.5rem, 9vw, 7.5rem);
   --text-display--line-height: 0.92;
 
+  --radius-pill: 4px;
+  --radius-button: 5px;
+  --radius-frame: 6px;
+  /* Old radii, removed in step 4. */
   --radius-widget: 12px;
   --radius-card: 20px;
 
   --container-page: 1240px;
+  /* Graph gutter plus content (REDESIGN.md §3 Layout). */
+  --container-site: 1176px;
+  --container-content: 1080px;
+  --container-text: 680px;
 }
 
 @layer base {
   :root {
     color-scheme: light;
+    /* Where GitGraph draws: the gutter, the main line and the gap between lanes. */
+    --graph-gutter: 36px;
+    --graph-main: 14px;
+    --graph-lane: 12px;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --graph-gutter: 96px;
+      --graph-main: 40px;
+      --graph-lane: 22px;
+    }
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-bg: #171c23;
-    --color-surface: #1f262f;
-    --color-surface-2: #27303b;
-    --color-line: #34404d;
-    --color-text: #eef1f4;
-    --color-muted: #a7b1bc;
-    --color-focus: #ffb627;
+    --color-bg: #10141b;
+    --color-surface: #161b24;
+    --color-line: #232b38;
+    --color-line-strong: #3a4456;
+    --color-text: #e8ecf2;
+    --color-body: #b4bdca;
+    --color-muted: #8b95a5;
+    --color-focus: #e8ecf2;
+    --color-add: #3fb950;
+    --color-del: #f85149;
+    --color-branch-slotbook: #f2a93b;
+    --color-branch-roomsplit: #2bb5a0;
+    --color-branch-esekretar: #8e7cf0;
+    --color-branch-portfolio: #4c8df6;
     --color-error: #ff8a80;
     --color-success: #7bd88f;
+    --color-surface-2: #1d2430;
   }
 
   /* Without JS the inline theme script never runs; follow the system setting instead. */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       color-scheme: dark;
-      --color-bg: #171c23;
-      --color-surface: #1f262f;
-      --color-surface-2: #27303b;
-      --color-line: #34404d;
-      --color-text: #eef1f4;
-      --color-muted: #a7b1bc;
-      --color-focus: #ffb627;
+      --color-bg: #10141b;
+      --color-surface: #161b24;
+      --color-line: #232b38;
+      --color-line-strong: #3a4456;
+      --color-text: #e8ecf2;
+      --color-body: #b4bdca;
+      --color-muted: #8b95a5;
+      --color-focus: #e8ecf2;
+      --color-add: #3fb950;
+      --color-del: #f85149;
+      --color-branch-slotbook: #f2a93b;
+      --color-branch-roomsplit: #2bb5a0;
+      --color-branch-esekretar: #8e7cf0;
+      --color-branch-portfolio: #4c8df6;
       --color-error: #ff8a80;
       --color-success: #7bd88f;
+      --color-surface-2: #1d2430;
     }
   }
 }
@@ -96,6 +153,7 @@
     --color-surface-2: #eef0f2;
     --color-line: #c9d0d7;
     --color-text: #171c23;
+    --color-body: #3b4452;
     --color-muted: #56616d;
   }
 }

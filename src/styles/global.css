@@ -39,8 +39,9 @@
 
   body {
     min-height: 100dvh;
+    background-color: var(--color-bg);
     font-size: var(--text-17);
-    line-height: 1.55;
+    line-height: 1.6;
     font-variation-settings: "wdth" 100;
   }
 
@@ -59,8 +60,8 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-ink);
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
 }
 
