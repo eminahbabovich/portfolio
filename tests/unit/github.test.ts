@@ -17,9 +17,22 @@ function graphql({
       url: "https://github.com/eminahbabovich/portfolio",
       defaultBranchRef: {
         target: {
-          messageHeadline: "feat: terminal",
-          committedDate: "2026-11-30T10:00:00Z",
-          url: "https://github.com/eminahbabovich/portfolio/commit/abc",
+          history: {
+            nodes: [
+              {
+                messageHeadline: "Merge pull request #6 from eminahbabovich/x",
+                committedDate: "2026-11-30T11:00:00Z",
+                url: "https://github.com/eminahbabovich/portfolio/commit/merge",
+                parents: { totalCount: 2 },
+              },
+              {
+                messageHeadline: "feat: terminal",
+                committedDate: "2026-11-30T10:00:00Z",
+                url: "https://github.com/eminahbabovich/portfolio/commit/abc",
+                parents: { totalCount: 1 },
+              },
+            ],
+          },
         },
       },
     },
@@ -106,7 +119,7 @@ describe("toSnapshot", () => {
     });
   });
 
-  it("takes the latest commit from the most recently pushed repository", () => {
+  it("takes the newest non-merge commit from the most recently pushed repository", () => {
     expect(toSnapshot("eminahbabovich", graphql(), now).latest).toEqual({
       repo: "eminahbabovich/portfolio",
       repoUrl: "https://github.com/eminahbabovich/portfolio",
