@@ -393,8 +393,8 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 - [x] Copy email + toast
 - [x] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
 - [x] SEO: naslovi, opisi, OG slike, JSON-LD, sitemap, robots
-- [ ] Cloudflare Web Analytics
-- [ ] Custom domena + www preusmjerenje + Email Routing (sekcija 10, koraci 6 do 8)
+- [x] Cloudflare Web Analytics
+- [x] Custom domena + www preusmjerenje + Email Routing (sekcija 10, koraci 6 do 8)
 - **Gotovo kad:** `https://eminahbabovic.com` radi na oba jezika, CV se skida, Lighthouse na mobitelu ≥ 95 u sve četiri kategorije.
 
 Činjenice o projektima se ne izmišljaju. Gdje fali informacija, ostaje `TODO(emin)` dok je ne dopišem. Na kraju faze Lighthouse za mobitel, i sve ispod 95 se popravlja.
