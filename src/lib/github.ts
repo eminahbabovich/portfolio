@@ -5,7 +5,8 @@
  */
 import { z } from "astro/zod";
 
-export const GITHUB_CACHE_KEY = "github:v1";
+// v2: the latest commit skips merge commits.
+export const GITHUB_CACHE_KEY = "github:v2";
 export const GITHUB_FRESH_MS = 60 * 60 * 1000;
 const ENDPOINT = "https://api.github.com/graphql";
 
@@ -54,7 +55,13 @@ const QUERY = `query ($login: String!) {
         nameWithOwner
         url
         defaultBranchRef {
-          target { ... on Commit { messageHeadline committedDate url } }
+          target {
+            ... on Commit {
+              history(first: 10) {
+                nodes { messageHeadline committedDate url parents { totalCount } }
+              }
+            }
+          }
         }
       }
     }
@@ -97,9 +104,16 @@ const responseSchema = z.object({
               .object({
                 target: z
                   .object({
-                    messageHeadline: z.string(),
-                    committedDate: z.string(),
-                    url: z.url(),
+                    history: z.object({
+                      nodes: z.array(
+                        z.object({
+                          messageHeadline: z.string(),
+                          committedDate: z.string(),
+                          url: z.url(),
+                          parents: z.object({ totalCount: z.number() }),
+                        }),
+                      ),
+                    }),
                   })
                   .partial()
                   .nullable(),
@@ -140,7 +154,10 @@ export function toSnapshot(
   const calendar = user.contributionsCollection.contributionCalendar;
   const days = calendar.weeks.flatMap((week) => week.contributionDays);
   const repo = user.repositories.nodes[0];
-  const commit = repo?.defaultBranchRef?.target;
+  // "Merge pull request #6" says nothing on the card, so take the newest real commit.
+  const commit = repo?.defaultBranchRef?.target?.history?.nodes.find(
+    (node) => node.parents.totalCount < 2,
+  );
   return {
     login,
     total: calendar.totalContributions,
@@ -148,7 +165,7 @@ export function toSnapshot(
     counts: days.map((day) => day.contributionCount),
     levels: days.map((day) => levelNames.indexOf(day.contributionLevel)),
     latest:
-      repo && commit?.messageHeadline && commit.committedDate && commit.url
+      repo && commit
         ? {
             repo: repo.nameWithOwner,
             repoUrl: repo.url,

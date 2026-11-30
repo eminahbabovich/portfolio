@@ -78,6 +78,10 @@ const en = {
 
   "github.title": "GitHub",
   "github.lead": "Code for SlotBook, RoomSplit and this site.",
+  "github.summary": "Contributions in the last six months: {count}",
+  "github.latest": "Latest commit",
+  "github.unavailable":
+    "GitHub activity is not available right now. The code is still on GitHub.",
   "stack.title": "Stack",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
@@ -227,6 +231,10 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
 
     "github.title": "GitHub",
     "github.lead": "Kod za SlotBook, RoomSplit i ovaj sajt.",
+    "github.summary": "Doprinosi u zadnjih šest mjeseci: {count}",
+    "github.latest": "Zadnji commit",
+    "github.unavailable":
+      "GitHub aktivnost trenutno nije dostupna. Kod je i dalje na GitHubu.",
     "stack.title": "Tehnologije",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",

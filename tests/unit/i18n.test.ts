@@ -8,6 +8,7 @@ import {
   localizePath,
   switchLocalePath,
 } from "../../src/i18n/utils";
+import { intlLocale } from "../../src/i18n/intl";
 
 describe("ui strings", () => {
   it("defines the same non-empty keys for every locale", () => {
@@ -122,5 +123,12 @@ describe("formatMonthYear", () => {
     const date = new Date("2026-11-29");
     expect(formatMonthYear("en", date)).toBe("November 2026");
     expect(formatMonthYear("bs", date)).toBe("novembar 2026.");
+  });
+});
+
+describe("intlLocale", () => {
+  it("formats Bosnian with Croatian data and leaves English alone", () => {
+    expect(intlLocale("bs")).toBe("hr");
+    expect(intlLocale("en")).toBe("en");
   });
 });

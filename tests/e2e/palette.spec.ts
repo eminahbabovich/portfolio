@@ -1,7 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
+import { githubResult } from "./fixtures/github";
 
 const dialog = (page: Page) => page.getByRole("dialog");
 const search = (page: Page) => dialog(page).getByRole("combobox");
+
+// Locally /api/github has no token and answers 503, which Chrome logs as a console error.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/github", (route) =>
+    route.fulfill({ json: githubResult }),
+  );
+});
 
 test("the first load does not download the palette", async ({ page }) => {
   const scripts: string[] = [];
