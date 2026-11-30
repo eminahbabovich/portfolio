@@ -118,7 +118,7 @@ test("shows the server's field errors", async ({ page }) => {
 for (const [code, httpStatus, text] of [
   ["rate_limited", 429, "Wait a minute and send again."],
   ["turnstile_failed", 403, "The spam check did not pass."],
-  ["send_failed", 502, "Email me at ahbabovicemin2005@gmail.com instead."],
+  ["send_failed", 502, "Email me at hello@eminahbabovic.com instead."],
   ["not_configured", 503, "The form is not set up yet."],
 ] as const) {
   test(`explains ${code}`, async ({ page }) => {
@@ -157,8 +157,7 @@ test("Tab skips the honeypot", async ({ page }) => {
   ).toBeFocused();
 });
 
-// Step 2 of REDESIGN.md §11 brings contact back to the home page.
-test.fixme("the contact card links to the form", async ({ page }) => {
+test("the contact section links to the form", async ({ page }) => {
   await page.goto("/bs/");
   await page.getByRole("link", { name: "Napiši poruku" }).click();
   await expect(page).toHaveURL("/bs/about/#contact");

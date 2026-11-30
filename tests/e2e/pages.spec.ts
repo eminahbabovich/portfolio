@@ -67,7 +67,7 @@ test("copy email puts the address on the clipboard and says so", async ({
   await page.getByRole("button", { name: "Copy email" }).click();
   await expect(page.locator("#toast")).toHaveText("Email copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toBe("ahbabovicemin2005@gmail.com");
+  expect(copied).toBe("hello@eminahbabovic.com");
 });
 
 test("copy email selects the address when the clipboard is blocked", async ({
@@ -82,7 +82,7 @@ test("copy email selects the address when the clipboard is blocked", async ({
   await page.getByRole("button", { name: "Kopiraj email" }).click();
   await expect(page.locator("#toast")).toContainText("Email je označen");
   const selected = await page.evaluate(() => getSelection()?.toString());
-  expect(selected).toBe("ahbabovicemin2005@gmail.com");
+  expect(selected).toBe("hello@eminahbabovic.com");
 });
 
 test("the language switch keeps the current page", async ({ page }) => {

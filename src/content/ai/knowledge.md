@@ -46,7 +46,7 @@ He built eminahbabovic.com, starting in November 2026: Astro and TypeScript, dep
 
 ## How to reach him
 
-- Email: ahbabovicemin2005@gmail.com (the fastest way)
+- Email: hello@eminahbabovic.com (the fastest way)
 - The contact form on the About page
 - GitHub: https://github.com/eminahbabovich
 - LinkedIn: https://www.linkedin.com/in/emin-ahbabovic/
