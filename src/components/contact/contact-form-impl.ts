@@ -4,6 +4,10 @@ import {
   type ContactErrorCode,
   type ContactField,
 } from "../../lib/contact";
+import {
+  invisibleTurnstile,
+  type InvisibleTurnstile,
+} from "../../lib/turnstile-client";
 
 interface Strings {
   send: string;
@@ -15,37 +19,12 @@ interface Strings {
   errors: Record<ContactErrorCode, string>;
 }
 
-interface TurnstileApi {
-  render(
-    container: HTMLElement,
-    options: {
-      sitekey: string;
-      action: string;
-      execution: "execute";
-      callback: (token: string) => void;
-      "error-callback": () => void;
-      "expired-callback": () => void;
-    },
-  ): string;
-  execute(widgetId: string): void;
-  reset(widgetId: string): void;
-}
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
-
-const TURNSTILE_SCRIPT =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const FIELDS: ContactField[] = ["name", "email", "message"];
 
 let strings: Strings | undefined;
 let prepared = false;
 let sending = false;
-let widget: Promise<{ api: TurnstileApi; id: string } | null> | undefined;
-let pendingToken: ((token: string | null) => void) | undefined;
+let turnstile: InvisibleTurnstile | undefined;
 
 function readStrings(): Strings {
   strings ??= JSON.parse(
@@ -54,60 +33,17 @@ function readStrings(): Strings {
   return strings;
 }
 
-function loadTurnstile(): Promise<TurnstileApi> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = TURNSTILE_SCRIPT;
-    script.async = true;
-    script.onload = () =>
-      window.turnstile
-        ? resolve(window.turnstile)
-        : reject(new Error("no api"));
-    script.onerror = () => reject(new Error("Turnstile did not load"));
-    document.head.appendChild(script);
-  });
-}
-
-/** Render the invisible widget once; it produces a token only when executed. */
-function prepareWidget(form: HTMLFormElement) {
+/** The form's invisible widget, or undefined when the site has no Turnstile key. */
+function widgetFor(form: HTMLFormElement): InvisibleTurnstile | undefined {
   const siteKey = form.dataset.siteKey;
   const container = form.querySelector<HTMLElement>("[data-turnstile]");
-  if (!siteKey || !container) return Promise.resolve(null);
-  widget ??= loadTurnstile()
-    .then((api) => {
-      const id = api.render(container, {
-        sitekey: siteKey,
-        action: form.dataset.action ?? "contact",
-        execution: "execute",
-        callback: (token) => pendingToken?.(token),
-        "error-callback": () => pendingToken?.(null),
-        "expired-callback": () => pendingToken?.(null),
-      });
-      return { api, id };
-    })
-    .catch((error: unknown) => {
-      console.error(error);
-      widget = undefined;
-      return null;
-    });
-  return widget;
-}
-
-/** A fresh single-use token, "" when the site has no Turnstile key, null on failure. */
-async function getToken(form: HTMLFormElement): Promise<string | null> {
-  if (!form.dataset.siteKey) return "";
-  const ready = await prepareWidget(form);
-  if (!ready) return null;
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(null), 15_000);
-    pendingToken = (token) => {
-      clearTimeout(timer);
-      pendingToken = undefined;
-      resolve(token);
-    };
-    ready.api.execute(ready.id);
-  });
+  if (!siteKey || !container) return undefined;
+  turnstile ??= invisibleTurnstile(
+    container,
+    siteKey,
+    form.dataset.action ?? "contact",
+  );
+  return turnstile;
 }
 
 function control(form: HTMLFormElement, name: ContactField) {
@@ -190,7 +126,7 @@ export function prepare(form: HTMLFormElement): void {
         setFieldError(form, name, undefined);
     });
   }
-  void prepareWidget(form);
+  widgetFor(form)?.prepare();
 }
 
 export async function submit(form: HTMLFormElement): Promise<void> {
@@ -209,7 +145,8 @@ export async function submit(form: HTMLFormElement): Promise<void> {
 
   setSending(form, true);
   try {
-    const token = await getToken(form);
+    const widget = widgetFor(form);
+    const token = widget ? await widget.token() : "";
     if (token === null) {
       setStatus(form, text.errors.turnstile_failed, "error");
       return;
@@ -253,7 +190,5 @@ export async function submit(form: HTMLFormElement): Promise<void> {
     setStatus(form, text.network, "error");
   } finally {
     setSending(form, false);
-    // A token is single use: get the widget ready for the next attempt.
-    void widget?.then((ready) => ready?.api.reset(ready.id));
   }
 }
