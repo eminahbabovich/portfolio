@@ -4,6 +4,14 @@ export const defaultLocale: Locale = "en";
 
 const en = {
   "site.title": "Emin Ahbabović",
+  "meta.home":
+    "Software engineering student at PTF Zenica. See SlotBook and RoomSplit, two full-stack apps in React and Spring Boot, and download my CV.",
+  "meta.projects":
+    "SlotBook and RoomSplit: what each app does, how it is built and which problems were the hardest to solve.",
+  "meta.about":
+    "Who I am, what I study at the University of Zenica, which languages I speak and what kind of job I'm looking for.",
+  "meta.cv":
+    "My CV in English and Bosnian. Read it here or download it as a PDF.",
   "a11y.skipToContent": "Skip to content",
   // The language's own name, shown on the switch that leads to it.
   "lang.name": "English",
@@ -83,6 +91,14 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
   en,
   bs: {
     "site.title": "Emin Ahbabović",
+    "meta.home":
+      "Student softverskog inženjerstva na PTF-u u Zenici. Pogledaj SlotBook i RoomSplit, dvije full-stack aplikacije u Reactu i Spring Bootu, i preuzmi moj CV.",
+    "meta.projects":
+      "SlotBook i RoomSplit: šta koja aplikacija radi, kako je napravljena i koji su problemi bili najteži.",
+    "meta.about":
+      "Ko sam, šta studiram na Univerzitetu u Zenici, koje jezike govorim i kakav posao tražim.",
+    "meta.cv":
+      "Moj CV na engleskom i bosanskom. Možeš ga pročitati ovdje ili preuzeti kao PDF.",
     "a11y.skipToContent": "Preskoči na sadržaj",
     "lang.name": "Bosanski",
 

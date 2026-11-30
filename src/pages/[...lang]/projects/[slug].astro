@@ -32,6 +32,7 @@ const period = formatDateRange(locale, data.started, data.finished);
 <BaseLayout
   locale={locale}
   title={`${data.title} · ${t(locale, "site.title")}`}
+  description={data.summary}
 >
   <main id="main" class="mx-auto max-w-page px-4 py-8 md:px-6 lg:py-12">
     <a

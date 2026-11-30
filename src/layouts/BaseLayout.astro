@@ -1,41 +1,41 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { defaultLocale, locales, t, type Locale } from "../i18n/ui";
+import { locales, t, type Locale } from "../i18n/ui";
 import { switchLocalePath } from "../i18n/utils";
+import {
+  alternatesFor,
+  ogLocale,
+  requireSite,
+  serializeJsonLd,
+} from "../lib/seo";
+import { profile } from "../data/profile";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 
 interface Props {
   locale: Locale;
   title?: string;
+  /** Required so that no page ships without a search and share snippet. */
+  description: string;
   /** False for pages that exist only once, like the 404 that carries both languages. */
   translated?: boolean;
+  /** schema.org data for this page, rendered as JSON-LD. */
+  jsonLd?: object;
 }
 
 const {
   locale,
   title = t(locale, "site.title"),
+  description,
   translated = true,
+  jsonLd,
 } = Astro.props;
 
-const alternates = translated
-  ? [
-      ...locales.map((hreflang) => ({
-        hreflang,
-        href: new URL(
-          switchLocalePath(Astro.url.pathname, hreflang),
-          Astro.site,
-        ).href,
-      })),
-      {
-        hreflang: "x-default",
-        href: new URL(
-          switchLocalePath(Astro.url.pathname, defaultLocale),
-          Astro.site,
-        ).href,
-      },
-    ]
-  : [];
+const site = requireSite(Astro.site);
+const canonical = translated
+  ? new URL(switchLocalePath(Astro.url.pathname, locale), site).href
+  : null;
+const alternates = translated ? alternatesFor(Astro.url.pathname, site) : [];
 ---
 
 <!doctype html>
@@ -44,9 +44,30 @@ const alternates = translated
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {locales
+      .filter((other) => other !== locale)
+      .map((other) => (
+        <meta property="og:locale:alternate" content={ogLocale[other]} />
+      ))}
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializeJsonLd(jsonLd)}
+      />
+    )}
     <!-- Runs before first paint so the stored or system theme applies without a flash. -->
     <script is:inline>
       (() => {

@@ -117,3 +117,55 @@ test("the 404 page has no language switch or alternates", async ({ page }) => {
   await expect(page.locator('head link[rel="alternate"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Bosanski" })).toHaveCount(0);
 });
+
+test("every page has a description and a canonical URL", async ({ page }) => {
+  await page.goto("/bs/projects/roomsplit/");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /cimere/,
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://eminahbabovic.com/bs/projects/roomsplit/",
+  );
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+    "content",
+    "bs_BA",
+  );
+});
+
+test("the home page describes Emin as a schema.org Person", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const json = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  const person = JSON.parse(json ?? "{}") as Record<string, unknown>;
+  expect(person["@type"]).toBe("Person");
+  expect(person.name).toBe("Emin Ahbabović");
+});
+
+test("every sitemap URL is a page that exists", async ({ page, request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.status()).toBe(200);
+  const xml = await response.text();
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1] ?? "");
+  expect(urls.length).toBeGreaterThanOrEqual(12);
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    const pageResponse = await page.goto(path);
+    expect(pageResponse?.status(), path).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      url,
+    );
+  }
+});
+
+test("robots.txt points at the sitemap", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(await response.text()).toContain(
+    "Sitemap: https://eminahbabovic.com/sitemap.xml",
+  );
+});

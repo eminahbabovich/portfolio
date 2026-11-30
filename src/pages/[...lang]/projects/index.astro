@@ -14,6 +14,7 @@ const projects = await getProjects(locale);
 <BaseLayout
   locale={locale}
   title={`${t(locale, "projects.title")} · ${t(locale, "site.title")}`}
+  description={t(locale, "meta.projects")}
 >
   <main id="main" class="mx-auto max-w-page px-4 py-10 md:px-6 lg:py-16">
     <h1 class="text-40 sm:text-53">{t(locale, "projects.title")}</h1>

@@ -12,6 +12,8 @@ import NowCard from "../../components/bento/NowCard.astro";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
 import { getProject } from "../../lib/projects";
 import { cv } from "../../data/cv";
+import { personJsonLd, requireSite } from "../../lib/seo";
+import { t } from "../../i18n/ui";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -22,7 +24,11 @@ const roomsplit = await getProject(locale, "roomsplit");
 const cvHref = cv.files[locale];
 ---
 
-<BaseLayout locale={locale}>
+<BaseLayout
+  locale={locale}
+  description={t(locale, "meta.home")}
+  jsonLd={personJsonLd(locale, requireSite(Astro.site))}
+>
   <Fragment slot="head">
     <!-- The intro plays once per session and never with reduced motion. Without JS nothing is hidden. -->
     <script is:inline>
