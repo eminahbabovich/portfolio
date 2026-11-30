@@ -12,6 +12,7 @@ commits:
   - {
       type: feat,
       message: "Tačna podjela u feninzima, nijedan fening ne fali",
+      section: podjela-novca-bez-izgubljenog-feninga,
       hash: 77b86931d75ba6ec0b959a8517e1c352903cd4d8,
       added: 263,
       removed: 0,
@@ -20,6 +21,7 @@ commits:
   - {
       type: feat,
       message: "Najmanje uplata da se izravnaju svi balansi",
+      section: najmanje-uplata-tačno,
       hash: cdaf156e645e1f5226ff9f6c37f5256acd267b1c,
       added: 481,
       removed: 0,
@@ -28,6 +30,7 @@ commits:
   - {
       type: chore,
       message: "Dockerfile i health check za deploy",
+      section: tehnologije-i-zašto-baš-one,
       hash: 721fd25271e22351c447fe0bf683b7eddb227608,
       added: 66,
       removed: 10,

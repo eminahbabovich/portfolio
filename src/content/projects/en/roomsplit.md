@@ -12,6 +12,7 @@ commits:
   - {
       type: feat,
       message: "Exact splits in cents, no cent lost",
+      section: splitting-money-without-losing-a-cent,
       hash: 77b86931d75ba6ec0b959a8517e1c352903cd4d8,
       added: 263,
       removed: 0,
@@ -20,6 +21,7 @@ commits:
   - {
       type: feat,
       message: "Fewest payments to settle every balance",
+      section: the-fewest-payments-exactly,
       hash: cdaf156e645e1f5226ff9f6c37f5256acd267b1c,
       added: 481,
       removed: 0,
@@ -28,6 +30,7 @@ commits:
   - {
       type: chore,
       message: "Dockerfile and health check for the deploy",
+      section: stack-and-why,
       hash: 721fd25271e22351c447fe0bf683b7eddb227608,
       added: 66,
       removed: 10,

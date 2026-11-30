@@ -12,6 +12,7 @@ commits:
   - {
       type: feat,
       message: "Baza odbija preklapanje rezervacija",
+      section: tehnologije-i-zašto-baš-one,
       hash: 2b6d9e3aa9bef7f24ee32ec8c5336030e67cfab5,
       added: 146,
       removed: 0,
@@ -20,6 +21,7 @@ commits:
   - {
       type: test,
       message: "Dvadeset istovremenih rezervacija, prolazi jedna",
+      section: dvadeset-klikova-u-istoj-sekundi-jedan-termin,
       hash: b29346f60531907c82165e33b4cb7a3b130c5f15,
       added: 156,
       removed: 1,
@@ -28,6 +30,7 @@ commits:
   - {
       type: feat,
       message: "Frontend uživo na Vercelu",
+      section: tehnologije-i-zašto-baš-one,
       hash: 87afe22c61857a111ff02504e10807948f075c6a,
       added: 22,
       removed: 12,

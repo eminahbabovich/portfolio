@@ -44,6 +44,8 @@ const projects = defineCollection({
               "chore",
             ]),
             message: z.string().min(1).max(80),
+            /** Slug of the case study heading that explains this commit (per language). */
+            section: z.string().min(1).optional(),
             hash: z.string().regex(/^[0-9a-f]{40}$/),
             added: z.number().int().nonnegative(),
             removed: z.number().int().nonnegative(),

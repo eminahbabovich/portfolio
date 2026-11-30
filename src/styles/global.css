@@ -80,6 +80,16 @@
 @layer components {
   .prose {
     max-width: 68ch;
+    color: var(--color-body);
+  }
+
+  .prose :is(h2, h3, strong) {
+    color: var(--color-text);
+  }
+
+  /* Milestone links on the case study land here: clear of the sticky header. */
+  .prose :is(h2, h3) {
+    scroll-margin-top: 6rem;
   }
 
   .prose > * + * {
@@ -102,8 +112,9 @@
   }
 
   .prose a {
+    color: var(--color-text);
     text-decoration: underline;
-    text-decoration-color: var(--color-line);
+    text-decoration-color: var(--color-line-strong);
     text-underline-offset: 4px;
   }
 
@@ -112,10 +123,12 @@
   }
 
   .prose code {
-    border-radius: 6px;
-    background: var(--color-surface-2);
-    padding: 0.1em 0.35em;
-    font-size: 0.9em;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0 0.25em;
+    font-size: 0.875em;
     overflow-wrap: anywhere;
   }
 
@@ -123,8 +136,9 @@
     margin-top: 2.5rem;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
-    background: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
   }
 
   .prose ul,

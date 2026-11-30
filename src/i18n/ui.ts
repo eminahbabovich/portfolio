@@ -47,6 +47,10 @@ const en = {
   "about.basedIn": "Based in",
   "about.timeline": "Timeline",
   "about.thisSite": "This site",
+  "about.photo":
+    "Emin Ahbabović with his arms crossed at a railing, red-roofed houses on a hillside behind him",
+  "case.explains": "Explained in: {section}",
+  "notFound.fatal": "fatal: page not found",
   "about.contact": "Get in touch",
 
   "cv.download": "Download PDF",
@@ -57,7 +61,6 @@ const en = {
 
   "notFound.title": "Page not found",
   "notFound.lead": "The address may have a typo, or the page has moved.",
-  "notFound.shell": "no such file or directory",
   "notFound.home": "Go to the home page",
 
   "projects.title": "Projects",
@@ -164,6 +167,9 @@ const en = {
   "palette.label": "Quick actions",
   "palette.placeholder": "Type a page, project or action",
   "palette.empty": "Nothing matches. Try a page name or CV.",
+  "palette.keys.move": "move",
+  "palette.keys.open": "open",
+  "palette.keys.close": "close",
   "palette.pages": "Pages",
   "palette.actions": "Actions",
   "palette.profiles": "Profiles",
@@ -269,6 +275,10 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "about.basedIn": "Gdje sam",
     "about.timeline": "Hronologija",
     "about.thisSite": "Ovaj sajt",
+    "about.photo":
+      "Emin Ahbabović prekrštenih ruku pored ograde, iza njega kuće s crvenim krovovima na brdu",
+    "case.explains": "Objašnjeno u: {section}",
+    "notFound.fatal": "fatal: stranica nije pronađena",
     "about.contact": "Javi mi se",
 
     "cv.download": "Preuzmi PDF",
@@ -280,7 +290,6 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notFound.title": "Stranica ne postoji",
     "notFound.lead":
       "Možda je adresa pogrešno upisana ili je stranica premještena.",
-    "notFound.shell": "no such file or directory",
     "notFound.home": "Idi na početnu",
 
     "projects.title": "Projekti",
@@ -388,6 +397,9 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "palette.label": "Brze akcije",
     "palette.placeholder": "Upiši stranicu, projekat ili akciju",
     "palette.empty": "Nema rezultata. Probaj ime stranice ili CV.",
+    "palette.keys.move": "kretanje",
+    "palette.keys.open": "otvori",
+    "palette.keys.close": "zatvori",
     "palette.pages": "Stranice",
     "palette.actions": "Akcije",
     "palette.profiles": "Profili",

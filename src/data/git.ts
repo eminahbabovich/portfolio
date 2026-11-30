@@ -9,6 +9,7 @@ export const git = {
   mergeType: "merge",
   /** The last node at the bottom of the graph. */
   initial: "initial commit",
+  author: "author:",
   prompt: "$",
   ask: "ask",
 } as const;
