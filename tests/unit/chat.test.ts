@@ -173,7 +173,11 @@ describe("handleChat", () => {
     expect(await verifySession(result.session, "secret", NOW)).toBe(true);
     expect(d.systemPrompt).toHaveBeenCalledWith("en");
     expect(d.runModel).toHaveBeenCalledWith([
-      { role: "system", content: "rules" },
+      {
+        role: "system",
+        content:
+          "rules\n\nThe visitor's last message is in English. Write this answer in English.",
+      },
       { role: "user", content: "What did he build?" },
     ]);
   });

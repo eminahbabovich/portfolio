@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 import { defaultLocale, locales, t, type Locale } from "../../i18n/ui";
 import { DAILY_NEURON_BUDGET, MAX_QUESTION_CHARS, neuronsFor } from "./config";
-import { buildMessages, type ModelMessage } from "./prompt";
+import { buildMessages, withAnswerLanguage, type ModelMessage } from "./prompt";
 
 export type ChatErrorCode =
   | "invalid_request"
@@ -268,7 +268,10 @@ export async function handleChat(
 
   let source: ReadableStream<Uint8Array>;
   try {
-    const system = await deps.systemPrompt(locale);
+    const system = withAnswerLanguage(
+      await deps.systemPrompt(locale),
+      question.content,
+    );
     source = await deps.runModel(buildMessages(system, messages));
   } catch (error) {
     console.error("Workers AI failed", error);

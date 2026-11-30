@@ -8,6 +8,8 @@ import {
   buildMessages,
   buildSystemPrompt,
   cleanKnowledge,
+  detectLanguage,
+  withAnswerLanguage,
   type ChatMessage,
   type PromptInput,
 } from "../../src/lib/ai/prompt";
@@ -156,5 +158,35 @@ describe("neuronsFor", () => {
 
   it("keeps the daily budget at 70% of the free 10,000 neurons", () => {
     expect(DAILY_NEURON_BUDGET).toBe(7000);
+  });
+});
+
+describe("detectLanguage", () => {
+  it("recognises Bosnian, also without diacritics", () => {
+    expect(detectLanguage("Šta je Emin napravio?")).toBe("bs");
+    expect(detectLanguage("Za koga navija?")).toBe("bs");
+    expect(detectLanguage("koliko ima godina")).toBe("bs");
+  });
+
+  it("recognises English", () => {
+    expect(detectLanguage("Is he available for an internship?")).toBe("en");
+    expect(detectLanguage("Where in Bosnia can he work?")).toBe("en");
+  });
+
+  it("stays out of it when it cannot tell", () => {
+    expect(detectLanguage("SlotBook?")).toBeNull();
+    expect(detectLanguage("")).toBeNull();
+  });
+});
+
+describe("withAnswerLanguage", () => {
+  it("names the language of this answer", () => {
+    expect(withAnswerLanguage("rules", "Where in Bosnia can he work?")).toBe(
+      "rules\n\nThe visitor's last message is in English. Write this answer in English.",
+    );
+    expect(withAnswerLanguage("rules", "Za koga navija?")).toContain(
+      "Write this answer in standard ijekavian Bosnian.",
+    );
+    expect(withAnswerLanguage("rules", "SlotBook?")).toBe("rules");
   });
 });
