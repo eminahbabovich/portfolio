@@ -6,6 +6,7 @@ import { initContactForm } from "../components/contact/contact-form";
 import { initPaletteTrigger } from "../components/palette/trigger";
 import { initTerminalTrigger } from "../components/terminal/trigger";
 import { initCopyEmail } from "../components/ui/copy-email";
+import { initThemeToggle } from "../components/ui/theme-toggle";
 
 initCopyEmail();
 initGithubCard();
@@ -13,3 +14,4 @@ initContactForm();
 initChatTrigger();
 initPaletteTrigger();
 initTerminalTrigger();
+initThemeToggle();

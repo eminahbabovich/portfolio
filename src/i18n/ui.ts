@@ -20,6 +20,13 @@ const en = {
   "hero.intro":
     "I build full-stack apps with React and Spring Boot, and I test the hard parts, like twenty people booking the same slot at once.",
   "status.open": "Open to internships and junior roles",
+  "head.latest": "Latest public commit",
+  "head.photo": "Photo of Emin Ahbabović",
+  "branch.milestones": "Milestones",
+  "branch.shipped": "{title} shipped",
+  "commit.diffstat": "{added} lines added, {removed} removed",
+  "theme.toLight": "Switch to light theme",
+  "theme.toDark": "Switch to dark theme",
 
   "action.downloadCv": "Download CV",
   "action.askAboutMe": "Ask about me",
@@ -223,6 +230,13 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "hero.intro":
       "Pravim full-stack aplikacije u Reactu i Spring Bootu i testiram ono teže, recimo kad dvadeset ljudi u istoj sekundi uzima isti termin.",
     "status.open": "Otvoren za praksu i junior poziciju",
+    "head.latest": "Zadnji javni commit",
+    "head.photo": "Fotografija Emina Ahbabovića",
+    "branch.milestones": "Prekretnice",
+    "branch.shipped": "{title} isporučen",
+    "commit.diffstat": "dodano linija: {added}, obrisano: {removed}",
+    "theme.toLight": "Prebaci na svijetlu temu",
+    "theme.toDark": "Prebaci na tamnu temu",
 
     "action.downloadCv": "Preuzmi CV",
     "action.askAboutMe": "Pitaj o meni",
