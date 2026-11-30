@@ -79,3 +79,11 @@ export const HEATMAP_SIZE = {
   width: HEATMAP_WEEKS * (HEATMAP_CELL + HEATMAP_GAP) - HEATMAP_GAP,
   height: 7 * (HEATMAP_CELL + HEATMAP_GAP) - HEATMAP_GAP,
 } as const;
+
+/** The commit hash from a GitHub commit URL (…/commit/<sha>), or null if there is none. */
+export function commitHash(url: string): string | null {
+  return (
+    /\/commit\/([0-9a-f]{7,40})(?:[/?#]|$)/i.exec(url)?.[1]?.toLowerCase() ??
+    null
+  );
+}

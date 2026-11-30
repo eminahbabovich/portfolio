@@ -57,13 +57,12 @@ test("a suggested question gets a streamed, linked answer", async ({
 }) => {
   const sent = await mockChat(page);
   await page.goto("/");
-  await page
-    .locator("#ask-title")
-    .locator("..")
+  await page.getByRole("link", { name: "Ask about me" }).click();
+  const dialog = panel(page);
+  await dialog
     .getByRole("button", { name: "What did Emin build with Spring Boot?" })
     .click();
 
-  const dialog = panel(page);
   await expect(dialog.getByRole("log")).toContainText("He built two projects");
   await expect(dialog.getByRole("listitem")).toHaveCount(2);
   await expect(dialog.locator("strong")).toHaveText("SlotBook");
@@ -88,14 +87,12 @@ test("follow-up questions reuse the session and send the conversation", async ({
 }) => {
   const sent = await mockChat(page);
   await page.goto("/");
-  await page
-    .getByRole("textbox", { name: "Your question" })
-    .fill("Who is Emin?");
-  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("link", { name: "Ask about me" }).click();
   const dialog = panel(page);
-  await expect(dialog.getByRole("log")).toContainText("He built two projects");
-
   const input = dialog.getByRole("textbox", { name: "Your question" });
+  await input.fill("Who is Emin?");
+  await input.press("Enter");
+  await expect(dialog.getByRole("log")).toContainText("He built two projects");
   await expect(input).toBeFocused();
   await input.fill("And RoomSplit?");
   await input.press("Enter");
@@ -207,10 +204,10 @@ test("the conversation survives a page change in the same tab", async ({
 }) => {
   await mockChat(page);
   await page.goto("/");
-  await page
-    .getByRole("textbox", { name: "Your question" })
-    .fill("Who is Emin?");
-  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("link", { name: "Ask about me" }).click();
+  const input = panel(page).getByRole("textbox", { name: "Your question" });
+  await input.fill("Who is Emin?");
+  await input.press("Enter");
   await expect(panel(page).getByRole("log")).toContainText(
     "He built two projects",
   );

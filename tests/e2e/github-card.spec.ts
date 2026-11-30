@@ -16,7 +16,11 @@ async function mockGithub(page: Page, status = 200) {
   );
 }
 
-test("shows the last six months and the latest commit", async ({ page }) => {
+// Step 2 of REDESIGN.md §11 rebuilds this card as the Lately section. Until then the home
+// page has no GitHub card, so these tests wait for it.
+test.fixme("shows the last six months and the latest commit", async ({
+  page,
+}) => {
   await mockGithub(page);
   await page.goto("/");
   const github = card(page);
@@ -42,7 +46,7 @@ test("shows the last six months and the latest commit", async ({ page }) => {
   );
 });
 
-test("speaks Bosnian on the Bosnian page", async ({ page }) => {
+test.fixme("speaks Bosnian on the Bosnian page", async ({ page }) => {
   await mockGithub(page);
   await page.goto("/bs/");
   const github = card(page);
@@ -52,7 +56,7 @@ test("speaks Bosnian on the Bosnian page", async ({ page }) => {
   await expect(github.locator("time")).toContainText("prije");
 });
 
-test("says so when GitHub data is not available", async ({ page }) => {
+test.fixme("says so when GitHub data is not available", async ({ page }) => {
   await mockGithub(page, 503);
   await page.goto("/");
   const github = card(page);
@@ -65,7 +69,7 @@ test("says so when GitHub data is not available", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("does not ask for the data before the card is near the viewport", async ({
+test.fixme("does not ask for the data before the card is near the viewport", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -81,7 +85,9 @@ test("does not ask for the data before the card is near the viewport", async ({
   await expect.poll(() => calls).toBe(1);
 });
 
-test("filling the card does not move anything on a phone", async ({ page }) => {
+test.fixme("filling the card does not move anything on a phone", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   let release: () => void = () => undefined;
   const gate = new Promise<void>((resolve) => (release = resolve));

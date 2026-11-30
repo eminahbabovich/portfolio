@@ -1,0 +1,153 @@
+import {
+  layoutGraph,
+  type GraphDot,
+  type GraphNode,
+  type NodeKind,
+} from "../../lib/git-graph";
+
+const SVG = "http://www.w3.org/2000/svg";
+const kinds: readonly NodeKind[] = ["head", "fork", "commit", "merge", "end"];
+/** Height of the curve where a branch leaves or rejoins main, in px. */
+const CURVE = 28;
+
+function svg<K extends keyof SVGElementTagNameMap>(
+  name: K,
+  attributes: Record<string, string | number>,
+): SVGElementTagNameMap[K] {
+  const element = document.createElementNS(SVG, name);
+  for (const [key, value] of Object.entries(attributes)) {
+    element.setAttribute(key, String(value));
+  }
+  return element;
+}
+
+function px(style: CSSStyleDeclaration, name: string, fallback: number) {
+  const value = Number.parseFloat(style.getPropertyValue(name));
+  return Number.isFinite(value) ? value : fallback;
+}
+
+function dotElements(dot: GraphDot): SVGElement[] {
+  if (dot.branch) {
+    return [
+      svg("circle", {
+        cx: dot.x,
+        cy: dot.y,
+        r: 5,
+        class: "graph-dot",
+        style: `fill: var(--color-branch-${dot.branch}); stroke: var(--color-bg)`,
+        "data-row": dot.row,
+      }),
+    ];
+  }
+  const ring = svg("circle", {
+    cx: dot.x,
+    cy: dot.y,
+    r: 6,
+    class: "graph-dot graph-dot-main",
+    "data-row": dot.row,
+  });
+  if (dot.kind !== "head") return [ring];
+  return [
+    ring,
+    svg("circle", { cx: dot.x, cy: dot.y, r: 2.5, class: "graph-dot-head" }),
+  ];
+}
+
+/**
+ * Draws the graph for one [data-graph] root and keeps it in step with the layout: on
+ * resize, when fonts arrive and when images load. Positions always come from the real
+ * rows, so the graph never drifts from the content.
+ */
+function initGraph(root: HTMLElement): void {
+  const canvas = root.querySelector<SVGSVGElement>("[data-graph-svg]");
+  if (!canvas) return;
+  let rows: HTMLElement[] = [];
+  let frame = 0;
+  // Redraws replace the lines and dots, but the HEAD pulse lives outside them: re-inserting
+  // it would restart its one-time animation.
+  const pulse = svg("circle", { r: 6, class: "graph-pulse" });
+  const drawing = svg("g", {});
+  canvas.replaceChildren(pulse, drawing);
+
+  const draw = () => {
+    frame = 0;
+    rows = Array.from(root.querySelectorAll<HTMLElement>("[data-commit]"));
+    const top = root.getBoundingClientRect().top;
+    const nodes: GraphNode[] = rows.flatMap((row, index) => {
+      const kind = row.dataset.commit as NodeKind;
+      if (!kinds.includes(kind)) return [];
+      // A row can wrap; the node sits on its first line, marked with data-commit-anchor.
+      const anchor =
+        row.querySelector<HTMLElement>("[data-commit-anchor]:not([hidden])") ??
+        row;
+      const box = anchor.getBoundingClientRect();
+      if (box.height === 0) return [];
+      return [
+        {
+          kind,
+          lane: Number(row.dataset.lane ?? 0),
+          y: box.top - top + box.height / 2,
+          branch: row.dataset.branch,
+          row: index,
+        },
+      ];
+    });
+    const style = getComputedStyle(root);
+    const layout = layoutGraph(nodes, {
+      main: px(style, "--graph-main", 14),
+      lane: px(style, "--graph-lane", 12),
+      curve: CURVE,
+    });
+
+    canvas.setAttribute("width", String(px(style, "--graph-gutter", 36)));
+    canvas.setAttribute("height", String(root.scrollHeight));
+    const children: SVGElement[] = [];
+    if (layout.main) {
+      children.push(
+        svg("path", { d: layout.main, class: "graph-line graph-main" }),
+      );
+    }
+    for (const branch of layout.branches) {
+      children.push(
+        svg("path", {
+          d: branch.d,
+          class: "graph-line",
+          style: `stroke: var(--color-branch-${branch.branch})`,
+        }),
+      );
+    }
+    for (const dot of layout.dots) children.push(...dotElements(dot));
+    drawing.replaceChildren(...children);
+    const head = layout.dots.find((dot) => dot.kind === "head");
+    pulse.setAttribute("cx", String(head?.x ?? -99));
+    pulse.setAttribute("cy", String(head?.y ?? -99));
+  };
+
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+
+  // Hovering a node shows the same tooltip as hovering its row.
+  canvas.addEventListener("pointerover", (event) => {
+    const row =
+      rows[Number((event.target as Element).getAttribute("data-row"))];
+    if (row) row.dataset.hover = "";
+  });
+  canvas.addEventListener("pointerout", (event) => {
+    const row =
+      rows[Number((event.target as Element).getAttribute("data-row"))];
+    if (row) delete row.dataset.hover;
+  });
+
+  draw();
+  new ResizeObserver(schedule).observe(root);
+  void document.fonts.ready.then(schedule);
+  // Images below the fold change height when they load (lazy loading).
+  root.addEventListener("load", schedule, true);
+}
+
+export function initGitGraph(): void {
+  for (const root of document.querySelectorAll<HTMLElement>("[data-graph]")) {
+    initGraph(root);
+  }
+}

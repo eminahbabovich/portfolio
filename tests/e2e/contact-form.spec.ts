@@ -157,7 +157,8 @@ test("Tab skips the honeypot", async ({ page }) => {
   ).toBeFocused();
 });
 
-test("the contact card links to the form", async ({ page }) => {
+// Step 2 of REDESIGN.md §11 brings contact back to the home page.
+test.fixme("the contact card links to the form", async ({ page }) => {
   await page.goto("/bs/");
   await page.getByRole("link", { name: "Napiši poruku" }).click();
   await expect(page).toHaveURL("/bs/about/#contact");

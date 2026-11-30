@@ -23,5 +23,5 @@ test("dark theme changes the page background", async ({ page }) => {
   const background = await page.evaluate(
     () => getComputedStyle(document.documentElement).backgroundColor,
   );
-  expect(background).toBe("rgb(23, 28, 35)");
+  expect(background).toBe("rgb(16, 20, 27)");
 });

@@ -1,0 +1,68 @@
+---
+// The page-wide git graph (REDESIGN.md §4). The SVG starts empty and is drawn by
+// git-graph.ts from the [data-commit] rows inside the nearest [data-graph] root. It is
+// decoration: the same commits are in the HTML rows, so it is hidden from screen readers.
+---
+
+<svg
+  data-graph-svg
+  aria-hidden="true"
+  focusable="false"
+  class="git-graph pointer-events-none absolute top-0 left-0 overflow-visible"
+  width="0"
+  height="0"
+></svg>
+
+<style is:global>
+  .git-graph .graph-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .git-graph .graph-main {
+    stroke: var(--color-text);
+  }
+
+  .git-graph .graph-dot {
+    pointer-events: all;
+    stroke-width: 2;
+  }
+
+  .git-graph .graph-dot-main {
+    fill: var(--color-bg);
+    stroke: var(--color-text);
+  }
+
+  .git-graph .graph-dot-head {
+    fill: var(--color-text);
+  }
+
+  /* HEAD pulses once when the page loads, never with reduced motion. */
+  .git-graph .graph-pulse {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: head-pulse 1200ms ease-out 300ms 1;
+  }
+
+  @keyframes head-pulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .git-graph .graph-pulse {
+      display: none;
+    }
+  }
+</style>

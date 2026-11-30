@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("the home page links each project to its case study", async ({ page }) => {
   await page.goto("/");
   await page
-    .getByRole("article", { name: "SlotBook" })
+    .getByRole("region", { name: "SlotBook" })
     .getByRole("link", { name: "Case study" })
     .click();
   await expect(page).toHaveURL(/\/projects\/slotbook\/$/);
