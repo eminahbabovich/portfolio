@@ -227,6 +227,7 @@ test("history lists the projects and this site, newest first", async ({
     /This site/,
     /SlotBook.*235 commits/,
     /RoomSplit.*51 commits/,
+    /2024.*Started software engineering at PTF Zenica/,
   ]);
   await expect(history.getByRole("link", { name: "SlotBook" })).toHaveAttribute(
     "href",

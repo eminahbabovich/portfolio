@@ -7,7 +7,7 @@ started: 2026-10-31
 finished: 2026-11-14
 commitCount: 51
 branch: roomsplit
-# TODO(emin): confirm these three milestones. Hash, diffstat and date come from the roomsplit repo.
+# Milestones checked against the roomsplit repo on GitHub: hash, diffstat and date as they are there.
 commits:
   - {
       type: feat,

@@ -7,7 +7,7 @@ started: 2026-11-10
 finished: 2026-11-28
 commitCount: 235
 branch: slotbook
-# TODO(emin): confirm these three milestones. Hash, diffstat and date come from the SlotBook repo.
+# Milestones checked against the SlotBook repo on GitHub: hash, diffstat and date as they are there.
 commits:
   - {
       type: feat,

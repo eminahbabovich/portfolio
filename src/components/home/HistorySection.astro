@@ -43,16 +43,14 @@ const rows = [
     href: localizePath(locale, `/projects/${project.slug}`),
     meta: commits(project.data.commitCount),
   })),
-  ...(about.enrolled
-    ? [
-        {
-          date: about.enrolled,
-          title: t(locale, "history.enrolled"),
-          href: null,
-          meta: null,
-        },
-      ]
-    : []),
+  {
+    // The academic year starts in autumn; the day is not known, so only the year shows.
+    date: new Date(Date.UTC(about.enrolled.year, 9, 1)),
+    label: String(about.enrolled.year),
+    title: t(locale, "history.enrolled"),
+    href: null,
+    meta: null,
+  },
 ].sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 
@@ -70,9 +68,15 @@ const rows = [
         <time
           data-commit-anchor
           class="font-mono text-13 text-muted"
-          datetime={row.date.toISOString().slice(0, 10)}
+          datetime={
+            "label" in row && row.label
+              ? row.label
+              : row.date.toISOString().slice(0, 10)
+          }
         >
-          {formatMonthYear(locale, row.date)}
+          {"label" in row && row.label
+            ? row.label
+            : formatMonthYear(locale, row.date)}
         </time>
         {row.href ? (
           <a href={row.href} class="history-link font-semibold">
