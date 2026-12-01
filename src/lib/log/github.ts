@@ -181,7 +181,9 @@ async function graphql(
   query: string,
   variables: Record<string, string | null>,
 ): Promise<unknown> {
-  const response = await client.fetcher(ENDPOINT, {
+  // Called on its own: workerd's fetch throws "Illegal invocation" when `this` is client.
+  const { fetcher } = client;
+  const response = await fetcher(ENDPOINT, {
     method: "POST",
     headers: {
       authorization: `Bearer ${client.token}`,
