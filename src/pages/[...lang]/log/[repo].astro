@@ -1,0 +1,99 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ButtonLink from "../../../components/ui/ButtonLink.astro";
+import LogExplorer from "../../../components/log/LogExplorer.astro";
+import { defaultLocale, locales, t, type Locale } from "../../../i18n/ui";
+import { localizePath } from "../../../i18n/utils";
+import { git } from "../../../data/git";
+import { links } from "../../../data/links";
+import { logRepos, type LogRepo } from "../../../data/repos";
+import { getProjects } from "../../../lib/projects";
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects(defaultLocale);
+  // The case study and this page must point at the same repository.
+  for (const repo of logRepos.filter((item) => item.caseStudy)) {
+    const project = projects.find((item) => item.slug === repo.slug);
+    if (!project?.data.repo.endsWith(`/${repo.name}`)) {
+      throw new Error(
+        `log/${repo.slug}: the case study's repo is not ${repo.name}`,
+      );
+    }
+  }
+  return locales.flatMap((locale) =>
+    logRepos.map((repo) => ({
+      params: {
+        lang: locale === defaultLocale ? undefined : locale,
+        repo: repo.slug,
+      },
+      props: { locale, repo },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  repo: LogRepo;
+}
+
+const { locale, repo } = Astro.props;
+const githubUrl = `${links.github}/${repo.name}`;
+const [leadStart, leadEnd] = t(locale, "log.lead").split("{command}");
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${repo.title[locale]} · ${t(locale, "site.title")}`}
+  description={repo.description[locale]}
+>
+  <main
+    id="main"
+    class="mx-auto max-w-site px-4 pt-8 pb-24 md:px-6 md:pb-40 lg:pt-12"
+    style={`--branch: var(--color-branch-${repo.branch})`}
+  >
+    <header class="max-w-content">
+      <p
+        class:list={[
+          "font-mono text-13",
+          repo.caseStudy ? "branch-name" : "text-muted",
+        ]}
+      >
+        {repo.caseStudy ? `${git.branchPrefix}${repo.slug}` : git.main}
+      </p>
+      <h1 class="mt-3 text-section">{repo.title[locale]}</h1>
+      <p class="mt-5 max-w-text text-22 leading-snug text-body">
+        {leadStart}
+        <code class="font-mono text-[0.85em] whitespace-nowrap">
+          {git.logCommand}
+        </code>
+        {leadEnd}
+      </p>
+      <p
+        class="mt-4 min-h-[1.5rem] font-mono text-13 text-muted"
+        data-log-summary
+      ></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {repo.caseStudy && (
+          <ButtonLink href={localizePath(locale, `/projects/${repo.slug}`)}>
+            {t(locale, "project.caseStudy")}
+          </ButtonLink>
+        )}
+        <ButtonLink
+          href={githubUrl}
+          variant={repo.caseStudy ? "secondary" : "primary"}
+        >
+          {t(locale, "project.code")}
+        </ButtonLink>
+      </div>
+    </header>
+
+    <LogExplorer locale={locale} repo={repo} githubUrl={githubUrl} />
+  </main>
+</BaseLayout>
+
+<style>
+  .branch-name {
+    color: var(--branch);
+  }
+</style>

@@ -1,0 +1,541 @@
+---
+/**
+ * The history explorer: the shell is static, the commits come from /api/log/<slug> and
+ * are drawn by log-explorer.ts. Without JavaScript the visitor gets a link to GitHub.
+ */
+import type { LogRepo } from "../../data/repos";
+import { git } from "../../data/git";
+import { t, type Locale, type UiKey } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  repo: LogRepo;
+  githubUrl: string;
+}
+
+const { locale, repo, githubUrl } = Astro.props;
+
+const keys = [
+  "log.activity",
+  "log.of",
+  "log.clear",
+  "log.empty",
+  "log.loading",
+  "log.failed",
+  "log.retry",
+  "log.openGithub",
+  "log.pick",
+  "log.files",
+  "log.filesLoading",
+  "log.filesFailed",
+  "log.filesMore",
+  "log.files.one",
+  "log.files.few",
+  "log.files.other",
+  "log.lines",
+  "log.copied",
+  "log.copyBlocked",
+  "log.status.added",
+  "log.status.removed",
+  "log.status.modified",
+  "log.status.renamed",
+  "history.commits.one",
+  "history.commits.few",
+  "history.commits.other",
+] as const satisfies readonly UiKey[];
+
+const text = {
+  locale,
+  slug: repo.slug,
+  areas: repo.areas,
+  github: githubUrl,
+  // A project's own history is drawn in its colour; this site's main line stays neutral.
+  mainBranch: repo.caseStudy,
+  mergeLabel: git.mergeLabel,
+  parentLabel: git.parentLabel,
+  commitLabel: git.commitLabel,
+  strings: Object.fromEntries(keys.map((key) => [key, t(locale, key)])),
+};
+---
+
+<section
+  class="log mt-12 md:mt-16"
+  data-log
+  aria-labelledby="log-title"
+  style={`--branch: var(--color-branch-${repo.branch})`}
+>
+  <h2 id="log-title" class="sr-only">
+    {t(locale, "log.history")}
+  </h2>
+  <script
+    type="application/json"
+    data-log-text
+    set:html={JSON.stringify(text).replaceAll("<", "\\u003c")}
+  />
+  <noscript>
+    <style is:inline>
+      .log [data-log-ui],
+      .log .log-body {
+        display: none;
+      }
+    </style>
+    <p class="max-w-text text-body">
+      {t(locale, "log.noscript")}{" "}
+      <a href={`${githubUrl}/commits`} class="log-link font-semibold">
+        {t(locale, "log.openGithub")}
+      </a>
+    </p>
+  </noscript>
+
+  <!-- In place before the commits arrive, so nothing below it moves when they do. -->
+  <div data-log-ui>
+    <div class="log-activity" data-log-activity></div>
+
+    <form class="log-controls" role="search" data-log-form>
+      <div class="log-grep">
+        <label for="log-grep" class="sr-only">
+          {t(locale, "log.grep")}
+        </label>
+        <span aria-hidden="true" class="font-mono text-13 text-muted">
+          --grep
+        </span>
+        <input
+          id="log-grep"
+          name="grep"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          maxlength="80"
+          class="min-w-0 flex-1 bg-transparent font-mono text-15 text-text outline-none"
+          data-log-grep
+        />
+        <kbd aria-hidden="true" class="font-mono text-12 text-muted">
+          /
+        </kbd>
+      </div>
+      <div class="log-areas" data-log-areas>
+        {repo.areas.map((area, index) => (
+          <button
+            type="button"
+            class="log-area font-mono text-13"
+            aria-pressed="false"
+            data-area={index}
+            aria-label={t(locale, "log.area").replace("{path}", `${area}/`)}
+          >
+            {`${area}/`}
+          </button>
+        ))}
+      </div>
+    </form>
+
+    <div class="log-command">
+      <code class="min-w-0 font-mono text-13 text-body">
+        <span aria-hidden="true" class="text-muted">{`${git.prompt} `}</span>
+        <span data-log-command></span>
+      </code>
+      <button
+        type="button"
+        class="log-copy shrink-0 text-13 font-semibold"
+        data-log-copy
+      >
+        {t(locale, "log.copy")}
+      </button>
+    </div>
+
+    <p class="log-count" aria-live="polite">
+      <span data-log-count class="font-mono text-13 text-muted"></span>
+      <button type="button" class="log-link text-13" data-log-clear hidden>
+        {t(locale, "log.clear")}
+      </button>
+    </p>
+  </div>
+
+  <div class="log-body">
+    <div class="min-w-0">
+      <div class="log-state" data-log-state aria-live="polite">
+        <p class="text-body">{t(locale, "log.loading")}</p>
+      </div>
+      <div class="log-rows" data-log-rows-wrap hidden>
+        <svg
+          class="log-graph"
+          data-log-graph
+          aria-hidden="true"
+          focusable="false"
+        ></svg>
+        <ol data-log-rows aria-label={t(locale, "log.history")}></ol>
+      </div>
+      <p class="log-keys mt-6 font-mono text-12 text-muted" aria-hidden="true">
+        {`↑↓ ${t(locale, "palette.keys.move")}   enter ${t(locale, "palette.keys.open")}   / ${t(locale, "log.keys.search")}`}
+      </p>
+    </div>
+
+    <aside
+      class="log-panel"
+      data-log-panel
+      aria-labelledby="log-panel-title"
+      tabindex="-1"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="log-panel-title" class="text-15 font-semibold">
+          {t(locale, "log.details")}
+        </h2>
+        <button
+          type="button"
+          class="log-close text-13 font-semibold"
+          data-log-close
+        >
+          {t(locale, "log.close")}
+        </button>
+      </div>
+      <div data-log-panel-body class="mt-4">
+        <p class="text-15 text-muted">{t(locale, "log.pick")}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { initLogExplorer } from "./log-explorer";
+
+  initLogExplorer();
+</script>
+
+<style is:global>
+  .log .log-activity {
+    min-height: 6rem;
+  }
+
+  /* 24px bars (the WCAG target size); a long history scrolls sideways on a phone. */
+  .log .log-bars-scroll {
+    overflow-x: auto;
+    padding: 4px;
+    margin: -4px;
+  }
+
+  .log .log-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    width: max-content;
+    height: 3.5rem;
+  }
+
+  .log .log-bar {
+    flex: 0 0 1.5rem;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 2px;
+  }
+
+  .log .log-bar > span {
+    display: block;
+    width: 100%;
+    min-height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--color-line-strong);
+    transition: background-color 150ms;
+  }
+
+  .log button.log-bar:hover > span,
+  .log button.log-bar:focus-visible > span {
+    background: var(--color-muted);
+  }
+
+  .log button.log-bar[aria-pressed="true"] > span {
+    background: var(--branch);
+  }
+
+  .log .log-bar-empty > span {
+    background: var(--color-line);
+  }
+
+  .log .log-controls {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .log .log-grep {
+    display: flex;
+    flex: 1 1 18rem;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+  }
+
+  .log .log-grep:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .log .log-grep input::-webkit-search-cancel-button {
+    filter: grayscale(1);
+  }
+
+  .log .log-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .log .log-area {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-button);
+    color: var(--color-muted);
+  }
+
+  .log .log-area:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  .log .log-area[aria-pressed="true"] {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .log .log-command {
+    margin-top: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-bg);
+  }
+
+  .log .log-copy,
+  .log .log-close,
+  .log .log-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+  }
+
+  .log .log-copy:hover,
+  .log .log-close:hover,
+  .log .log-link:hover {
+    text-decoration-color: var(--color-text);
+  }
+
+  .log .log-count {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    min-height: 1.5rem;
+  }
+
+  .log .log-body {
+    margin-top: 2rem;
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    .log .log-body {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  .log .log-state {
+    min-height: 20rem;
+  }
+
+  .log .log-rows {
+    position: relative;
+    --row: 2.25rem;
+  }
+
+  .log .log-graph {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+  }
+
+  .log .log-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .log .log-line-main {
+    stroke: var(--color-text);
+  }
+
+  .log .log-line-branch {
+    stroke: var(--branch);
+  }
+
+  .log .log-ring {
+    fill: var(--color-bg);
+    stroke-width: 2;
+  }
+
+  .log .log-ring-main {
+    stroke: var(--color-text);
+  }
+
+  .log .log-ring-branch {
+    stroke: var(--branch);
+  }
+
+  .log .log-fill-main {
+    fill: var(--color-text);
+  }
+
+  .log .log-fill-branch {
+    fill: var(--branch);
+  }
+
+  .log .log-row {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--row);
+    padding-left: var(--graph-width);
+    padding-right: 0.5rem;
+    border-radius: var(--radius-button);
+  }
+
+  @media (min-width: 40rem) {
+    .log .log-row {
+      grid-template-columns: 4.25rem minmax(0, 1fr) auto auto;
+    }
+  }
+
+  .log .log-row:hover,
+  .log .log-row[aria-current="true"] {
+    background: var(--color-surface);
+  }
+
+  .log .log-row[aria-current="true"] .log-message {
+    font-weight: 600;
+  }
+
+  .log .log-row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .log .log-message {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--text-15);
+  }
+
+  .log .log-message mark {
+    background: var(--color-line-strong);
+    color: var(--color-text);
+    border-radius: 2px;
+  }
+
+  .log .log-stat {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .log .log-stat {
+      display: inline;
+    }
+  }
+
+  .log .log-panel {
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
+  }
+
+  .log .log-panel:focus {
+    outline: none;
+  }
+
+  .log .log-close {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .log .log-panel {
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+    }
+  }
+
+  /* Below 64rem the panel is a sheet over the bottom of the screen while a commit is open. */
+  @media (max-width: 63.99rem) {
+    .log .log-panel {
+      display: none;
+    }
+
+    .log .log-panel[data-open] {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      max-height: 70vh;
+      overflow-y: auto;
+      border-radius: var(--radius-frame) var(--radius-frame) 0 0;
+      border-width: 1px 0 0;
+    }
+
+    .log .log-close {
+      display: inline;
+    }
+  }
+
+  .log .log-files li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding-block: 0.3rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .log .log-files .log-path {
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  /* Key hints only help with a keyboard. */
+  @media (hover: none) {
+    .log .log-keys {
+      display: none;
+    }
+  }
+
+  .log .log-files .log-bar-stat {
+    grid-column: 2 / -1;
+    display: flex;
+    height: 4px;
+    gap: 1px;
+  }
+
+  .log .log-files .log-bar-stat > span:first-child {
+    background: var(--color-add);
+  }
+
+  .log .log-files .log-bar-stat > span:last-child {
+    background: var(--color-del);
+  }
+</style>
