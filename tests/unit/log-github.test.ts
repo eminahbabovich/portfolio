@@ -116,6 +116,23 @@ describe("getLog", () => {
     );
   });
 
+  it("calls fetch on its own, as workerd requires", async () => {
+    const { fetcher } = fakeGithub();
+    // Like workerd's fetch: any `this` other than undefined is an illegal invocation.
+    const strict = function (this: unknown, ...args: Parameters<typeof fetch>) {
+      if (this !== undefined) throw new TypeError("Illegal invocation");
+      return fetcher(...args);
+    };
+    const result = await getLog(repo, {
+      owner: "eminahbabovich",
+      token: "token",
+      store: memoryStore(),
+      fetcher: strict as unknown as typeof fetch,
+      now,
+    });
+    expect(result?.log.commits).toHaveLength(commits.length);
+  });
+
   it("answers from KV while the copy is younger than an hour", async () => {
     const { fetcher } = fakeGithub();
     const cached: LogSnapshot = {
