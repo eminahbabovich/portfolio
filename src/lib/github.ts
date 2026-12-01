@@ -4,9 +4,10 @@
  * cached snapshot is served instead of an empty card.
  */
 import { z } from "astro/zod";
+import { isHidden } from "./hidden";
 
-// v3: the three most recent commits across repositories, merge commits skipped.
-export const GITHUB_CACHE_KEY = "github:v3";
+// v4: messages that name a hidden tool (src/lib/hidden.ts) are skipped too.
+export const GITHUB_CACHE_KEY = "github:v4";
 export const GITHUB_FRESH_MS = 60 * 60 * 1000;
 const ENDPOINT = "https://api.github.com/graphql";
 
@@ -166,7 +167,10 @@ export function toSnapshot(
   const recent = user.repositories.nodes
     .flatMap((repo) =>
       (repo.defaultBranchRef?.target?.history?.nodes ?? [])
-        .filter((node) => node.parents.totalCount < 2)
+        .filter(
+          (node) =>
+            node.parents.totalCount < 2 && !isHidden(node.messageHeadline),
+        )
         .map((node) => ({
           repo: repo.nameWithOwner,
           repoUrl: repo.url,

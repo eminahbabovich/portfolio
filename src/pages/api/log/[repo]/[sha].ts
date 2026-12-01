@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ request, params, clientAddress }) => {
     getFiles: async (repo, oid) => {
       // A commit never changes, so its file list is asked from GitHub once per edge.
       const cache = await caches.open("log-files");
-      const key = new Request(`https://log-files.cache/${repo.slug}/${oid}`);
+      const key = new Request(`https://log-files.cache/v2/${repo.slug}/${oid}`);
       const hit = await cache.match(key);
       if (hit) return (await hit.json()) as LogFiles;
       if (!token) throw new Error("GITHUB_TOKEN is not set");
