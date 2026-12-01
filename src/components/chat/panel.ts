@@ -273,7 +273,7 @@ function build(): Panel {
   const row = element("div", "flex gap-2");
   const input = element(
     "input",
-    "min-h-11 min-w-0 flex-1 rounded-button border border-line-strong bg-bg px-3 font-mono text-15",
+    "min-h-11 min-w-0 flex-1 rounded-button border border-muted bg-bg px-3 font-mono text-15",
   );
   input.id = "chat-input";
   input.type = "text";
