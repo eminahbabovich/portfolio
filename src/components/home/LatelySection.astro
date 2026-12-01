@@ -24,6 +24,7 @@ const { locale } = Astro.props;
   <div
     class="mt-10 grid max-w-content gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16"
     data-lately
+    data-reveal
     data-locale={locale}
     data-summary={t(locale, "github.summary")}
     data-unavailable={t(locale, "github.unavailable")}

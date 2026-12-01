@@ -29,6 +29,24 @@
     stroke-width: 2;
   }
 
+  /* Dots land as the line reaches them (class "on", set by git-graph.ts) and lift when
+     their row or the dot itself is pointed at. */
+  .git-graph :is(.graph-dot, .graph-dot-head) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .git-graph :is(.graph-dot, .graph-dot-head).on {
+    transform: none;
+  }
+
+  .git-graph .graph-dot.on:is(:hover, [data-hot]) {
+    transform: scale(1.4);
+    transition-duration: 180ms;
+  }
+
   .git-graph .graph-dot-main {
     fill: var(--color-bg);
     stroke: var(--color-text);
@@ -68,6 +86,10 @@
   @media (prefers-reduced-motion: reduce) {
     .git-graph .graph-pulse {
       display: none;
+    }
+
+    .git-graph :is(.graph-dot, .graph-dot-head) {
+      transform: none;
     }
   }
 </style>
