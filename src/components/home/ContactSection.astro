@@ -70,7 +70,13 @@ const started = new Intl.DateTimeFormat(intlLocale(locale), {
     data-commit="end"
     data-lane="0"
   >
-    <span data-commit-anchor>{git.initial}</span>
+    <a
+      href={localizePath(locale, "/log/portfolio")}
+      data-commit-anchor
+      class="underline decoration-line-strong underline-offset-4 hover:text-text hover:decoration-text"
+    >
+      {git.initial}
+    </a>
     <time datetime={about.siteStarted.toISOString().slice(0, 10)}>
       {started}
     </time>

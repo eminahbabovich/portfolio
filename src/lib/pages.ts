@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import { logRepos } from "../data/repos";
 import { status } from "../data/status";
 import { t, type Locale } from "../i18n/ui";
 import { getProjects } from "./projects";
@@ -41,6 +42,14 @@ export async function pageCards(locale: Locale): Promise<PageCard[]> {
       kicker: t(locale, "project.caseStudy"),
       branch: project.data.branch,
       slug: project.slug,
+    })),
+    ...logRepos.map((repo) => ({
+      path: `/log/${repo.slug}/`,
+      title: repo.title[locale],
+      description: repo.description[locale],
+      kicker: t(locale, "log.history"),
+      // This site's own history is main, not a branch off it.
+      ...(repo.caseStudy ? { branch: repo.branch, slug: repo.slug } : {}),
     })),
     {
       path: "/about/",

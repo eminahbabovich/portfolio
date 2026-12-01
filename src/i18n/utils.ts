@@ -137,3 +137,25 @@ export function formatMonthYear(locale: Locale, date: Date): string {
   const year = date.getUTCFullYear();
   return locale === "bs" ? `${month} ${year}.` : `${month} ${year}`;
 }
+
+/** Noon UTC of a YYYY-MM-DD day, so UTC getters read that same day. */
+function noonOf(day: string): Date {
+  return new Date(`${day}T12:00:00Z`);
+}
+
+/** A day from the history explorer: "14 November 2026" / "14. novembra 2026." */
+export function formatDay(locale: Locale, day: string): string {
+  const { day: number, month, year } = parts(locale, noonOf(day));
+  return locale === "bs"
+    ? `${number}. ${month} ${year}.`
+    : `${number} ${month} ${year}`;
+}
+
+/** The same day in a commit row: "14 Nov" / "14. 11." */
+export function formatDayShort(locale: Locale, day: string): string {
+  const date = noonOf(day);
+  if (locale === "bs") {
+    return `${date.getUTCDate()}. ${date.getUTCMonth() + 1}.`;
+  }
+  return `${date.getUTCDate()} ${months.en[date.getUTCMonth()]?.slice(0, 3) ?? ""}`;
+}

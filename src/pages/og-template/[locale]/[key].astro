@@ -111,7 +111,12 @@ const branchColour = card.branch ? `var(--color-branch-${card.branch})` : "";
         <h1
           class:list={[
             "font-extrabold tracking-tight text-text wdth-125",
-            isHome ? "text-[150px] leading-[0.9]" : "text-[112px] leading-none",
+            isHome
+              ? "text-[150px] leading-[0.9]"
+              : // A longer title ("SlotBook, commit by commit") fits in two lines.
+                card.title.length > 16
+                ? "text-[84px] leading-none"
+                : "text-[112px] leading-none",
           ]}
         >
           {titleLines.map((line) => (

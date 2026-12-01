@@ -13,6 +13,7 @@ import {
 } from "../../../i18n/utils";
 import { intlLocale } from "../../../i18n/intl";
 import { git } from "../../../data/git";
+import { findLogRepo } from "../../../data/repos";
 import { getProjects, type Project } from "../../../lib/projects";
 
 export const getStaticPaths = (async () => {
@@ -56,6 +57,7 @@ const commits = data.commits.map((commit) => {
       : undefined,
   };
 });
+const log = findLogRepo(slug) && localizePath(locale, `/log/${slug}`);
 const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
 ---
 
@@ -87,6 +89,11 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={data.live}>{t(locale, "project.live")}</ButtonLink>
+          {log && (
+            <ButtonLink href={log} variant="secondary">
+              {t(locale, "log.history")}
+            </ButtonLink>
+          )}
           <ButtonLink href={data.repo} variant="secondary">
             {t(locale, "project.code")}
           </ButtonLink>
@@ -103,7 +110,13 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
           <div>
             <dt>{t(locale, "case.commits")}</dt>
             <dd class="font-mono tabular-nums">
-              {number.format(data.commitCount)}
+              {log ? (
+                <a href={log} class="case-log-link">
+                  {number.format(data.commitCount)}
+                </a>
+              ) : (
+                number.format(data.commitCount)
+              )}
             </dd>
           </div>
           <div>
@@ -216,6 +229,16 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
   /* The one place the branch colour touches the content: a line on the screenshot. */
   .shot {
     border-top: 2px solid var(--branch);
+  }
+
+  .case-log-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+  }
+
+  .case-log-link:hover {
+    text-decoration-color: var(--branch);
   }
 
   .facts {

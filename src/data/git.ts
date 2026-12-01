@@ -12,4 +12,10 @@ export const git = {
   author: "author:",
   prompt: "$",
   ask: "ask",
+  /** Header lines of a commit in the history explorer, as `git show` prints them. */
+  commitLabel: "commit",
+  /** The command the history explorer imitates. */
+  logCommand: "git log --graph",
+  mergeLabel: "Merge:",
+  parentLabel: "parent",
 } as const;

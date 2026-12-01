@@ -1,6 +1,7 @@
 import { cv } from "../data/cv";
 import { links } from "../data/links";
 import { profile } from "../data/profile";
+import { logRepos } from "../data/repos";
 import { locales, t, type Locale, type UiKey } from "../i18n/ui";
 import { localizePath, switchLocalePath } from "../i18n/utils";
 import type { ThemePreference } from "./theme";
@@ -130,6 +131,19 @@ export function buildPaletteData({
           run: {
             type: "navigate",
             href: localizePath(locale, `/projects/${project.slug}`),
+          },
+        })),
+        ...logRepos.map((repo) => ({
+          id: `log-${repo.slug}`,
+          label: repo.title[locale],
+          keywords: [
+            ...others.map((other) => repo.title[other]),
+            ...locales.map((l) => t(l, "log.keyword")),
+            "git log",
+          ],
+          run: {
+            type: "navigate" as const,
+            href: localizePath(locale, `/log/${repo.slug}`),
           },
         })),
       },
