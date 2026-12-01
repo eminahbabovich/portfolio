@@ -43,6 +43,12 @@
       "namespace_id": "1002",
       "simple": { "limit": 10, "period": 60 },
     },
+    // File lists in the history explorer: 30 opened commits a minute per IP.
+    {
+      "name": "LOG_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 30, "period": 60 },
+    },
   ],
   // Workers AI always runs on Cloudflare, also in local dev (it needs `wrangler login`).
   "ai": {
