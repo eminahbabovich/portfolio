@@ -82,19 +82,20 @@ function initGraph(root: HTMLElement): void {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let revealed = 0;
   let revealFrame = 0;
-  const update = () => {
+  // `top` is passed in by draw(), which has just measured it: reading it again after the
+  // SVG changed would force another layout.
+  const update = (top = root.getBoundingClientRect().top) => {
     revealFrame = 0;
     // Once drawn, a part stays drawn when you scroll back up.
     const edge = still.matches
       ? Number.MAX_SAFE_INTEGER / 2
-      : innerHeight * 0.85 - root.getBoundingClientRect().top;
+      : innerHeight * 0.85 - top;
     revealed = Math.max(revealed, edge);
     reveal.setAttribute("height", String(Math.round(revealed + 40)));
   };
   const scheduleReveal = () => {
-    if (!revealFrame) revealFrame = requestAnimationFrame(update);
+    if (!revealFrame) revealFrame = requestAnimationFrame(() => update());
   };
-  update();
   addEventListener("scroll", scheduleReveal, { passive: true });
   addEventListener("resize", scheduleReveal, { passive: true });
 
@@ -148,6 +149,7 @@ function initGraph(root: HTMLElement): void {
     for (const dot of layout.dots) children.push(...dotElements(dot));
     drawing.replaceChildren(...children);
     const head = layout.dots.find((dot) => dot.kind === "head");
+    update(top);
     pulse.setAttribute("cx", String(head?.x ?? -99));
     pulse.setAttribute("cy", String(head?.y ?? -99));
   };
@@ -168,7 +170,8 @@ function initGraph(root: HTMLElement): void {
     if (row) delete row.dataset.hover;
   });
 
-  draw();
+  // No drawing while the script runs: reading positions then would force a layout of the
+  // whole page in the middle of loading. The observer fires once right away anyway.
   new ResizeObserver(schedule).observe(root);
   void document.fonts.ready.then(schedule);
   // Images below the fold change height when they load (lazy loading).

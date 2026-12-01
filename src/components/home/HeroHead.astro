@@ -34,28 +34,34 @@ const photo = {
     data-commit="head"
     data-lane="0"
   >
-    <a
-      data-head-hash
-      href={links.github}
-      class="head-hash inline-block w-[7ch] text-muted underline-offset-4 hover:text-text hover:underline"
-      data-locale={locale}
-      data-label={t(locale, "head.latest")}
-      aria-hidden="true"
-      tabindex="-1"
-    ></a>
-    <span
-      data-commit-anchor
-      class="rounded-pill border border-line-strong px-1.5 py-px text-text"
-    >
-      {git.head} → {git.main}
-    </span>
-    {status.available && (
-      <span class="rounded-pill bg-text px-1.5 py-px text-bg">
-        {git.tag}
-        <span class="sr-only">({t(locale, "status.open")})</span>
+    <!-- Two groups that never break inside: on a phone the line is always two rows, so the
+         mono font arriving late cannot change its height and move the hero. -->
+    <span class="inline-flex items-center gap-3 whitespace-nowrap">
+      <a
+        data-head-hash
+        href={links.github}
+        class="head-hash inline-block w-[7ch] text-muted underline-offset-4 hover:text-text hover:underline"
+        data-locale={locale}
+        data-label={t(locale, "head.latest")}
+        aria-hidden="true"
+        tabindex="-1"
+      ></a>
+      <span
+        data-commit-anchor
+        class="rounded-pill border border-line-strong px-1.5 py-px text-text"
+      >
+        {git.head} → {git.main}
       </span>
-    )}
-    <time data-head-when class="head-when inline-block min-w-[13ch]"></time>
+    </span>
+    <span class="inline-flex items-center gap-3 whitespace-nowrap">
+      {status.available && (
+        <span class="rounded-pill bg-text px-1.5 py-px text-bg">
+          {git.tag}
+          <span class="sr-only">({t(locale, "status.open")})</span>
+        </span>
+      )}
+      <time data-head-when class="head-when inline-block min-w-[13ch]"></time>
+    </span>
   </p>
 
   <div class="hero-grid mt-8 md:mt-10">
