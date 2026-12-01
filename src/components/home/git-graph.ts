@@ -80,21 +80,37 @@ function initGraph(root: HTMLElement): void {
   const drawing = svg("g", { "clip-path": `url(#${clipId})` });
   canvas.replaceChildren(defs, pulse, drawing);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let revealed = 0;
+  // `target` is how far the graph should be drawn; `shown` follows it frame by frame, so
+  // a mouse wheel that jumps 100px still draws the line instead of snapping it.
+  let target = 0;
+  let shown = -1;
   let revealFrame = 0;
+  const step = () => {
+    revealFrame = 0;
+    if (shown < 0 || still.matches) shown = target;
+    else shown += Math.max(2, (target - shown) * 0.12);
+    if (shown > target) shown = target;
+    reveal.setAttribute("height", String(Math.round(shown + 40)));
+    if (shown < target) revealFrame = requestAnimationFrame(step);
+  };
   // `top` is passed in by draw(), which has just measured it: reading it again after the
   // SVG changed would force another layout.
   const update = (top = root.getBoundingClientRect().top) => {
-    revealFrame = 0;
-    // Once drawn, a part stays drawn when you scroll back up.
+    // The tip of the line sits at 70% of the screen, where you can see it grow. Once
+    // drawn, a part stays drawn when you scroll back up.
     const edge = still.matches
       ? Number.MAX_SAFE_INTEGER / 2
-      : innerHeight * 0.85 - top;
-    revealed = Math.max(revealed, edge);
-    reveal.setAttribute("height", String(Math.round(revealed + 40)));
+      : innerHeight * 0.7 - top;
+    target = Math.max(target, edge);
+    if (!revealFrame) revealFrame = requestAnimationFrame(step);
   };
+  let scrollFrame = 0;
   const scheduleReveal = () => {
-    if (!revealFrame) revealFrame = requestAnimationFrame(() => update());
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      update();
+    });
   };
   addEventListener("scroll", scheduleReveal, { passive: true });
   addEventListener("resize", scheduleReveal, { passive: true });

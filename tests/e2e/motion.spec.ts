@@ -65,16 +65,36 @@ test("the graph draws itself as the page scrolls and stays drawn", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.waitForTimeout(300);
   const start = await revealed(page);
   expect(start.shown).toBeLessThan(start.total);
-  await page.mouse.wheel(0, 2500);
+
+  // One big jump, like a fast mouse wheel: the line grows over several frames.
+  await page.evaluate(() => window.scrollBy(0, 2000));
+  const heights = await page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const rect = document.querySelector("[data-graph-svg] clipPath rect");
+        const seen: number[] = [];
+        const sample = () => {
+          seen.push(Number(rect?.getAttribute("height")));
+          if (seen.length < 40) requestAnimationFrame(sample);
+          else resolve(seen);
+        };
+        requestAnimationFrame(sample);
+      }),
+  );
+  const distinct = new Set(heights.filter((h) => h > start.shown));
+  expect(distinct.size).toBeGreaterThan(5);
   await expect
     .poll(async () => (await revealed(page)).shown)
-    .toBeGreaterThan(start.shown + 1000);
+    .toBeGreaterThan(start.shown + 1500);
+
+  // Scrolling back up never takes the line away.
   const scrolled = (await revealed(page)).shown;
-  await page.mouse.wheel(0, -2500);
-  await page.waitForTimeout(200);
-  expect((await revealed(page)).shown).toBe(scrolled);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  expect((await revealed(page)).shown).toBeGreaterThanOrEqual(scrolled);
 });
 
 test("with reduced motion the whole graph is there at once", async ({
