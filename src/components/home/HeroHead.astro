@@ -1,0 +1,181 @@
+---
+import { Image } from "astro:assets";
+import ButtonLink from "../ui/ButtonLink.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { profile } from "../../data/profile";
+import { status } from "../../data/status";
+import { git } from "../../data/git";
+import { links } from "../../data/links";
+import portraitBw from "../../assets/images/emin-portrait-bw.jpg";
+import portrait from "../../assets/images/emin-portrait.jpg";
+
+interface Props {
+  locale: Locale;
+  cvHref: string;
+}
+
+const { locale, cvHref } = Astro.props;
+const [firstName, ...rest] = profile.name.split(" ");
+const lastName = rest.join(" ");
+const paletteLabel = (shortcut: string) =>
+  `${t(locale, "palette.open")} (${shortcut})`;
+// Two sizes are enough: 112 px on phones and 240 px on desktop, each at 1x and 2x.
+const photo = {
+  widths: [112, 224, 240, 480],
+  sizes: "(min-width: 48rem) 240px, 112px",
+  width: 480,
+  height: 480,
+};
+---
+
+<section aria-labelledby="hero-name" class="hero" data-hero>
+  <p
+    class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-13 text-muted"
+    data-commit="head"
+    data-lane="0"
+  >
+    <!-- Two groups that never break inside: on a phone the line is always two rows, so the
+         mono font arriving late cannot change its height and move the hero. -->
+    <span class="inline-flex items-center gap-3 whitespace-nowrap">
+      <a
+        data-head-hash
+        href={links.github}
+        class="head-hash inline-block w-[7ch] text-muted underline-offset-4 hover:text-text hover:underline"
+        data-locale={locale}
+        data-label={t(locale, "head.latest")}
+        aria-hidden="true"
+        tabindex="-1"
+      ></a>
+      <span
+        data-commit-anchor
+        class="rounded-pill border border-line-strong px-1.5 py-px text-text"
+      >
+        {git.head} → {git.main}
+      </span>
+    </span>
+    <span class="inline-flex items-center gap-3 whitespace-nowrap">
+      {status.available && (
+        <span class="rounded-pill bg-text px-1.5 py-px text-bg">
+          {git.tag}
+          <span class="sr-only">({t(locale, "status.open")})</span>
+        </span>
+      )}
+      <time data-head-when class="head-when inline-block min-w-[13ch]"></time>
+    </span>
+  </p>
+
+  <div class="hero-grid mt-8 md:mt-10">
+    <div
+      class="photo relative size-28 overflow-hidden rounded-frame border border-line lg:size-60"
+      tabindex="0"
+      role="img"
+      aria-label={t(locale, "head.photo")}
+    >
+      <Image
+        src={portraitBw}
+        alt=""
+        {...photo}
+        loading="eager"
+        class="absolute inset-0 size-full object-cover"
+      />
+      <Image
+        src={portrait}
+        alt=""
+        {...photo}
+        loading="lazy"
+        class="photo-color absolute inset-0 size-full object-cover"
+      />
+    </div>
+    <div class="name-column">
+      <h1 id="hero-name" class="hero-name font-extrabold wdth-125">
+        <span class="block">{firstName}</span>{" "}
+        <span class="block">{lastName}</span>
+      </h1>
+    </div>
+  </div>
+
+  <p class="mt-8 max-w-text text-22 leading-snug text-body md:mt-10">
+    <span class="text-text">{t(locale, "hero.role")}</span>{" "}
+    {t(locale, "hero.intro")}
+  </p>
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <ButtonLink href={cvHref}>{t(locale, "action.downloadCv")}</ButtonLink>
+    <ButtonLink href="#ask-title" variant="secondary" data-open-chat>
+      {t(locale, "action.askAboutMe")}
+    </ButtonLink>
+    <button
+      type="button"
+      data-palette-open
+      data-label-mac={paletteLabel(t(locale, "palette.shortcutMac"))}
+      data-shortcut-mac={t(locale, "palette.shortcutMac")}
+      aria-label={paletteLabel(t(locale, "palette.shortcut"))}
+      aria-haspopup="dialog"
+      class="ml-1 hidden min-h-11 items-center px-2 font-mono text-13 text-muted lowercase hover:text-text sm:inline-flex"
+    >
+      <kbd data-shortcut class="font-mono">
+        {t(locale, "palette.shortcut")}
+      </kbd>
+    </button>
+  </div>
+</section>
+
+<style>
+  .hero-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .name-column {
+    container-type: inline-size;
+  }
+
+  /* Sized to its own column so the longest word (Ahbabović) never breaks or overflows. */
+  .hero-name {
+    font-size: min(var(--text-name), 16.4cqi);
+    line-height: var(--text-name--line-height);
+    letter-spacing: var(--text-name--letter-spacing);
+  }
+
+  /* The photo moves next to the name once there is room for both at full size. */
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .hero-grid .photo {
+      order: 2;
+    }
+  }
+
+  .photo-color {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+
+  .photo:hover .photo-color,
+  .photo:focus .photo-color {
+    opacity: 1;
+  }
+
+  /* The hash and its age appear once the commit arrives; their space is reserved. */
+  .head-hash,
+  .head-when {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  .head-hash[data-ready],
+  .head-when[data-ready] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-color,
+    .head-hash,
+    .head-when {
+      transition: none;
+    }
+  }
+</style>

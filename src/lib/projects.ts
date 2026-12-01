@@ -15,7 +15,8 @@ const sharedFields = [
   "title",
   "started",
   "finished",
-  "commits",
+  "commitCount",
+  "branch",
   "stack",
   "live",
   "repo",
@@ -30,6 +31,17 @@ function split(entry: ProjectEntry): Project {
     );
   }
   return { slug, locale: locale as Locale, data: entry.data, entry };
+}
+
+/** A project's commits without the translated message, for comparing languages. */
+function commitFacts(data: ProjectEntry["data"]) {
+  return data.commits.map(({ type, hash, added, removed, date }) => ({
+    type,
+    hash,
+    added,
+    removed,
+    date,
+  }));
 }
 
 function same(a: unknown, b: unknown): boolean {
@@ -53,6 +65,11 @@ export async function getProjects(locale: Locale): Promise<Project[]> {
       );
       if (!translated) {
         throw new Error(`Project "${base.slug}" has no ${other} version`);
+      }
+      if (!same(commitFacts(base.data), commitFacts(translated.data))) {
+        throw new Error(
+          `Project "${base.slug}": "commits" differ between ${defaultLocale} and ${other} (only the message may)`,
+        );
       }
       for (const field of sharedFields) {
         if (!same(base.data[field], translated.data[field])) {

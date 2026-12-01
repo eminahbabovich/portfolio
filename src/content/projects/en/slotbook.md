@@ -5,7 +5,37 @@ lead: SlotBook books desks in reading rooms, gym sessions, meeting rooms and off
 role: Sole developer, backend to deployment
 started: 2026-11-10
 finished: 2026-11-28
-commits: 235
+commitCount: 235
+branch: slotbook
+# Milestones checked against the SlotBook repo on GitHub: hash, diffstat and date as they are there.
+commits:
+  - {
+      type: feat,
+      message: "Database rejects overlapping bookings",
+      section: stack-and-why,
+      hash: 2b6d9e3aa9bef7f24ee32ec8c5336030e67cfab5,
+      added: 146,
+      removed: 0,
+      date: 2026-11-14T07:51:15Z,
+    }
+  - {
+      type: test,
+      message: "Twenty concurrent bookings, one winner",
+      section: twenty-clicks-at-once-one-slot,
+      hash: b29346f60531907c82165e33b4cb7a3b130c5f15,
+      added: 156,
+      removed: 1,
+      date: 2026-11-14T09:08:15Z,
+    }
+  - {
+      type: feat,
+      message: "Frontend live on Vercel",
+      section: stack-and-why,
+      hash: 87afe22c61857a111ff02504e10807948f075c6a,
+      added: 22,
+      removed: 12,
+      date: 2026-11-25T18:13:13Z,
+    }
 stack: [Spring Boot, PostgreSQL, React, Testcontainers]
 live: https://slot-book-delta.vercel.app
 repo: https://github.com/eminahbabovich/SlotBook

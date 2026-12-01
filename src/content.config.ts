@@ -22,7 +22,38 @@ const projects = defineCollection({
       role: z.string().min(1),
       started: z.coerce.date(),
       finished: z.coerce.date(),
-      commits: z.number().int().positive(),
+      /** Total commits in the repo, shown in the case study facts. */
+      commitCount: z.number().int().positive(),
+      /** Branch colour on the git graph (REDESIGN.md §3). */
+      branch: z.enum(["slotbook", "roomsplit", "esekretar", "portfolio"]),
+      /**
+       * Real milestones from the project's repo, oldest first, drawn as commits on the
+       * project's branch. Hash, type, diffstat and date must match across languages.
+       */
+      commits: z
+        .array(
+          z.object({
+            type: z.enum([
+              "feat",
+              "fix",
+              "test",
+              "perf",
+              "refactor",
+              "docs",
+              "ci",
+              "chore",
+            ]),
+            message: z.string().min(1).max(80),
+            /** Slug of the case study heading that explains this commit (per language). */
+            section: z.string().min(1).optional(),
+            hash: z.string().regex(/^[0-9a-f]{40}$/),
+            added: z.number().int().nonnegative(),
+            removed: z.number().int().nonnegative(),
+            date: z.coerce.date(),
+          }),
+        )
+        .max(4)
+        .default([]),
       stack: z.array(z.string().min(1)).min(1),
       live: url,
       repo: url,

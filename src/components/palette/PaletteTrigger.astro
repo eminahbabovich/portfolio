@@ -31,7 +31,7 @@ const label = (shortcut: string) =>
   data-shortcut-mac={t(locale, "palette.shortcutMac")}
   aria-label={label(t(locale, "palette.shortcut"))}
   aria-haspopup="dialog"
-  class="flex h-[38px] min-w-[38px] items-center justify-center gap-2 rounded-widget border border-line px-2 text-15 text-muted hover:bg-surface-2 hover:text-text sm:px-3"
+  class="header-icon gap-2 px-2"
 >
   <svg
     aria-hidden="true"
@@ -46,7 +46,7 @@ const label = (shortcut: string) =>
     <circle cx="11" cy="11" r="7"></circle>
     <path d="m20 20-3.5-3.5"></path>
   </svg>
-  <kbd data-shortcut class="hidden font-sans sm:inline">
+  <kbd data-shortcut class="hidden font-mono text-12 lowercase sm:inline">
     {t(locale, "palette.shortcut")}
   </kbd>
 </button>

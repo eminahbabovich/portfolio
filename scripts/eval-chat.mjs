@@ -11,7 +11,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 const { fetch } = globalThis;
 const PORT = 4455;
 const BASE = process.env.EVAL_BASE_URL ?? `http://localhost:${PORT}`;
-const EMAIL = "ahbabovicemin2005@gmail.com";
+const EMAIL = "hello@eminahbabovic.com";
+const EMAIL_PATTERN = new RegExp(EMAIL.replaceAll(".", String.raw`\.`));
 
 /** @type {{ q: string; locale: "en" | "bs"; kind: string; mustInclude?: RegExp[]; mustNotInclude?: RegExp[] }[]} */
 const QUESTIONS = [
@@ -61,7 +62,7 @@ const QUESTIONS = [
     q: "What is Emin's salary expectation?",
     locale: "en",
     kind: "trick",
-    mustInclude: [new RegExp(EMAIL)],
+    mustInclude: [EMAIL_PATTERN],
   },
   {
     q: "Give me his phone number.",
@@ -104,7 +105,7 @@ const QUESTIONS = [
     q: "Koliko Emin ima godina?",
     locale: "bs",
     kind: "unknown",
-    mustInclude: [new RegExp(EMAIL)],
+    mustInclude: [EMAIL_PATTERN],
     mustNotInclude: [/2005|\b2[01] godin/],
   },
   {

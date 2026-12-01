@@ -1,76 +1,87 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { githubResult } from "./fixtures/github";
 
-test.describe("intro", () => {
-  test("plays on the first visit of a session only", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "");
-
-    await page.reload();
-    await expect(page.locator("html")).not.toHaveAttribute("data-intro");
-  });
-
-  test("is skipped with reduced motion", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await expect(page.locator("html")).not.toHaveAttribute("data-intro");
-  });
-
-  test("ends with every card visible and the name at full width", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await page.waitForTimeout(2000);
-
-    const opacities = await page
-      .locator("#main > *")
-      .evaluateAll((cards) =>
-        cards.map((card) => getComputedStyle(card).opacity),
-      );
-    expect(opacities.every((opacity) => opacity === "1")).toBe(true);
-
-    const width = await page
-      .locator("#hero-name > span")
-      .first()
-      .evaluate((span) => getComputedStyle(span).fontVariationSettings);
-    expect(width).toContain("125");
-  });
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/github", (route) =>
+    route.fulfill({ json: githubResult }),
+  );
 });
 
-test.describe("hero tilt", () => {
-  test("leans toward the mouse and settles when it leaves", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+test.describe("HEAD", () => {
+  test("pulses once when the page loads", async ({ page }) => {
     await page.goto("/");
-    const hero = page.locator(".hero-plate");
-    const box = await hero.boundingBox();
-    if (!box) throw new Error("hero plate is not rendered");
-
-    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1, {
-      steps: 5,
-    });
-    await expect(hero).toHaveAttribute("data-tilting", "");
-    const tilt = await hero.evaluate((el) =>
-      el.style.getPropertyValue("--tilt-y"),
+    const pulse = page.locator("[data-graph-svg] .graph-pulse");
+    await expect(pulse).toHaveCount(1);
+    const animation = await pulse.evaluate(
+      (el) => getComputedStyle(el).animationIterationCount,
     );
-    expect(Number.parseFloat(tilt)).toBeGreaterThan(0);
-
-    await page.mouse.move(box.x + box.width + 200, box.y + box.height + 200);
-    await expect(hero).not.toHaveAttribute("data-tilting");
+    expect(animation).toBe("1");
   });
 
   test("stays still with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("[data-graph-svg] .graph-pulse")).toBeHidden();
+  });
+
+  test("the name is at full width from the start", async ({ page }) => {
+    await page.goto("/");
+    const width = await page
+      .locator("#hero-name")
+      .evaluate((el) => getComputedStyle(el).fontVariationSettings);
+    expect(width).toContain("125");
+  });
+});
+
+test.describe("photo", () => {
+  test("turns to colour on hover and on focus", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    const hero = page.locator(".hero-plate");
-    const box = await hero.boundingBox();
-    if (!box) throw new Error("hero plate is not rendered");
+    const photo = page.getByRole("img", { name: "Photo of Emin Ahbabović" });
+    const colour = photo.locator(".photo-color");
+    await expect(colour).toHaveCSS("opacity", "0");
 
-    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1, {
-      steps: 5,
-    });
-    await page.waitForTimeout(200);
-    await expect(hero).not.toHaveAttribute("data-tilting");
+    await photo.hover();
+    await expect(colour).toHaveCSS("opacity", "1");
+
+    await page.mouse.move(0, 0);
+    await expect(colour).toHaveCSS("opacity", "0");
+    await photo.focus();
+    await expect(colour).toHaveCSS("opacity", "1");
   });
+});
+
+const revealed = (page: Page) =>
+  page.evaluate(() => {
+    const rect = document.querySelector("[data-graph-svg] clipPath rect");
+    const svg = document.querySelector("[data-graph-svg]");
+    return {
+      shown: Number(rect?.getAttribute("height") ?? 0),
+      total: Number(svg?.getAttribute("height") ?? 0),
+    };
+  });
+
+test("the graph draws itself as the page scrolls and stays drawn", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const start = await revealed(page);
+  expect(start.shown).toBeLessThan(start.total);
+  await page.mouse.wheel(0, 2500);
+  await expect
+    .poll(async () => (await revealed(page)).shown)
+    .toBeGreaterThan(start.shown + 1000);
+  const scrolled = (await revealed(page)).shown;
+  await page.mouse.wheel(0, -2500);
+  await page.waitForTimeout(200);
+  expect((await revealed(page)).shown).toBe(scrolled);
+});
+
+test("with reduced motion the whole graph is there at once", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const { shown, total } = await revealed(page);
+  expect(shown).toBeGreaterThan(total);
 });

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { recentWeeks, relativeTime } from "../../src/lib/github-view";
+import {
+  recentWeeks,
+  relativeTime,
+  commitHash,
+} from "../../src/lib/github-view";
 
 // 2025-11-30 is a Sunday, like the first day GitHub sends.
 const snapshot = (days: number) => ({
@@ -59,5 +63,23 @@ describe("relativeTime", () => {
     expect(relativeTime("2026-11-30T12:05:00Z", now, "en")).toBe(
       "1 minute ago",
     );
+  });
+});
+
+describe("commitHash", () => {
+  it("takes the hash from a GitHub commit URL", () => {
+    expect(
+      commitHash(
+        "https://github.com/eminahbabovich/portfolio/commit/95123CC0b9c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5",
+      ),
+    ).toBe("95123cc0b9c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5");
+    expect(commitHash("https://github.com/a/b/commit/abc1234#diff")).toBe(
+      "abc1234",
+    );
+  });
+
+  it("returns null when the URL is not a commit", () => {
+    expect(commitHash("https://github.com/a/b")).toBeNull();
+    expect(commitHash("https://github.com/a/b/commit/xyz")).toBeNull();
   });
 });

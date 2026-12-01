@@ -106,7 +106,7 @@ const ogImage = new URL(
   <body>
     <a
       href="#main"
-      class="sr-only rounded-widget bg-accent px-4 py-2 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      class="sr-only rounded-button bg-text px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
     >
       {t(locale, "a11y.skipToContent")}
     </a>
@@ -116,7 +116,7 @@ const ogImage = new URL(
       id="toast"
       role="status"
       aria-live="polite"
-      class="toast pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-widget bg-text px-4 py-3 text-15 font-semibold text-bg"
+      class="toast pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-button bg-text px-4 py-3 text-15 font-semibold text-bg"
     ></div>
     <TerminalTrigger locale={locale} translated={translated} />
     <ChatData locale={locale} />

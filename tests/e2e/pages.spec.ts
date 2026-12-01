@@ -52,7 +52,8 @@ test("an unknown path returns the 404 page with the requested path", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Page not found",
   );
-  await expect(page.locator("pre")).toContainText("/no-such-page/");
+  await expect(page.getByText("git checkout /no-such-page/")).toBeVisible();
+  await expect(page.getByText("fatal: page not found")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Idi na početnu" }),
   ).toHaveAttribute("href", "/bs/");
@@ -63,11 +64,11 @@ test("copy email puts the address on the clipboard and says so", async ({
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/about/");
   await page.getByRole("button", { name: "Copy email" }).click();
-  await expect(page.getByRole("status")).toHaveText("Email copied");
+  await expect(page.locator("#toast")).toHaveText("Email copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toBe("ahbabovicemin2005@gmail.com");
+  expect(copied).toBe("hello@eminahbabovic.com");
 });
 
 test("copy email selects the address when the clipboard is blocked", async ({
@@ -78,11 +79,11 @@ test("copy email selects the address when the clipboard is blocked", async ({
       value: { writeText: () => Promise.reject(new Error("blocked")) },
     });
   });
-  await page.goto("/bs/");
+  await page.goto("/bs/about/");
   await page.getByRole("button", { name: "Kopiraj email" }).click();
-  await expect(page.getByRole("status")).toContainText("Email je označen");
+  await expect(page.locator("#toast")).toContainText("Email je označen");
   const selected = await page.evaluate(() => getSelection()?.toString());
-  expect(selected).toBe("ahbabovicemin2005@gmail.com");
+  expect(selected).toBe("hello@eminahbabovic.com");
 });
 
 test("the language switch keeps the current page", async ({ page }) => {

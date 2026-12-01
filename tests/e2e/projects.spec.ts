@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("the home page links each project to its case study", async ({ page }) => {
   await page.goto("/");
   await page
-    .getByRole("article", { name: "SlotBook" })
+    .getByRole("region", { name: "SlotBook" })
     .getByRole("link", { name: "Case study" })
     .click();
   await expect(page).toHaveURL(/\/projects\/slotbook\/$/);
@@ -13,7 +13,13 @@ test("the home page links each project to its case study", async ({ page }) => {
 test("the projects page lists every project", async ({ page }) => {
   await page.goto("/projects/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
-  await expect(page.getByRole("article")).toHaveCount(2);
+  for (const name of ["SlotBook", "RoomSplit"]) {
+    await expect(page.getByRole("region", { name })).toBeVisible();
+  }
+  // The first screenshot is the largest paint, so it is not lazy.
+  await expect(
+    page.getByRole("region", { name: "SlotBook" }).locator("img"),
+  ).toHaveAttribute("loading", "eager");
   await expect(
     page.getByRole("navigation", { name: "Main" }).getByRole("link", {
       name: "Projects",
@@ -44,4 +50,35 @@ for (const [path, heading, nav] of [
 test("the Bosnian case study uses Bosnian dates", async ({ page }) => {
   await page.goto("/bs/projects/slotbook/");
   await expect(page.getByText("10–28. novembra 2026.")).toBeVisible();
+});
+
+test("a milestone on the case study jumps to the text that explains it", async ({
+  page,
+}) => {
+  await page.goto("/projects/slotbook/");
+  const milestones = page.getByRole("navigation", { name: "Milestones" });
+  const commit = milestones.getByRole("link", {
+    name: /Twenty concurrent bookings, one winner/,
+  });
+  await expect(commit).toHaveAttribute(
+    "href",
+    "#twenty-clicks-at-once-one-slot",
+  );
+  await commit.click();
+  await expect(
+    page.getByRole("heading", { name: "Twenty clicks at once, one slot" }),
+  ).toBeInViewport();
+  // The graph draws the branch and its three milestones beside the list.
+  await expect(
+    page.locator("[data-graph-svg] circle.graph-dot:not(.graph-dot-main)"),
+  ).toHaveCount(3);
+});
+
+test("the Bosnian case study links to Bosnian headings", async ({ page }) => {
+  await page.goto("/bs/projects/roomsplit/");
+  await expect(
+    page
+      .getByRole("navigation", { name: "Prekretnice" })
+      .getByRole("link", { name: /Najmanje uplata/ }),
+  ).toHaveAttribute("href", "#najmanje-uplata-tačno");
 });

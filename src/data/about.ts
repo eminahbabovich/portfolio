@@ -43,6 +43,11 @@ export const about = {
     },
     { name: { en: "German", bs: "Njemački" }, level: { en: "B1", bs: "B1" } },
   ] satisfies LanguageSkill[],
-  /** First commit of this site's repository. */
+  /** First commit of this site's repository (5af2c95). */
   siteStarted: new Date("2026-11-29"),
+  /**
+   * Third year in 2026/27, so he started in the 2024/25 academic year. Only the year is
+   * certain, and History shows only the year.
+   */
+  enrolled: { year: 2024 },
 } as const;

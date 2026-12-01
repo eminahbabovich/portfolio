@@ -33,6 +33,8 @@ export interface PaletteData {
   label: string;
   placeholder: string;
   empty: string;
+  /** Key hints in the footer, like an editor's command palette. */
+  keys: { move: string; open: string; close: string };
   groups: PaletteGroup[];
   toasts: {
     emailCopied: string;
@@ -102,6 +104,11 @@ export function buildPaletteData({
     label: t(locale, "palette.label"),
     placeholder: t(locale, "palette.placeholder"),
     empty: t(locale, "palette.empty"),
+    keys: {
+      move: t(locale, "palette.keys.move"),
+      open: t(locale, "palette.keys.open"),
+      close: t(locale, "palette.keys.close"),
+    },
     groups: [
       {
         id: "pages",

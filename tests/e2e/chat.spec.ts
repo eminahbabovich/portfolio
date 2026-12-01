@@ -2,7 +2,7 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 import { stubTurnstile } from "./fixtures/turnstile";
 
 const ANSWER =
-  "He built two projects with it:\n\n* **SlotBook**, see [the case study](/projects/slotbook/)\n* RoomSplit\n\nEmail ahbabovicemin2005@gmail.com for more.";
+  "He built two projects with it:\n\n* **SlotBook**, see [the case study](/projects/slotbook/)\n* RoomSplit\n\nEmail hello@eminahbabovic.com for more.";
 
 interface Sent {
   locale: string;
@@ -57,13 +57,12 @@ test("a suggested question gets a streamed, linked answer", async ({
 }) => {
   const sent = await mockChat(page);
   await page.goto("/");
-  await page
-    .locator("#ask-title")
-    .locator("..")
+  await page.getByRole("link", { name: "Ask about me" }).click();
+  const dialog = panel(page);
+  await dialog
     .getByRole("button", { name: "What did Emin build with Spring Boot?" })
     .click();
 
-  const dialog = panel(page);
   await expect(dialog.getByRole("log")).toContainText("He built two projects");
   await expect(dialog.getByRole("listitem")).toHaveCount(2);
   await expect(dialog.locator("strong")).toHaveText("SlotBook");
@@ -71,8 +70,8 @@ test("a suggested question gets a streamed, linked answer", async ({
     dialog.getByRole("link", { name: "the case study" }),
   ).toHaveAttribute("href", "/projects/slotbook/");
   await expect(
-    dialog.getByRole("link", { name: "ahbabovicemin2005@gmail.com" }),
-  ).toHaveAttribute("href", "mailto:ahbabovicemin2005@gmail.com");
+    dialog.getByRole("link", { name: "hello@eminahbabovic.com" }),
+  ).toHaveAttribute("href", "mailto:hello@eminahbabovic.com");
   expect(sent[0]).toMatchObject({
     locale: "en",
     messages: [
@@ -83,19 +82,53 @@ test("a suggested question gets a streamed, linked answer", async ({
   });
 });
 
+test("the $ ask line opens the assistant with the typed question", async ({
+  page,
+}) => {
+  const sent = await mockChat(page);
+  await page.goto("/");
+  const ask = page.getByRole("region", { name: "Ask about my work" });
+  await ask
+    .getByRole("textbox", { name: "Your question" })
+    .fill("Does he know Docker?");
+  await ask.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(panel(page).getByRole("log")).toContainText(
+    "He built two projects",
+  );
+  expect(sent[0]?.messages).toEqual([
+    { role: "user", content: "Does he know Docker?" },
+  ]);
+});
+
+test("a suggested question under $ ask is sent as it is", async ({ page }) => {
+  const sent = await mockChat(page);
+  await page.goto("/bs/");
+  await page
+    .getByRole("region", { name: "Pitaj o mom radu" })
+    .getByRole("button", { name: "Šta je Emin napravio u Spring Bootu?" })
+    .click();
+  await expect(panel(page).getByRole("log")).toContainText(
+    "He built two projects",
+  );
+  expect(sent[0]).toMatchObject({
+    locale: "bs",
+    messages: [
+      { role: "user", content: "Šta je Emin napravio u Spring Bootu?" },
+    ],
+  });
+});
+
 test("follow-up questions reuse the session and send the conversation", async ({
   page,
 }) => {
   const sent = await mockChat(page);
   await page.goto("/");
-  await page
-    .getByRole("textbox", { name: "Your question" })
-    .fill("Who is Emin?");
-  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("link", { name: "Ask about me" }).click();
   const dialog = panel(page);
-  await expect(dialog.getByRole("log")).toContainText("He built two projects");
-
   const input = dialog.getByRole("textbox", { name: "Your question" });
+  await input.fill("Who is Emin?");
+  await input.press("Enter");
+  await expect(dialog.getByRole("log")).toContainText("He built two projects");
   await expect(input).toBeFocused();
   await input.fill("And RoomSplit?");
   await input.press("Enter");
@@ -168,7 +201,7 @@ test("when the assistant rests it offers the email", async ({ page }) => {
     dialog.getByRole("button", { name: "Kopiraj email" }),
   ).toBeVisible();
   await expect(
-    dialog.getByRole("link", { name: "ahbabovicemin2005@gmail.com" }),
+    dialog.getByRole("link", { name: "hello@eminahbabovic.com" }),
   ).toBeVisible();
 });
 
@@ -207,15 +240,17 @@ test("the conversation survives a page change in the same tab", async ({
 }) => {
   await mockChat(page);
   await page.goto("/");
-  await page
-    .getByRole("textbox", { name: "Your question" })
-    .fill("Who is Emin?");
-  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("link", { name: "Ask about me" }).click();
+  const input = panel(page).getByRole("textbox", { name: "Your question" });
+  await input.fill("Who is Emin?");
+  await input.press("Enter");
   await expect(panel(page).getByRole("log")).toContainText(
     "He built two projects",
   );
   await panel(page).getByRole("link", { name: "the case study" }).click();
   await expect(page).toHaveURL("/projects/slotbook/");
+  // The shortcut listener is attached by the page's script, after the URL changes.
+  await page.waitForLoadState("load");
   await page.keyboard.press("Control+k");
   await page.getByRole("option", { name: "Ask about me" }).click();
   await expect(panel(page).getByRole("log")).toContainText("Who is Emin?");

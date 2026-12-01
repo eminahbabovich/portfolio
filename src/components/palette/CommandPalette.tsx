@@ -89,12 +89,15 @@ export function CommandPalette({ data }: Props) {
         paletteScore(search, keywords[0] ?? "", keywords.slice(1))
       }
       overlayClassName="fixed inset-0 z-40 bg-bg/80"
-      contentClassName="fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[36rem] -translate-x-1/2 overflow-hidden rounded-card border border-line bg-surface text-text"
+      contentClassName="fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[36rem] -translate-x-1/2 overflow-hidden rounded-frame border border-line-strong bg-surface text-text"
     >
-      <div className="border-b border-line p-3">
+      <div className="flex items-center gap-3 border-b border-line px-4">
+        <span aria-hidden="true" className="font-mono text-15 text-muted">
+          &gt;
+        </span>
         <Command.Input
           placeholder={data.placeholder}
-          className="w-full rounded-widget border border-line bg-bg px-4 py-3 text-17 placeholder:text-muted"
+          className="min-h-13 w-full bg-transparent text-17 placeholder:text-muted focus:outline-none"
         />
       </div>
       <Command.List className="max-h-[min(60vh,26rem)] overflow-y-auto overscroll-contain p-2">
@@ -118,7 +121,7 @@ export function CommandPalette({ data }: Props) {
                     changeOpen(false);
                     void run(item.run, data);
                   }}
-                  className="cursor-pointer rounded-widget px-3 py-2.5 text-17 data-[selected=true]:bg-surface-2 data-[selected=true]:outline-2 data-[selected=true]:-outline-offset-2 data-[selected=true]:outline-focus"
+                  className="cursor-pointer rounded-button border-l-2 border-transparent px-3 py-2 text-15 text-body data-[selected=true]:border-text data-[selected=true]:bg-bg data-[selected=true]:text-text"
                 >
                   {item.label}
                 </Command.Item>
@@ -126,6 +129,14 @@ export function CommandPalette({ data }: Props) {
             </Command.Group>
           ))}
       </Command.List>
+      <p
+        aria-hidden="true"
+        className="flex gap-4 border-t border-line px-4 py-2 font-mono text-12 text-muted"
+      >
+        <span>↑↓ {data.keys.move}</span>
+        <span>enter {data.keys.open}</span>
+        <span>esc {data.keys.close}</span>
+      </p>
     </Command.Dialog>
   );
 }

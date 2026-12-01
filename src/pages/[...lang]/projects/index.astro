@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import ProjectCard from "../../../components/bento/ProjectCard.astro";
+import GitGraph from "../../../components/home/GitGraph.astro";
+import ProjectBranch from "../../../components/home/ProjectBranch.astro";
 import { t } from "../../../i18n/ui";
 import { localeStaticPaths, type LocaleProps } from "../../../i18n/utils";
 import { getProjects } from "../../../lib/projects";
@@ -16,15 +17,37 @@ const projects = await getProjects(locale);
   title={`${t(locale, "projects.title")} · ${t(locale, "site.title")}`}
   description={t(locale, "meta.projects")}
 >
-  <main id="main" class="mx-auto max-w-page px-4 py-10 md:px-6 lg:py-16">
-    <h1 class="text-40 sm:text-53">{t(locale, "projects.title")}</h1>
-    <p class="mt-3 max-w-[60ch] text-22 text-muted">
-      {t(locale, "projects.lead")}
-    </p>
-    <div class="mt-10 grid gap-3 md:grid-cols-2">
-      {projects.map((project, index) => (
-        <ProjectCard locale={locale} project={project} priority={index === 0} />
-      ))}
+  <main id="main" class="mx-auto max-w-site px-4 md:px-6">
+    <div data-graph class="graph-root relative">
+      <GitGraph />
+      <div class="flex max-w-content flex-col gap-24 pt-10 pb-24 md:gap-40 md:pt-16 md:pb-40">
+        <header>
+          <h1 class="text-section">{t(locale, "projects.title")}</h1>
+          <p class="mt-4 max-w-text text-22 leading-snug text-body">
+            {t(locale, "projects.lead")}
+          </p>
+        </header>
+        {projects.map((project, index) => (
+          <ProjectBranch
+            locale={locale}
+            project={project}
+            side={index % 2 === 0 ? "right" : "left"}
+            priority={index === 0}
+          />
+        ))}
+      </div>
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  import { initGitGraph } from "../../../components/home/git-graph";
+
+  initGitGraph();
+</script>
+
+<style>
+  .graph-root {
+    padding-left: var(--graph-gutter);
+  }
+</style>

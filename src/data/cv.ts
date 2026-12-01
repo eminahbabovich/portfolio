@@ -12,7 +12,7 @@ export interface SkillGroup {
  */
 export const cv = {
   /** Change this whenever the CV content changes, then run `npm run cv:pdf`. */
-  updated: new Date("2026-11-29"),
+  updated: new Date("2026-12-01"),
   files: {
     en: "/cv/emin-ahbabovic-cv-en.pdf",
     bs: "/cv/emin-ahbabovic-cv-bs.pdf",

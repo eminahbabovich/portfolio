@@ -9,26 +9,17 @@ async function run(page: Page, command: string) {
   await input(page).press("Enter");
 }
 
-test("the first load fetches neither the terminal nor its font", async ({
-  page,
-}) => {
+// JetBrains Mono is part of the home page since the redesign (hash, branch, diffstat), so
+// only the terminal's own code is left to load on demand.
+test("the first load does not fetch the terminal", async ({ page }) => {
   const urls: string[] = [];
   page.on("request", (request) => urls.push(request.url()));
+  await page.route("**/api/github", (route) =>
+    route.fulfill({ status: 503, json: {} }),
+  );
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   expect(urls.filter((url) => /terminal\.[\w-]+\.js/.test(url))).toEqual([]);
-
-  // The JetBrains Mono files named in the page's @font-face rules must not be fetched yet.
-  const html = await page.content();
-  const monoFiles = [
-    ...html.matchAll(
-      /@font-face\{font-family:"JetBrains Mono[^}]*?url\("([^"]+)"/g,
-    ),
-  ].map((match) => match[1] ?? "");
-  expect(monoFiles.length).toBeGreaterThan(0);
-  for (const file of monoFiles) {
-    expect(urls.some((url) => url.endsWith(file))).toBe(false);
-  }
 });
 
 test("the backtick key opens it and help lists the commands", async ({

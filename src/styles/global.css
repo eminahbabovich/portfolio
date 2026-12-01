@@ -16,18 +16,6 @@
   font-variation-settings: "wdth" 125;
 }
 
-/* Brushed steel: faint horizontal grain. Only the hero card and the share images use it.
-   The element needs position: relative and isolation: isolate. */
-.steel-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 @layer base {
   html {
     background-color: var(--color-bg);
@@ -39,8 +27,9 @@
 
   body {
     min-height: 100dvh;
+    background-color: var(--color-bg);
     font-size: var(--text-17);
-    line-height: 1.55;
+    line-height: 1.6;
     font-variation-settings: "wdth" 100;
   }
 
@@ -59,8 +48,8 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-ink);
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
 }
 
@@ -79,6 +68,16 @@
 @layer components {
   .prose {
     max-width: 68ch;
+    color: var(--color-body);
+  }
+
+  .prose :is(h2, h3, strong) {
+    color: var(--color-text);
+  }
+
+  /* Milestone links on the case study land here: clear of the sticky header. */
+  .prose :is(h2, h3) {
+    scroll-margin-top: 6rem;
   }
 
   .prose > * + * {
@@ -101,8 +100,9 @@
   }
 
   .prose a {
+    color: var(--color-text);
     text-decoration: underline;
-    text-decoration-color: var(--color-line);
+    text-decoration-color: var(--color-line-strong);
     text-underline-offset: 4px;
   }
 
@@ -111,10 +111,12 @@
   }
 
   .prose code {
-    border-radius: 6px;
-    background: var(--color-surface-2);
-    padding: 0.1em 0.35em;
-    font-size: 0.9em;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0 0.25em;
+    font-size: 0.875em;
     overflow-wrap: anywhere;
   }
 
@@ -122,8 +124,9 @@
     margin-top: 2.5rem;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
-    background: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
   }
 
   .prose ul,

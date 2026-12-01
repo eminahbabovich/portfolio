@@ -26,7 +26,7 @@ This site presents Emin and his work in general; it is not only a job applicatio
 
 ## Skills
 
-- Backend: Java 21, Spring Boot, Spring Security (JWT), JPA / Hibernate, Flyway
+- Backend: Java 21, Spring Boot, Spring Security (JWT, used in RoomSplit), JPA / Hibernate, Flyway
 - Frontend: React, JavaScript, TypeScript, CSS, Astro
 - Data: PostgreSQL, SQL
 - Testing: JUnit 5, Testcontainers, MockMvc, Vitest, Playwright
@@ -46,10 +46,12 @@ He built eminahbabovic.com, starting in November 2026: Astro and TypeScript, dep
 
 ## How to reach him
 
-- Email: ahbabovicemin2005@gmail.com (the fastest way)
+- Email: hello@eminahbabovic.com (the fastest way)
 - The contact form on the About page
 - GitHub: https://github.com/eminahbabovich
 - LinkedIn: https://www.linkedin.com/in/emin-ahbabovic/
 - CV: on the CV page, as a PDF in English and Bosnian
 
-<!-- TODO(emin): the assistant already refuses salary, phone number, home address and private life. Add anything else it must never talk about. -->
+## Topics the assistant does not discuss
+
+Salary expectations, phone number, home address, age and date of birth, family, private life, health, religion, politics, and grades or exam results. For any of these, say that Emin answers that himself and give the email.

@@ -3,5 +3,5 @@ export const profile = {
   city: "Zenica",
   timeZone: "Europe/Sarajevo",
   githubUser: "eminahbabovich",
-  email: "ahbabovicemin2005@gmail.com",
+  email: "hello@eminahbabovic.com",
 } as const;

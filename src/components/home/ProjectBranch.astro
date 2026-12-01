@@ -1,0 +1,251 @@
+---
+import { Image } from "astro:assets";
+import { t, type Locale } from "../../i18n/ui";
+import { localizePath, formatMonthYear } from "../../i18n/utils";
+import { intlLocale } from "../../i18n/intl";
+import { git } from "../../data/git";
+import { profile } from "../../data/profile";
+import type { Project } from "../../lib/projects";
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** Which side the screenshot sits on; projects alternate (REDESIGN.md §5). */
+  side?: "left" | "right";
+  /** The first screenshot on /projects/ is the largest paint, so it loads eagerly. */
+  priority?: boolean;
+}
+
+const { locale, project, side = "right", priority = false } = Astro.props;
+const { data, slug } = project;
+const titleId = `branch-${slug}`;
+const caseStudy = localizePath(locale, `/projects/${slug}`);
+const dateFormat = new Intl.DateTimeFormat(intlLocale(locale), {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: profile.timeZone,
+});
+const commits = data.commits.map((commit) => ({
+  ...commit,
+  url: `${data.repo}/commit/${commit.hash}`,
+  tipId: `tip-${slug}-${commit.hash.slice(0, 7)}`,
+  when: dateFormat.format(commit.date),
+  diffstat: t(locale, "commit.diffstat")
+    .replace("{added}", String(commit.added))
+    .replace("{removed}", String(commit.removed)),
+}));
+const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
+---
+
+<section
+  aria-labelledby={titleId}
+  class="branch"
+  style={`--branch: var(--color-branch-${data.branch})`}
+>
+  <p
+    class="branch-name font-mono text-13"
+    data-commit="fork"
+    data-lane="0"
+    data-branch={data.branch}
+  >
+    {git.branchPrefix}
+    {slug}
+  </p>
+
+  <div
+    class:list={[
+      "mt-5 grid items-start gap-8 lg:gap-12",
+      side === "right"
+        ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+    ]}
+  >
+    <div class:list={["flex flex-col gap-5", side === "left" && "lg:order-2"]}>
+      <h2 id={titleId} class="text-section">
+        {data.title}
+      </h2>
+      <p class="max-w-text text-body">{data.summary}</p>
+      <p class="sr-only">{t(locale, "project.stack")}</p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-13 text-muted">
+        {data.stack.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-15 font-semibold">
+        <a href={caseStudy} class="branch-link">
+          {t(locale, "project.caseStudy")}
+        </a>
+        <a href={data.live} class="branch-link">
+          {t(locale, "project.live")}
+        </a>
+        <a href={data.repo} class="branch-link">
+          {t(locale, "project.code")}
+        </a>
+      </div>
+    </div>
+    <a
+      href={caseStudy}
+      tabindex="-1"
+      aria-hidden="true"
+      class="shot block overflow-hidden rounded-frame border border-line bg-surface"
+    >
+      <Image
+        src={data.cover}
+        alt=""
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 76rem) 620px, (min-width: 64rem) 55vw, 100vw"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        class="block h-auto w-full"
+      />
+    </a>
+  </div>
+
+  <div class="mt-12 max-w-text">
+    <ol aria-label={t(locale, "branch.milestones")}>
+      {commits.map((commit) => (
+        <li>
+          <a
+            href={commit.url}
+            class="commit-row"
+            data-commit="commit"
+            data-lane="1"
+            data-branch={data.branch}
+            aria-describedby={commit.tipId}
+          >
+            <span data-commit-anchor class="font-mono text-13 text-muted">
+              {commit.type}
+            </span>
+            <span class="commit-message text-text">{commit.message}</span>
+            <span
+              class="font-mono text-13 whitespace-nowrap"
+              aria-hidden="true"
+            >
+              <span class="text-add">+{commit.added}</span>{" "}
+              <span class="text-del">−{commit.removed}</span>
+            </span>
+            <span id={commit.tipId} role="tooltip" class="commit-tip">
+              <span class="block">{commit.hash}</span>
+              <span class="block">
+                <time datetime={commit.date.toISOString()}>{commit.when}</time>
+                {" · "}
+                <span class="sr-only">{commit.diffstat}</span>
+                <span aria-hidden="true">
+                  <span class="text-add">+{commit.added}</span>{" "}
+                  <span class="text-del">−{commit.removed}</span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p
+      class="commit-row"
+      data-commit="merge"
+      data-lane="0"
+      data-branch={data.branch}
+    >
+      <span data-commit-anchor class="font-mono text-13 text-muted">
+        {git.mergeType}
+      </span>
+      <span class="text-text">{shipped}</span>
+      <time
+        class="font-mono text-13 whitespace-nowrap text-muted"
+        datetime={data.finished.toISOString().slice(0, 10)}
+      >
+        {formatMonthYear(locale, data.finished)}
+      </time>
+    </p>
+  </div>
+</section>
+
+<style>
+  .branch-name {
+    color: var(--branch);
+  }
+
+  .branch-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .branch-link:hover {
+    text-decoration-color: var(--branch);
+    text-decoration-thickness: 2px;
+  }
+
+  /* The one place the branch colour touches the content: a thin line on the screenshot. */
+  .shot {
+    border-top: 2px solid var(--branch);
+    transition: border-color 200ms ease-out;
+  }
+
+  .shot:hover {
+    border-color: var(--color-line-strong);
+    border-top-color: var(--branch);
+  }
+
+  .commit-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  a.commit-row:hover .commit-message {
+    text-decoration: underline;
+    text-decoration-color: var(--branch);
+    text-underline-offset: 4px;
+  }
+
+  /* Full hash, date and diffstat: on hover or keyboard focus of the row, or hover of its
+     node in the graph (data-hover, set by GitGraph). */
+  .commit-tip {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% - 0.25rem);
+    left: 4.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-12);
+    line-height: 1.6;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 150ms ease-out,
+      visibility 150ms;
+  }
+
+  .commit-row:hover .commit-tip,
+  .commit-row:focus-visible .commit-tip,
+  .commit-row[data-hover] .commit-tip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 47.99rem) {
+    .commit-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+
+    .commit-tip {
+      left: 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

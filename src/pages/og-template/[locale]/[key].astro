@@ -7,6 +7,7 @@ import { locales } from "../../../i18n/ui";
 import { pageCards, type PageCard } from "../../../lib/pages";
 import { ogImageSize, ogKey, requireSite } from "../../../lib/seo";
 import { profile } from "../../../data/profile";
+import { git } from "../../../data/git";
 
 export const getStaticPaths = (async () => {
   const perLocale = await Promise.all(
@@ -28,8 +29,14 @@ const { card } = Astro.props;
 const { locale } = Astro.params;
 const isHome = card.path === "/";
 const domain = requireSite(Astro.site).host;
-// The name breaks into two lines on the home image, like the hero card.
+// The name breaks into two lines on the home image, like the hero.
 const titleLines = isHome ? card.title.split(" ") : [card.title];
+const { height } = ogImageSize;
+// The same git graph as on the site: main on the left, a project's branch beside it.
+const main = 72;
+const lane = 112;
+const node = 98;
+const branchColour = card.branch ? `var(--color-branch-${card.branch})` : "";
 ---
 
 <!doctype html>
@@ -39,28 +46,72 @@ const titleLines = isHome ? card.title.split(" ") : [card.title];
     <meta name="robots" content="noindex" />
     <title>{card.title}</title>
     <Font cssVariable="--font-mona" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-jetbrains" />
   </head>
   <body>
     <main
-      class="steel-grain relative isolate flex flex-col justify-between overflow-hidden bg-surface p-16"
-      style={`width: ${ogImageSize.width}px; height: ${ogImageSize.height}px;`}
+      class="relative flex flex-col justify-between overflow-hidden bg-bg py-16 pr-16 pl-[168px]"
+      style={`width: ${ogImageSize.width}px; height: ${height}px;`}
     >
-      <div class="flex flex-col gap-7">
-        {card.kicker ? (
-          <p class="w-fit rounded-full bg-accent px-5 py-2 text-[26px] font-semibold text-accent-ink">
-            {card.kicker}
-          </p>
-        ) : (
-          <p class="text-[30px] font-bold text-muted wdth-112">
-            {profile.name}
-          </p>
+      <svg
+        aria-hidden="true"
+        class="absolute top-0 left-0"
+        width="160"
+        height={height}
+        fill="none"
+        stroke-width="4"
+        stroke-linecap="round"
+      >
+        <path d={`M${main} 0 V${height}`} stroke="var(--color-text)" />
+        {card.branch && (
+          <path
+            d={`M${main} ${node} C${main} ${node + 30} ${lane} ${node + 30} ${lane} ${node + 60} V${height}`}
+            stroke={branchColour}
+          />
         )}
+        <circle
+          cx={main}
+          cy={node}
+          r="13"
+          fill="var(--color-bg)"
+          stroke="var(--color-text)"
+        />
+        {isHome && (
+          <circle
+            cx={main}
+            cy={node}
+            r="5.5"
+            fill="var(--color-text)"
+            stroke="none"
+          />
+        )}
+      </svg>
+
+      <div class="flex flex-col gap-8">
+        <p class="flex h-[44px] items-center gap-4 font-mono text-[28px] text-muted">
+          {isHome ? (
+            <>
+              <span class="rounded-pill border-2 border-line-strong px-3 py-0.5">
+                {`${git.head} → ${git.main}`}
+              </span>
+              {card.kicker && (
+                <span class="rounded-pill bg-text px-3 py-0.5 text-bg">
+                  {git.tag}
+                </span>
+              )}
+            </>
+          ) : card.branch ? (
+            <span style={`color: ${branchColour}`}>
+              {`${git.branchPrefix}${card.slug}`}
+            </span>
+          ) : (
+            <span class="font-sans font-bold wdth-112">{profile.name}</span>
+          )}
+        </p>
         <h1
           class:list={[
-            "font-extrabold tracking-tight wdth-125",
-            isHome
-              ? "text-[150px] leading-[0.92]"
-              : "text-[112px] leading-none",
+            "font-extrabold tracking-tight text-text wdth-125",
+            isHome ? "text-[150px] leading-[0.9]" : "text-[112px] leading-none",
           ]}
         >
           {titleLines.map((line) => (
@@ -69,10 +120,10 @@ const titleLines = isHome ? card.title.split(" ") : [card.title];
         </h1>
       </div>
       <div class="flex items-end justify-between gap-12">
-        <p class="max-w-[34ch] text-[32px] leading-snug text-balance text-muted">
+        <p class="max-w-[34ch] text-[32px] leading-snug text-balance text-body">
           {card.description}
         </p>
-        <p class="shrink-0 text-[26px] font-semibold wdth-112">{domain}</p>
+        <p class="shrink-0 font-mono text-[24px] text-muted">{domain}</p>
       </div>
     </main>
   </body>

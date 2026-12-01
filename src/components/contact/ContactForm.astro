@@ -57,7 +57,7 @@ const siteKey = import.meta.env.DEV
   : contact.turnstileSiteKey;
 
 const field =
-  "w-full rounded-widget border border-line bg-surface px-3 py-2 text-17 aria-invalid:border-error";
+  "w-full rounded-button border border-muted bg-surface px-3 py-2 text-17 aria-invalid:border-error";
 const label = "text-15 font-semibold";
 const error = "text-15 text-error";
 ---
@@ -160,7 +160,7 @@ const error = "text-15 text-error";
     <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
       <button
         type="submit"
-        class="min-h-11 rounded-widget bg-accent px-5 font-semibold text-accent-ink aria-disabled:opacity-70"
+        class="min-h-11 rounded-button border border-text bg-text px-5 font-semibold text-bg hover:border-body hover:bg-body aria-disabled:opacity-70"
         data-submit
       >
         {tl("form.send")}
@@ -172,7 +172,7 @@ const error = "text-15 text-error";
       {tl("form.turnstile")}{" "}
       <a
         href="https://www.cloudflare.com/privacypolicy/"
-        class="underline decoration-line underline-offset-4 hover:decoration-text"
+        class="underline decoration-line-strong underline-offset-4 hover:decoration-text"
       >
         {tl("form.privacy")}
       </a>

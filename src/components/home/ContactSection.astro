@@ -1,0 +1,103 @@
+---
+import SectionHead from "./SectionHead.astro";
+import CopyEmail from "../ui/CopyEmail.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { localizePath } from "../../i18n/utils";
+import { intlLocale } from "../../i18n/intl";
+import { links } from "../../data/links";
+import { cv } from "../../data/cv";
+import { git } from "../../data/git";
+import { about } from "../../data/about";
+import { status } from "../../data/status";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const started = new Intl.DateTimeFormat(intlLocale(locale), {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+}).format(about.siteStarted);
+---
+
+<section aria-labelledby="contact-title">
+  <SectionHead
+    id="contact-title"
+    title={t(locale, "contact.title")}
+    lead={t(locale, "contact.lead")}
+  />
+  <CopyEmail
+    locale={locale}
+    class="mt-8"
+    linkClass="contact-email font-bold wdth-112"
+  />
+  {status.available && (
+    <p class="mt-6 max-w-text text-body">{t(locale, "contact.available")}</p>
+  )}
+  <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-15 font-semibold">
+    <li>
+      <a href={cv.files[locale]} class="contact-link">
+        {t(locale, "action.downloadCv")}
+      </a>
+    </li>
+    <li>
+      <a
+        href={`${localizePath(locale, "/about")}#contact`}
+        class="contact-link"
+      >
+        {t(locale, "contact.writeMessage")}
+      </a>
+    </li>
+    <li>
+      <a href={links.github} class="contact-link">
+        GitHub
+      </a>
+    </li>
+    {links.linkedin && (
+      <li>
+        <a href={links.linkedin} class="contact-link">
+          LinkedIn
+        </a>
+      </li>
+    )}
+  </ul>
+
+  <!-- The bottom of the graph: the first commit of this site. -->
+  <p
+    class="mt-24 flex gap-3 font-mono text-13 text-muted md:mt-32"
+    data-commit="end"
+    data-lane="0"
+  >
+    <span data-commit-anchor>{git.initial}</span>
+    <time datetime={about.siteStarted.toISOString().slice(0, 10)}>
+      {started}
+    </time>
+  </p>
+</section>
+
+<style is:global>
+  .contact-email {
+    font-size: clamp(1.75rem, 5.2vw, 3.25rem);
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  .contact-email:hover {
+    text-decoration-color: var(--color-text);
+  }
+
+  .contact-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 5px;
+  }
+
+  .contact-link:hover {
+    text-decoration-color: var(--color-text);
+  }
+</style>

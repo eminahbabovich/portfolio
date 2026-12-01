@@ -1,0 +1,120 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { stackColumns, stackMatrix, type StackColumn } from "../../data/stack";
+import { getProjects } from "../../lib/projects";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const projects = await getProjects(locale);
+const title = (column: StackColumn) =>
+  projects.find((project) => project.data.branch === column)?.data.title ??
+  t(locale, "about.thisSite");
+const columns = stackColumns.map((column) => ({
+  column,
+  title: title(column),
+}));
+---
+
+<section aria-labelledby="stack-title">
+  <SectionHead
+    id="stack-title"
+    title={t(locale, "stack.title")}
+    lead={t(locale, "stack.lead")}
+  />
+  <div class="matrix-scroll relative mt-10 overflow-x-auto">
+    <table class="matrix w-full min-w-[30rem] border-collapse text-15">
+      <thead>
+        <tr>
+          <th scope="col" class="sticky-col text-left font-normal text-muted">
+            {t(locale, "stack.tech")}
+          </th>
+          {columns.map(({ column, title }) => (
+            <th
+              scope="col"
+              class="font-semibold"
+              style={`color: var(--color-branch-${column})`}
+            >
+              {title}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {stackMatrix.map((row) => (
+          <tr>
+            <th scope="row" class="sticky-col text-left font-normal">
+              {row.name}
+            </th>
+            {stackColumns.map((column) =>
+              row.usedIn.includes(column) ? (
+                <td>
+                  <span
+                    class="dot"
+                    style={`background: var(--color-branch-${column})`}
+                    aria-hidden="true"
+                  />
+                  <span class="sr-only">{t(locale, "stack.used")}</span>
+                </td>
+              ) : (
+                <td>
+                  <span class="dot dot-empty" aria-hidden="true" />
+                  <span class="sr-only">{t(locale, "stack.unused")}</span>
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .matrix th,
+  .matrix td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .matrix thead th {
+    border-bottom-color: var(--color-line-strong);
+  }
+
+  .matrix td,
+  .matrix thead th:not(.sticky-col) {
+    width: 22%;
+    text-align: center;
+  }
+
+  .sticky-col {
+    padding-left: 0 !important;
+  }
+
+  /* On phones the table scrolls sideways and the technology column stays put. */
+  @media (max-width: 47.99rem) {
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--color-bg);
+    }
+  }
+
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    vertical-align: middle;
+  }
+
+  .dot-empty {
+    width: 4px;
+    height: 4px;
+    background: var(--color-line-strong);
+  }
+</style>

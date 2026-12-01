@@ -28,7 +28,13 @@ export interface TerminalInput {
   locale: Locale;
   pathname: string;
   translated: boolean;
-  projects: readonly { slug: string; title: string; summary: string }[];
+  projects: readonly {
+    slug: string;
+    title: string;
+    summary: string;
+    /** Colours the project's name in the output, as on the git graph. */
+    branch: string;
+  }[];
 }
 
 /** A link as the terminal prints it: github.com/eminahbabovich. */

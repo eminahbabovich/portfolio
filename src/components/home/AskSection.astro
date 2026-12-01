@@ -1,0 +1,81 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { git } from "../../data/git";
+import { MAX_QUESTION_CHARS } from "../../lib/ai/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const questions = [
+  t(locale, "ask.q1"),
+  t(locale, "ask.q2"),
+  t(locale, "ask.q3"),
+];
+---
+
+<section aria-labelledby="ask-title">
+  <SectionHead
+    id="ask-title"
+    title={t(locale, "ask.title")}
+    lead={t(locale, "ask.hint")}
+  />
+  <!-- The assistant as a command line. Submitting opens the chat panel (chat/trigger.ts). -->
+  <form class="ask-line mt-8 max-w-text" data-ask-form>
+    <label for="ask-input" class="sr-only">
+      {t(locale, "ask.inputLabel")}
+    </label>
+    <span class="font-mono text-15 text-muted" aria-hidden="true">
+      {`${git.prompt} ${git.ask}`}
+    </span>
+    <input
+      id="ask-input"
+      type="text"
+      maxlength={MAX_QUESTION_CHARS}
+      autocomplete="off"
+      placeholder={t(locale, "ask.placeholder")}
+      class="min-h-11 min-w-0 flex-1 bg-transparent font-mono text-15 text-text placeholder:text-muted focus:outline-none"
+    />
+    <button
+      type="submit"
+      class="min-h-9 rounded-button border border-line-strong px-3 text-15 font-semibold hover:border-text"
+    >
+      {t(locale, "ask.send")}
+    </button>
+  </form>
+  <ul class="mt-4 flex max-w-text flex-wrap gap-2">
+    {questions.map((question) => (
+      <li>
+        <button
+          type="button"
+          class="rounded-pill border border-line px-2 py-1 text-left font-mono text-13 text-body hover:border-line-strong hover:text-text"
+          data-open-chat
+          data-question={question}
+        >
+          {question}
+        </button>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .ask-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    /* Muted, not line-strong: a field's edge needs 3:1 against the page (WCAG 1.4.11). */
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
+  }
+
+  /* The input drops its own outline; the whole line shows focus instead. */
+  .ask-line:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+</style>

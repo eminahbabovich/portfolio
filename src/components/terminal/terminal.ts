@@ -30,7 +30,7 @@ function download(href: string) {
 function build({ data, ui }: TerminalPayload): HTMLDialogElement {
   const root = element(
     "dialog",
-    "terminal m-auto flex h-[min(34rem,80dvh)] w-[calc(100%-2rem)] max-w-[44rem] flex-col overflow-hidden rounded-card border border-line bg-surface p-0 text-text backdrop:bg-bg/80 [&:not([open])]:hidden",
+    "terminal m-auto flex h-[min(34rem,80dvh)] w-[calc(100%-2rem)] max-w-[44rem] flex-col overflow-hidden rounded-frame border border-line-strong bg-bg p-0 text-text backdrop:bg-bg/80 [&:not([open])]:hidden",
   );
   root.setAttribute("aria-label", ui.label);
 
@@ -38,12 +38,10 @@ function build({ data, ui }: TerminalPayload): HTMLDialogElement {
     "div",
     "flex items-center justify-between border-b border-line py-2 pr-2 pl-4",
   );
-  header.appendChild(
-    element("span", "text-13 font-semibold text-muted", ui.label),
-  );
+  header.appendChild(element("span", "font-mono text-13 text-muted", ui.label));
   const close = element(
     "button",
-    "flex size-9 items-center justify-center rounded-widget text-muted hover:bg-surface-2 hover:text-text",
+    "flex size-9 items-center justify-center rounded-button text-muted hover:text-text",
   );
   close.type = "button";
   close.setAttribute("aria-label", ui.close);
@@ -68,7 +66,7 @@ function build({ data, ui }: TerminalPayload): HTMLDialogElement {
   prompt.htmlFor = inputId;
   const input = element(
     "input",
-    "min-w-0 flex-1 rounded-widget bg-transparent px-1 py-1 text-17",
+    "min-w-0 flex-1 rounded-pill bg-transparent px-1 py-1 text-17",
   );
   input.id = inputId;
   input.autocomplete = "off";
@@ -82,11 +80,13 @@ function build({ data, ui }: TerminalPayload): HTMLDialogElement {
 
   const print = (lines: Line[]) => {
     for (const line of lines) {
-      const row = element("div", line.tone === "muted" ? "text-muted" : "");
+      const tone = { muted: "text-muted", error: "text-del" } as const;
+      const row = element("div", line.tone ? tone[line.tone] : "");
+      if (line.branch) row.style.color = `var(--color-branch-${line.branch})`;
       if (line.href) {
         const link = element(
           "a",
-          "underline decoration-line underline-offset-4 hover:decoration-text",
+          "underline decoration-current underline-offset-4",
           line.text,
         );
         link.href = line.href;
@@ -102,7 +102,7 @@ function build({ data, ui }: TerminalPayload): HTMLDialogElement {
         const value = line.copy;
         const copy = element(
           "button",
-          "ml-3 rounded-widget border border-line px-2 text-13 font-semibold hover:bg-surface-2",
+          "ml-3 rounded-button border border-line-strong px-2 text-13 font-semibold hover:border-text",
           data.contact.copyLabel,
         );
         copy.type = "button";

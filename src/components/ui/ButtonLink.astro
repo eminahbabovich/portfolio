@@ -13,10 +13,11 @@ const { href, variant = "primary", ...attrs } = Astro.props;
   {...attrs}
   href={href}
   class:list={[
-    "inline-flex min-h-11 items-center rounded-widget px-5 text-15 font-semibold transition-colors",
+    "inline-flex min-h-11 items-center rounded-button border px-5 text-15 font-semibold transition-colors",
+    // Primary is inverse (REDESIGN.md §3): no accent colour, branch colours belong to the graph.
     variant === "primary"
-      ? "bg-accent text-accent-ink"
-      : "border border-line text-text hover:bg-surface-2",
+      ? "border-text bg-text text-bg hover:border-body hover:bg-body"
+      : "border-line-strong text-text hover:border-text",
   ]}
 >
   <slot />

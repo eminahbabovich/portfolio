@@ -1,0 +1,122 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { formatMonthYear, localizePath } from "../../i18n/utils";
+import { intlLocale } from "../../i18n/intl";
+import { about } from "../../data/about";
+import { getProjects } from "../../lib/projects";
+
+interface Props {
+  locale: Locale;
+  /** On the home page every row is a commit on the graph's main line. */
+  graph?: boolean;
+  /** Without the section heading (the About page has its own). */
+  bare?: boolean;
+}
+
+const { locale, graph = true, bare = false } = Astro.props;
+const projects = await getProjects(locale);
+const plural = new Intl.PluralRules(intlLocale(locale));
+function commitsKey(count: number) {
+  const form = plural.select(count);
+  if (form === "one") return "history.commits.one" as const;
+  if (form === "few") return "history.commits.few" as const;
+  return "history.commits.other" as const;
+}
+const commits = (count: number) =>
+  t(locale, commitsKey(count)).replace(
+    "{count}",
+    new Intl.NumberFormat(intlLocale(locale)).format(count),
+  );
+
+// Newest first, like git log.
+const rows = [
+  {
+    date: about.siteStarted,
+    title: t(locale, "about.thisSite"),
+    href: null as string | null,
+    meta: null as string | null,
+  },
+  ...projects.map((project) => ({
+    date: project.data.started,
+    title: project.data.title,
+    href: localizePath(locale, `/projects/${project.slug}`),
+    meta: commits(project.data.commitCount),
+  })),
+  {
+    // The academic year starts in autumn; the day is not known, so only the year shows.
+    date: new Date(Date.UTC(about.enrolled.year, 9, 1)),
+    label: String(about.enrolled.year),
+    title: t(locale, "history.enrolled"),
+    href: null,
+    meta: null,
+  },
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+---
+
+<section aria-labelledby={bare ? undefined : "history-title"}>
+  {!bare && (
+    <SectionHead id="history-title" title={t(locale, "history.title")} />
+  )}
+  <ol class:list={["max-w-text", !bare && "mt-8"]}>
+    {rows.map((row) => (
+      <li
+        class="history-row"
+        data-commit={graph ? "commit" : undefined}
+        data-lane={graph ? "0" : undefined}
+      >
+        <time
+          data-commit-anchor
+          class="font-mono text-13 text-muted"
+          datetime={
+            "label" in row && row.label
+              ? row.label
+              : row.date.toISOString().slice(0, 10)
+          }
+        >
+          {"label" in row && row.label
+            ? row.label
+            : formatMonthYear(locale, row.date)}
+        </time>
+        {row.href ? (
+          <a href={row.href} class="history-link font-semibold">
+            {row.title}
+          </a>
+        ) : (
+          <span class="font-semibold">{row.title}</span>
+        )}
+        <span class="font-mono text-13 whitespace-nowrap text-muted">
+          {row.meta}
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .history-row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .history-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 5px;
+  }
+
+  .history-link:hover {
+    text-decoration-color: var(--color-text);
+  }
+
+  @media (max-width: 47.99rem) {
+    .history-row {
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+  }
+</style>

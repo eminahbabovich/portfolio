@@ -20,6 +20,13 @@ const en = {
   "hero.intro":
     "I build full-stack apps with React and Spring Boot, and I test the hard parts, like twenty people booking the same slot at once.",
   "status.open": "Open to internships and junior roles",
+  "head.latest": "Latest public commit",
+  "head.photo": "Photo of Emin Ahbabović",
+  "branch.milestones": "Milestones",
+  "branch.shipped": "{title} shipped",
+  "commit.diffstat": "{added} lines added, {removed} removed",
+  "theme.toLight": "Switch to light theme",
+  "theme.toDark": "Switch to dark theme",
 
   "action.downloadCv": "Download CV",
   "action.askAboutMe": "Ask about me",
@@ -40,6 +47,10 @@ const en = {
   "about.basedIn": "Based in",
   "about.timeline": "Timeline",
   "about.thisSite": "This site",
+  "about.photo":
+    "Emin Ahbabović with his arms crossed at a railing, red-roofed houses on a hillside behind him",
+  "case.explains": "Explained in: {section}",
+  "notFound.fatal": "fatal: page not found",
   "about.contact": "Get in touch",
 
   "cv.download": "Download PDF",
@@ -50,7 +61,6 @@ const en = {
 
   "notFound.title": "Page not found",
   "notFound.lead": "The address may have a typo, or the page has moved.",
-  "notFound.shell": "no such file or directory",
   "notFound.home": "Go to the home page",
 
   "projects.title": "Projects",
@@ -83,6 +93,18 @@ const en = {
   "github.unavailable":
     "GitHub activity is not available right now. The code is still on GitHub.",
   "stack.title": "Stack",
+  "stack.lead": "What I used where.",
+  "stack.tech": "Technology",
+  "stack.used": "used",
+  "stack.unused": "not used",
+  "history.title": "History",
+  "history.commits.one": "{count} commit",
+  "history.commits.few": "{count} commits",
+  "history.commits.other": "{count} commits",
+  "history.enrolled": "Started software engineering at PTF Zenica",
+  "lately.title": "Lately",
+  "lately.recent": "Latest public commits",
+  "contact.available": "Open to internships, and I can start right away.",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
   "contact.writeMessage": "Write a message",
@@ -145,6 +167,9 @@ const en = {
   "palette.label": "Quick actions",
   "palette.placeholder": "Type a page, project or action",
   "palette.empty": "Nothing matches. Try a page name or CV.",
+  "palette.keys.move": "move",
+  "palette.keys.open": "open",
+  "palette.keys.close": "close",
   "palette.pages": "Pages",
   "palette.actions": "Actions",
   "palette.profiles": "Profiles",
@@ -223,6 +248,13 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "hero.intro":
       "Pravim full-stack aplikacije u Reactu i Spring Bootu i testiram ono teže, recimo kad dvadeset ljudi u istoj sekundi uzima isti termin.",
     "status.open": "Otvoren za praksu i junior poziciju",
+    "head.latest": "Zadnji javni commit",
+    "head.photo": "Fotografija Emina Ahbabovića",
+    "branch.milestones": "Prekretnice",
+    "branch.shipped": "{title} isporučen",
+    "commit.diffstat": "dodano linija: {added}, obrisano: {removed}",
+    "theme.toLight": "Prebaci na svijetlu temu",
+    "theme.toDark": "Prebaci na tamnu temu",
 
     "action.downloadCv": "Preuzmi CV",
     "action.askAboutMe": "Pitaj o meni",
@@ -243,6 +275,10 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "about.basedIn": "Gdje sam",
     "about.timeline": "Hronologija",
     "about.thisSite": "Ovaj sajt",
+    "about.photo":
+      "Emin Ahbabović prekrštenih ruku pored ograde, iza njega kuće s crvenim krovovima na brdu",
+    "case.explains": "Objašnjeno u: {section}",
+    "notFound.fatal": "fatal: stranica nije pronađena",
     "about.contact": "Javi mi se",
 
     "cv.download": "Preuzmi PDF",
@@ -254,7 +290,6 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notFound.title": "Stranica ne postoji",
     "notFound.lead":
       "Možda je adresa pogrešno upisana ili je stranica premještena.",
-    "notFound.shell": "no such file or directory",
     "notFound.home": "Idi na početnu",
 
     "projects.title": "Projekti",
@@ -288,6 +323,18 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "github.unavailable":
       "GitHub aktivnost trenutno nije dostupna. Kod je i dalje na GitHubu.",
     "stack.title": "Tehnologije",
+    "stack.lead": "Šta sam gdje koristio.",
+    "stack.tech": "Tehnologija",
+    "stack.used": "korišteno",
+    "stack.unused": "nije korišteno",
+    "history.title": "Historija",
+    "history.commits.one": "{count} commit",
+    "history.commits.few": "{count} commita",
+    "history.commits.other": "{count} commitova",
+    "history.enrolled": "Upisao softversko inženjerstvo na PTF-u u Zenici",
+    "lately.title": "Nedavno",
+    "lately.recent": "Zadnji javni commitovi",
+    "contact.available": "Otvoren sam za praksu i mogu početi odmah.",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",
     "contact.writeMessage": "Napiši poruku",
@@ -350,6 +397,9 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "palette.label": "Brze akcije",
     "palette.placeholder": "Upiši stranicu, projekat ili akciju",
     "palette.empty": "Nema rezultata. Probaj ime stranice ili CV.",
+    "palette.keys.move": "kretanje",
+    "palette.keys.open": "otvori",
+    "palette.keys.close": "zatvori",
     "palette.pages": "Stranice",
     "palette.actions": "Akcije",
     "palette.profiles": "Profili",

@@ -1,0 +1,82 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, type Locale } from "../../i18n/ui";
+import { links } from "../../data/links";
+import { profile } from "../../data/profile";
+import { RECENT_COMMITS } from "../../lib/github";
+import { HEATMAP_SIZE } from "../../lib/github-view";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// Filled from /api/github by lately.ts. Every block has a fixed size before the data
+// arrives, so filling it never moves the page.
+---
+
+<section aria-labelledby="lately-title">
+  <SectionHead
+    id="lately-title"
+    title={t(locale, "lately.title")}
+    lead={t(locale, "github.lead")}
+  />
+  <div
+    class="mt-10 grid max-w-content gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16"
+    data-lately
+    data-locale={locale}
+    data-summary={t(locale, "github.summary")}
+    data-unavailable={t(locale, "github.unavailable")}
+  >
+    <div>
+      <div
+        class="w-full"
+        style={`aspect-ratio: ${HEATMAP_SIZE.width} / ${HEATMAP_SIZE.height}`}
+        data-heatmap
+      ></div>
+      <p class="mt-3 h-5 text-13 leading-5 text-muted" data-summary></p>
+    </div>
+    <div>
+      <h3 class="text-15 font-normal text-muted">
+        {t(locale, "lately.recent")}
+      </h3>
+      <ol class="mt-2" data-recent>
+        {Array.from({ length: RECENT_COMMITS }, () => (
+          <li class="recent-row" />
+        ))}
+      </ol>
+      <a
+        href={links.github}
+        class="mt-4 inline-block font-mono text-13 text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+      >
+        github.com/{profile.githubUser}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Repo and time on top, the message under them: two lines at most, so a fixed height. */
+  .recent-row {
+    height: 5.375rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* Contribution levels in shades of the text colour on the line colour: no green. */
+  .heat-0 {
+    fill: var(--color-line);
+  }
+  .heat-1 {
+    fill: color-mix(in oklab, var(--color-text) 25%, var(--color-line));
+  }
+  .heat-2 {
+    fill: color-mix(in oklab, var(--color-text) 50%, var(--color-line));
+  }
+  .heat-3 {
+    fill: color-mix(in oklab, var(--color-text) 75%, var(--color-line));
+  }
+  .heat-4 {
+    fill: var(--color-text);
+  }
+</style>
