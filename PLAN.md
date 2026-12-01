@@ -41,99 +41,89 @@ Ova tabela mi treba i za intervju. Kad me pitaju "zašto Astro?", odgovor je ovd
 
 ---
 
-## 3. Dizajn: "Kaljeni čelik"
+## 3. Dizajn: git log --graph
 
 ### Ideja
 
-Zenica je grad čelika. Kad se čelik kali, površina dobije boje: slamnato žutu, pa bronzanu, ljubičastu i na kraju plavu. Sajt je hladan i miran kao brušeni čelik, a jedno mjesto je "vruće": glavna kartica s mojim imenom.
+Cijeli sajt je jedan `git log --graph`. Lijevo ide glavna linija, `main`. Hero je `HEAD`, s pravim zadnjim javnim commitom. Svaki projekat je grana koja se odvoji od `main`, ima nekoliko stvarnih commitova iz svog repoa i vrati se merge commitom. Ostale sekcije su commitovi na `main`, a dno stranice je `initial commit`, prvi commit ovog repoa.
 
-Struktura je bento grid, uz jaku tipografiju i jednu akcent boju (iz editorial opcije). Interaktivni "wow" element postoji u samo jednoj kartici.
+Prvi dizajn ("kaljeni čelik", bento kartice) je zamijenjen jer su kartice izgledale iste, bilo je puno praznog prostora i ništa nije govorilo da je ovo sajt programera. Ostao je u historiji repoa.
 
-Ovo je polazna tačka. U Fazi 2 pravim stvarnu stranicu s pravim sadržajem i tek onda odlučujem. **Ne idem na funkcije dok mi se dizajn ne svidi.** To je lekcija iz SlotBook redizajna.
+Commitove i brojke ne izmišljam. Hash, diffstat i datum dolaze iz pravog repoa, a gdje fali podatak stoji `TODO(emin)`.
 
 ### Boje
 
 | Token | Tamna tema | Svijetla tema | Upotreba |
 |---|---|---|---|
-| `bg` | `#171C23` grafit | `#E9ECEF` čelično siva | pozadina stranice |
-| `surface` | `#1F262F` | `#F7F8F9` | kartice ("ploče") |
-| `surface-2` | `#27303B` | `#DDE2E7` | inputi, hover na project karticama |
-| `line` | `#34404D` | `#C9D0D7` | tanke ivice (1px) |
-| `text` | `#EEF1F4` | `#171C23` | glavni tekst |
-| `muted` | `#A7B1BC` | `#56616D` | sporedni tekst |
-| `accent` "Iskra" | `#FFB627` | `#FFB627` | **samo kao pozadina** (dugmad, status, highlight) uz tamni tekst `#171C23` |
-| `focus` | `#FFB627` | `#171C23` | focus ring (u svijetloj temi žuta nema dovoljno kontrasta) |
+| `bg` | `#10141B` | `#F6F7F9` | pozadina |
+| `surface` | `#161B24` | `#FFFFFF` | okviri (screenshot, paleta, chat, input) |
+| `line` | `#232B38` | `#DDE2E9` | tanke linije |
+| `line-strong` | `#3A4456` | `#BCC4CF` | ivice dugmadi, podvlake, strelice u dijagramu |
+| `text` | `#E8ECF2` | `#12161D` | naslovi, glavna linija grafa, primarno dugme |
+| `body` | `#B4BDCA` | `#3B4452` | duži tekst |
+| `muted` | `#8B95A5` | `#5B6576` | sporedni tekst, tip commita, datumi |
+| `add` / `del` | `#3FB950` / `#F85149` | `#1A7F37` / `#CF222E` | diffstat (+146 −0) |
+| `focus` | = `text` | = `text` | focus ring, 2px, razmak 2px |
 
-Boje kaljenja, **samo za odsjaj na wow kartici:** slama `#E9C46A`, bronza `#B87333`, ljubičasta `#6B4C9A`, plava `#2F6FD6`.
+Boje grana:
 
-Kontrasti su provjereni za WCAG AA (tekst na pozadini i muted na karticama u obje teme). Akcent se nikad ne koristi kao boja teksta, jer na svijetloj pozadini pada ispod AA.
+| Grana | Tamna | Svijetla |
+|---|---|---|
+| SlotBook | `#F2A93B` | `#9A5A00` |
+| RoomSplit | `#2BB5A0` | `#0B7A6A` |
+| eSekretar | `#8E7CF0` | `#5B48C9` |
+| Ovaj sajt | `#4C8DF6` | `#1F5FD1` |
+
+Boja grane se pojavljuje samo na tri mjesta: linija i tačke u grafu, naziv grane (`feature/slotbook`) i tanka linija na vrhu screenshota. Izuzetak su zaglavlja kolona u matrici tehnologija i nazivi projekata u izlazu terminala, jer tamo predstavljaju granu. Primarno dugme je inverzno (`text` kao pozadina, `bg` kao tekst). Nema druge akcent boje. Greška i uspjeh u formi imaju svoje semantičke boje.
 
 ### Tipografija
 
-Jedna porodica: **Mona Sans** (GitHubov open-source font, OFL licenca). Ima osu širine od 75 do 125, pa isti font daje i uske i široke naslove. Podržava č ć š ž đ (latin-ext). Učitava se self-hosted preko Astro Fonts API, kao jedan smanjeni fajl od oko 62 KB (`scripts/subset-font.py`): samo znakovi koje sajt koristi i debljine 400 do 800. Fontsource verzija je bila dva fajla od ukupno 131 KB. Zbog OFL rezervisanog imena "Mona" smanjeni font se zove Tempered Sans.
+- **Mona Sans** (smanjena u Tempered Sans, oko 62 KB, jedini font s preloadom) za sav tekst.
+  - Ime u heroju: širina 125, debljina 800, `clamp(56px, 10vw, 136px)`, line-height 0.9.
+  - Naslovi sekcija: širina 112, debljina 700, `clamp(34px, 4.4vw, 56px)`.
+  - Tekst: 17px, line-height 1.6, red do 680px.
+- **JetBrains Mono** (latin i latin-ext, 400, `font-display: swap`, bez preloada) samo za git i kod: hash, `HEAD → main`, naziv grane, tip commita, diffstat, datume u grafu, `$ ask`, terminal, prečice u paleti. Nikad za obične rečenice.
+- Skala: 12 / 13 / 15 / 17 / 22 / 30 / 40 / 53 px. Sentence case, poravnato lijevo.
 
-- Ime u hero kartici: širina 125, debljina 800, `clamp(56px, 9vw, 120px)`, line-height 0.92, blago stisnut razmak slova.
-- Naslovi: širina 112, debljina 700.
-- Tekst: širina 100, debljina 400, 17px, line-height 1.55, red do ~70 znakova.
-- Skala: 13 / 15 / 17 / 22 / 30 / 40 / 53 px.
-- **JetBrains Mono samo unutar terminala** (jer je to stvarno terminal), nigdje drugo.
+### Graf
 
-Tekst je poravnat lijevo svugdje. Sentence case ("Download CV", ne "DOWNLOAD CV").
+- Gutter lijevo: 96px na desktopu (main na 40px, grane razmaknute 22px), 36px na mobitelu (main na 14px, grane po 12px).
+- `GitGraph` (`src/components/home/git-graph.ts`) mjeri redove označene s `data-commit` i crta jedan SVG (`aria-hidden`). Čista funkcija `layoutGraph` (`src/lib/git-graph.ts`, unit testirana) računa putanje.
+- Čvorovi: na `main` prazan krug r6, `HEAD` ima i punu tačku, commit na grani je puna tačka r5 u boji grane, `initial commit` je isprekidan krug. Odvajanje i merge su S-krive.
+- Ista komponenta crta graf na početnoj, na `/projects`, u historiji na `/about` i u bočnoj traci case studyja.
 
-### Layout početne (desktop, 12 kolona, max 1240px, razmak 12px)
+### Početna, redom
 
-```
-┌───────────────────────────────┬───────────────┬─────────┐
-│ HERO PLOČA (6×2)              │ SLOTBOOK (4×2)│ SAT     │
-│ Emin Ahbabović                │ screenshot do │ Zenica  │
-│ Software engineering student  │ ivice kartice │ 21:14   │
-│ [Open to internships]         │               ├─────────┤
-│ [Download CV] [Ask about me]  │               │ CV (2×1)│
-├───────────────┬───────────────┼───────────────┴─────────┤
-│ PITAJ AI (4×1)│ GITHUB (4×1)  │ ROOMSPLIT (4×1)         │
-├───────────────┴──────┬────────┴─────────┬───────────────┤
-│ STACK (5×1)          │ KONTAKT (4×1)    │ SADA (3×1)    │
-└──────────────────────┴──────────────────┴───────────────┘
-```
+1. **HEAD:** mono red `[hash] HEAD → main [open-to-internships] prije koliko`, ime u dva reda, fotografija (crno-bijela, u boji na hover i fokus), dvije rečenice o meni, Download CV, Ask about me, `ctrl k`.
+2. **Projekti kao grane:** SlotBook sa screenshotom desno, RoomSplit lijevo. Ispod svakog tri stvarna commita (tip, poruka, diffstat; tooltip s punim hashom i datumom) i merge "isporučen".
+3. **Stack kao matrica:** redovi su tehnologije, kolone projekti, tačka u boji grane gdje je korištena. Na mobitelu se tabela skroluje vodoravno, a prva kolona ostaje.
+4. **Historija:** commitovi na `main` s datumima (ovaj sajt, SlotBook, RoomSplit).
+5. **Nedavno:** GitHub kalendar u nijansama `text` na `line` (ne zeleno) i zadnja tri javna commita iz svih repoa.
+6. **Pitaj:** `$ ask` + input + tri predložena pitanja kao mono pilule. Otvara chat panel.
+7. **Kontakt:** veliko `hello@eminahbabovic.com`, Copy email, Download CV, forma, GitHub, LinkedIn, "Open to internships". Graf završava na `initial commit`.
 
-Mobitel (jedna kolona, ovim redom): Hero, Pitaj AI, SlotBook, RoomSplit, CV, GitHub, Stack, Kontakt, Sat, Sada.
-Tablet: 6 kolona, raspored odlučujem u Fazi 2.
-
-### Kartice nisu sve iste (da ne izgleda kao šablon)
-
-- **Hero ploča:** jedina ima teksturu brušenog čelika (SVG noise, jedva vidljiv) i jedina je "vruća".
-- **Project kartice:** screenshot je glavni, ide do ivice kartice, naslov dolje lijevo. Jedine kartice koje reaguju na hover (screenshot se malo uveća unutar okvira).
-- **Mali widgeti:** ravna površina, 1px ivica, bez teksture.
-- Radijus po veličini: velike kartice 20px, male 12px. **Bez sjenki**, kartice se odvajaju tonom i ivicom.
+Razmak između sekcija: 160px na desktopu, 96px na mobitelu. Radijusi: pilula 4px, dugme 5px, okvir 6px. Bez sjenki i gradijenata.
 
 ### Pokret
 
-Jedan orkestriran trenutak, ništa više:
-- Pri prvom otvaranju (jednom po sesiji) ime se "izvalja": širina fonta ide od 75 do 125 za ~900ms, kao čelik kroz valjke. Kartice se zatim pojave jedna za drugom (samo opacity, bez klizanja).
-- Sve ostalo je mirno. Pokret postoji samo kao odgovor na akciju (otvaranje palete, chata, potvrda kopiranja).
-- `prefers-reduced-motion`: bez animacija, ime odmah na punoj širini.
+- Glavni efekat: graf se iscrtava dok skroluješ. Grana se odvoji kad njen projekat uđe u ekran i spoji se kad ga prođeš. Jednom nacrtan dio ostaje nacrtan.
+- Pri učitavanju se pojavi hash, a `HEAD` jednom pulsira.
+- Hover: tačka u grafu pokazuje tooltip svog commita, linkovi u grani dobiju podvlaku u boji grane, okvir screenshota posvijetli.
+- `prefers-reduced-motion`: graf je odmah cijeli nacrtan, bez pulsa i prelaza.
 
-### Wow kartica: dvije varijante za Fazu 2, ostaje jedna
+### Šta izbjegavam
 
-- **A) "Ploča" (trenutni favorit):** hero kartica se lagano naginje za mišem (do 6°) i preko nje klizi odsjaj u bojama kaljenja. Na touch uređajima nema naginjanja, samo jedan prelaz odsjaja kad kartica uđe u ekran. Čisti TypeScript, ~2KB, bez biblioteke.
-- **B) "Globus":** kartica lokacije s malim 3D globusom (biblioteka `cobe`, ~5KB) i tačkom na Zenici, može se okretati prstom ili mišem. Pauzira se kad nije na ekranu.
-
-Ostaje samo jedna. Druga se briše.
-
-### Šta izbjegavam (tipični znakovi šablonskog sajta)
-
-Gradient mrlje u pozadini, sve kartice iste s istom sivom sjenkom, ALL CAPS natpisi iznad naslova, numeracija 01/02/03 gdje nema redoslijeda, strelica "→" na svakom linku, fade-up animacija na svakoj sekciji, emoji kao ikone, izmišljen tekst ("passionate developer"). Lorem ipsum nigdje: sav tekst je pravi, iz `src/data` i `src/content`.
+Neon sjaj, gradijent mrlje, sjenke, glassmorphism, "matrix" kišu, animaciju kucanja u heroju, mono font za obične rečenice, boje grana van grafa, izmišljene commitove i brojke, ALL CAPS natpise, emoji ikone, strelicu "→" na kraju linkova. Lorem ipsum nigdje.
 
 ### Primjeri teksta
 
 | | EN | BS |
 |---|---|---|
-| Hero | Software engineering student at PTF Zenica. I build full-stack web apps with React and Spring Boot. | Student softverskog inženjerstva na PTF-u u Zenici. Pravim full-stack web aplikacije u Reactu i Spring Bootu. |
-| Status | Open to internships | Otvoren za praksu |
+| Uloga | Software engineering student at PTF Zenica. | Student softverskog inženjerstva na PTF-u u Zenici. |
+| Status (tag) | open-to-internships | open-to-internships (identifikator, isti na oba jezika) |
 | Dugmad | "Download CV" i "Ask about me" | "Preuzmi CV" i "Pitaj o meni" |
-| Kopiranje | Copy email → toast "Email copied" | Kopiraj email → "Email kopiran" |
-
-Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
+| Kopiranje | Copy email → "Email copied" | Kopiraj email → "Email kopiran" |
+| 404 | fatal: page not found | fatal: stranica nije pronađena |
 
 ---
 
@@ -141,13 +131,13 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 
 | Ruta (EN / BS) | Šta je | Render |
 |---|---|---|
-| `/` · `/bs/` | Bento početna | statički |
+| `/` · `/bs/` | Početna kao git graf | statički |
 | `/projects` · `/bs/projects` | Svi projekti | statički |
 | `/projects/[slug]` | Case study (SlotBook, RoomSplit, …) | statički, MDX |
 | `/notes` · `/notes/[slug]` | Dev bilješke (blog) | statički, MDX |
-| `/about` | Ko sam, obrazovanje, jezici, kratka vremenska linija | statički |
-| `/cv` | Pregled CV-a + dugmad za preuzimanje EN/BS | statički |
-| `/404` | Stranica s terminal šalom i linkovima nazad | statički |
+| `/about` | Ko sam, fotografija, historija na grafu, obrazovanje, jezici, kontakt forma | statički |
+| `/cv` | CV u okviru (iz iste stranice se štampa PDF) + preuzimanje EN/BS | statički |
+| `/404` | `fatal: page not found` i linkovi nazad, na oba jezika | statički |
 | `/rss.xml`, `/sitemap-index.xml`, `/robots.txt` | SEO | statički |
 | `/api/chat` | AI asistent (streaming) | Worker |
 | `/api/contact` | Kontakt forma | Worker |
@@ -156,20 +146,18 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 
 `eminahbabovic.com/cv` je kratak link koji mogu staviti bilo gdje.
 
-**Kartice na početnoj i odakle im podaci:**
+**Sekcije na početnoj i odakle im podaci:**
 
-| Kartica | Sadržaj | Izvor |
+| Sekcija | Sadržaj | Izvor |
 |---|---|---|
-| Hero ploča | ime, jedna rečenica, status, Download CV, Ask about me | `src/data/profile.ts`, `status.ts` |
-| SlotBook / RoomSplit | screenshot, jedna rečenica, stack, linkovi Case study / Live / GitHub | `src/content/projects/` |
-| Pitaj AI | input "Ask anything about my work" + 3 predložena pitanja, otvara chat | |
-| GitHub | heatmapa doprinosa (zadnjih ~20 sedmica) + zadnji commit (poruka, repo, prije koliko) | `/api/github` |
-| Stack | React, TypeScript, Spring Boot, Java, Python, SQL, Git… (monohromni logotipi, Simple Icons) | `src/data/stack.ts` |
-| CV | Download CV (EN), BS verzija, "updated <mjesec godina>" | `public/cv/` |
-| Kontakt | email + Copy email, LinkedIn, GitHub, link na formu | `src/data/links.ts` |
-| Sat | lokalno vrijeme u Zenici (Europe/Sarajevo), otkucava | klijent |
-| Sada | na čemu trenutno radim (npr. "Building this site", sljedeći projekat) | `src/data/status.ts` |
-| Mala napomena | "Press Ctrl K" (na mobitelu dugme za paletu) | |
+| HEAD | ime, fotografija, uloga, status, zadnji javni commit, Download CV, Ask about me | `src/data/profile.ts`, `status.ts`, `/api/github` |
+| Grane projekata | screenshot, sažetak, stack, linkovi, tri commita i merge | `src/content/projects/` (polje `commits`) |
+| Stack | matrica tehnologija po projektu | `src/data/stack.ts` (`stackMatrix`) |
+| Historija | ovaj sajt i projekti po datumu početka | `src/data/about.ts`, projekti |
+| Nedavno | kalendar doprinosa i zadnja tri javna commita | `/api/github` (`recent`) |
+| Pitaj | `$ ask`, tri predložena pitanja, otvara chat | `src/i18n/ui.ts` |
+| Kontakt | email, Copy email, CV, forma, GitHub, LinkedIn, dostupnost | `src/data/profile.ts`, `links.ts` |
+| Kraj grafa | `initial commit` i datum prvog commita | `src/data/about.ts` |
 
 ---
 
@@ -181,7 +169,7 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 - Opcionalno: `/api/cv/en` broji preuzimanja u KV pa preusmjeri na PDF. Tako vidim koliko ljudi je stvarno skinulo CV.
 
 ### 5.2 Kopiranje emaila
-- Dugme "Copy email" svugdje gdje se email pojavi (kontakt kartica, paleta, terminal `contact`).
+- Dugme "Copy email" svugdje gdje se email pojavi (sekcija Kontakt, About, paleta, terminal `contact`).
 - Toast "Email copied" (BS: "Email kopiran") 2 sekunde, najavljen i za screen reader (`aria-live="polite"`).
 - Ako Clipboard API ne radi (stari browser), email se označi da ga korisnik kopira ručno.
 
@@ -189,7 +177,7 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 - Polja: ime, email, poruka (max 2000 znakova) + skriveno "honeypot" polje.
 - Turnstile (nevidljiv) + rate limit (npr. 3 poruke po minuti po IP-u).
 - Worker šalje mail preko Resend API-ja na `hello@eminahbabovic.com`, a Email Routing ga prosljeđuje u Gmail. `reply-to` je email posjetioca, pa samo kliknem Reply. Gmail adresa zato nigdje ne stoji u konfiguraciji.
-- Forma je na dnu `/about` (`/about#contact`), kontakt kartica na početnoj vodi do nje. Zod i Turnstile skripta se učitaju tek kad neko klikne u formu.
+- Forma je na dnu `/about` (`/about#contact`), sekcija Kontakt na početnoj vodi do nje. Zod i Turnstile skripta se učitaju tek kad neko klikne u formu.
 - Jasne poruke: "Message sent. I'll reply within a few days." i greške koje kažu šta je pošlo po zlu ("Email address looks incomplete").
 
 ### 5.4 Komandna paleta (Ctrl/⌘ + K)
@@ -204,16 +192,15 @@ Hero tekst je radna verzija. Konačnu pišem kad budem radio Fazu 2.
 - Historija strelicama gore/dolje, Tab dopunjava komande, Esc zatvara.
 
 ### 5.6 Živi podaci
-- `/api/github`: Worker jednim GraphQL upitom uzme kalendar doprinosa i zadnji commit (bez merge commitova) s javnog repozitorija u koji je zadnje pushano. Rezultat kešira 1 sat u KV, a ispred toga 5 minuta u edge kešu. Token je fine-grained, samo čitanje javnih podataka, čuva se kao secret.
-- Kartica pokazuje zadnjih 26 sedmica: cijela godina bi u kartici širokoj oko 350 px dala ćelije od 6 px. Podaci se učitavaju tek kad je kartica blizu ekrana, a prostor je unaprijed rezervisan, pa se ništa ne pomjera.
-- Ako GitHub ne odgovori, prikazuje se zadnji keširani podatak umjesto prazne kartice.
-- Sat: `Intl.DateTimeFormat` sa `Europe/Sarajevo`, osvježava se svake minute.
+- `/api/github`: Worker jednim GraphQL upitom uzme kalendar doprinosa i zadnja tri commita (bez merge commitova) iz tri javna repozitorija u koje je zadnje pushano. Najnoviji je `HEAD` u heroju, a sva tri idu u sekciju Nedavno. Rezultat kešira 1 sat u KV, a ispred toga 5 minuta u edge kešu. Token je fine-grained, samo čitanje javnih podataka, čuva se kao secret.
+- Kalendar pokazuje zadnjih 26 sedmica, u nijansama boje teksta. Hero i Nedavno dijele jedan zahtjev pri učitavanju, a prostor je unaprijed rezervisan, pa se ništa ne pomjera.
+- Ako GitHub ne odgovori, prikazuje se zadnji keširani podatak. Ako ni njega nema, hero pokazuje samo `HEAD → main`, a Nedavno kaže da podaci trenutno nisu dostupni.
 - Status ("Open to internships") i "Sada" su u `src/data/status.ts`. Promijenim red, pushnem, gotovo.
 
 ### 5.7 AI asistent "Ask about me"
 Najbitnija funkcija za razgovor na intervjuu, zato je opisana najdetaljnije.
 
-- **Gdje se otvara:** dugme u hero kartici, kartica Pitaj AI, paleta, terminal `ask`. Desktop: panel s desne strane. Mobitel: bottom sheet.
+- **Gdje se otvara:** dugme u heroju, sekcija Pitaj (`$ ask`), paleta, terminal `ask`. Desktop: panel s desne strane. Mobitel: bottom sheet.
 - **Znanje:** `src/content/ai/knowledge.md` (činjenice koje sam napišem) + automatski dodani sažeci case studyja. Teksta je malo, pa sve ide u system prompt. Ne treba RAG ni vektorska baza.
 - **Pravila za model (system prompt u `src/lib/ai/prompt.ts`):**
   - Predstavlja se kao AI asistent koji zna moj rad, ne kao ja.
@@ -290,11 +277,11 @@ portfolio/
 │  └─ robots.txt
 ├─ src/
 │  ├─ components/
-│  │  ├─ bento/              # HeroPlate, ProjectCard, GithubCard, ClockCard, StackCard, CvCard, ContactCard, AskCard, NowCard
+│  │  ├─ home/               # GitGraph, HeroHead, ProjectBranch, StackMatrix, HistorySection, LatelySection, AskSection, ContactSection
 │  │  ├─ palette/            # CommandPalette.tsx
 │  │  ├─ terminal/           # Terminal.tsx, commands.ts
 │  │  ├─ chat/               # ChatPanel.tsx, useChat.ts
-│  │  └─ ui/                 # Button, Toast, ThemeToggle, LangSwitch, Tilt.ts
+│  │  └─ ui/                 # ButtonLink, CopyEmail, SiteHeader, ThemeToggle, toast
 │  ├─ content/
 │  │  ├─ projects/en/ i bs/  # slotbook.mdx, roomsplit.mdx …
 │  │  ├─ notes/              # bilješke
@@ -429,6 +416,14 @@ Bindings i secrets su po sekciji 6. Bindinzima se pristupa preko `import { env }
 - **Gotovo kad:** svih ~15 eval pitanja daje tačne odgovore ili pošteno "ne znam", trik pitanja ne prolaze, odgovara na jeziku pitanja.
 
 Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free planu i koliko neurona troši tipičan odgovor, pa iz toga računam dnevni limit. Znanje dolazi samo iz `src/content/ai/` i case studyja.
+
+### Redizajn: git log --graph (poslije Faze 6)
+- [x] Tokeni za obje teme, header, hero kao `HEAD` s pravim commitom i fotografijom, SlotBook grana, `GitGraph`
+- [x] Ostatak početne: RoomSplit grana, matrica tehnologija, historija, nedavno, `$ ask`, kontakt, `initial commit`, graf koji se crta pri skrolanju
+- [x] Case study kao grana (commitovi vode do teksta), About, CV, 404, `/projects`, paleta, terminal, chat panel, share slike
+- [x] Stari tokeni, tekstura čelika, bento i tilt obrisani; §3 opisuje novi dizajn
+- [x] Pregled: tastatura, kontrasti, mobitel, obje teme, oba jezika, Lighthouse
+- **Gotovo kad:** svaka stranica prati §3, a testovi, Lighthouse i screenshotovi su prošli.
 
 ### Faza 7: dev bilješke (dan 14)
 - [ ] Notes kolekcija, lista, stranica bilješke, RSS

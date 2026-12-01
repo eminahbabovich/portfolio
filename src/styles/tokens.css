@@ -36,16 +36,6 @@
   --color-error: #b3261e;
   --color-success: #1e7b34;
 
-  /* Old "tempered steel" tokens, still used by pages that step 3 redesigns.
-     Removed in step 4 of REDESIGN.md §11. */
-  --color-surface-2: #e9ecf0;
-  --color-accent: #ffb627;
-  --color-accent-ink: #171c23;
-  --color-temper-straw: #e9c46a;
-  --color-temper-bronze: #b87333;
-  --color-temper-purple: #6b4c9a;
-  --color-temper-blue: #2f6fd6;
-
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
 
@@ -62,18 +52,11 @@
   --text-name: clamp(3.5rem, 10vw, 8.5rem);
   --text-name--line-height: 0.9;
   --text-name--letter-spacing: -0.015em;
-  /* Old hero size, still used by the share images. */
-  --text-display: clamp(3.5rem, 9vw, 7.5rem);
-  --text-display--line-height: 0.92;
 
   --radius-pill: 4px;
   --radius-button: 5px;
   --radius-frame: 6px;
-  /* Old radii, removed in step 4. */
-  --radius-widget: 12px;
-  --radius-card: 20px;
 
-  --container-page: 1240px;
   /* Graph gutter plus content (REDESIGN.md §3 Layout). */
   --container-site: 1176px;
   --container-content: 1080px;
@@ -115,7 +98,6 @@
     --color-branch-portfolio: #4c8df6;
     --color-error: #ff8a80;
     --color-success: #7bd88f;
-    --color-surface-2: #1d2430;
   }
 
   /* Without JS the inline theme script never runs; follow the system setting instead. */
@@ -138,7 +120,6 @@
       --color-branch-portfolio: #4c8df6;
       --color-error: #ff8a80;
       --color-success: #7bd88f;
-      --color-surface-2: #1d2430;
     }
   }
 }
@@ -150,10 +131,10 @@
     color-scheme: light;
     --color-bg: #ffffff;
     --color-surface: #ffffff;
-    --color-surface-2: #eef0f2;
-    --color-line: #c9d0d7;
-    --color-text: #171c23;
+    --color-line: #dde2e9;
+    --color-line-strong: #bcc4cf;
+    --color-text: #12161d;
     --color-body: #3b4452;
-    --color-muted: #56616d;
+    --color-muted: #5b6576;
   }
 }
