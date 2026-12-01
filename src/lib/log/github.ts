@@ -8,6 +8,7 @@
 import { z } from "astro/zod";
 import type { LogRepo } from "../../data/repos";
 import type { SnapshotStore } from "../github";
+import { isHidden } from "../hidden";
 
 export const LOG_FRESH_MS = 60 * 60 * 1000;
 /** Ten pages of 100: far above any repo here, and a bound on subrequests. */
@@ -15,7 +16,8 @@ export const LOG_MAX_COMMITS = 1000;
 const PAGE = 100;
 const ENDPOINT = "https://api.github.com/graphql";
 
-export const logCacheKey = (slug: string) => `log:v1:${slug}`;
+// v2: commits whose message names a hidden tool are left out (src/lib/hidden.ts).
+export const logCacheKey = (slug: string) => `log:v2:${slug}`;
 
 export interface LogCommit {
   oid: string;
@@ -147,24 +149,43 @@ export function toLogSnapshot(
   touched: readonly ReadonlySet<string>[],
   now: Date,
 ): LogSnapshot {
+  // A left-out commit's children point past it, to its own parents, so the line stays
+  // unbroken; a left-out root simply ends it.
+  const hidden = new Map(
+    nodes
+      .filter((node) => isHidden(node.messageHeadline))
+      .map((node) => [node.oid, node.parents.nodes.map((p) => p.oid)]),
+  );
+  const through = (oid: string, seen = new Set<string>()): string[] => {
+    const parents = hidden.get(oid);
+    if (!parents || seen.has(oid)) return [oid];
+    seen.add(oid);
+    return parents.flatMap((parent) => through(parent, seen));
+  };
   return {
     slug: repo.slug,
     areas: [...repo.areas],
-    total,
-    commits: nodes.map((node) => ({
-      oid: node.oid,
-      message: node.messageHeadline,
-      date: node.committedDate,
-      added: node.additions,
-      removed: node.deletions,
-      files: node.changedFilesIfAvailable,
-      parents: node.parents.nodes.map((parent) => parent.oid),
-      areas: touched.reduce(
-        (bits, oids, index) =>
-          oids.has(node.oid) ? bits | (1 << index) : bits,
-        0,
-      ),
-    })),
+    total: total - hidden.size,
+    commits: nodes
+      .filter((node) => !hidden.has(node.oid))
+      .map((node) => ({
+        oid: node.oid,
+        message: node.messageHeadline,
+        date: node.committedDate,
+        added: node.additions,
+        removed: node.deletions,
+        files: node.changedFilesIfAvailable,
+        parents: [
+          ...new Set(
+            node.parents.nodes.flatMap((parent) => through(parent.oid)),
+          ),
+        ],
+        areas: touched.reduce(
+          (bits, oids, index) =>
+            oids.has(node.oid) ? bits | (1 << index) : bits,
+          0,
+        ),
+      })),
     fetchedAt: now.toISOString(),
   };
 }

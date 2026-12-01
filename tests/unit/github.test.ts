@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { hiddenWords } from "../../src/lib/hidden";
 import {
   GITHUB_CACHE_KEY,
   GITHUB_FRESH_MS,
@@ -127,6 +128,22 @@ describe("toSnapshot", () => {
       url: "https://github.com/eminahbabovich/portfolio/commit/abc",
       date: "2026-11-30T10:00:00Z",
     });
+  });
+
+  it("skips a commit whose message names a hidden tool", () => {
+    const answer = graphql();
+    const nodes =
+      answer.data.user.repositories.nodes[0]?.defaultBranchRef.target.history
+        .nodes;
+    nodes?.unshift({
+      messageHeadline: `docs: rules for ${hiddenWords[0]?.toUpperCase()}`,
+      committedDate: "2026-11-30T11:30:00Z",
+      url: "https://github.com/eminahbabovich/portfolio/commit/hidden",
+      parents: { totalCount: 1 },
+    });
+    expect(toSnapshot("eminahbabovich", answer, now).latest?.message).toBe(
+      "feat: terminal",
+    );
   });
 
   it("lists the three newest real commits across repositories", () => {

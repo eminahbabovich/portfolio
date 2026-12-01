@@ -84,6 +84,14 @@ function initGraph(root: HTMLElement): void {
   // a mouse wheel that jumps 100px still draws the line instead of snapping it.
   let target = 0;
   let shown = -1;
+  // A dot lands (scales in) when the growing line reaches it, and stays landed.
+  let dots: SVGElement[] = [];
+  const land = () => {
+    for (const dot of dots) {
+      if (Number(dot.dataset.y) <= shown + 34) dot.classList.add("on");
+    }
+    dots = dots.filter((dot) => !dot.classList.contains("on"));
+  };
   let revealFrame = 0;
   const step = () => {
     revealFrame = 0;
@@ -91,6 +99,7 @@ function initGraph(root: HTMLElement): void {
     else shown += Math.max(2, (target - shown) * 0.12);
     if (shown > target) shown = target;
     reveal.setAttribute("height", String(Math.round(shown + 40)));
+    land();
     if (shown < target) revealFrame = requestAnimationFrame(step);
   };
   // `top` is passed in by draw(), which has just measured it: reading it again after the
@@ -164,6 +173,10 @@ function initGraph(root: HTMLElement): void {
     }
     for (const dot of layout.dots) children.push(...dotElements(dot));
     drawing.replaceChildren(...children);
+    // Redrawn dots the line already passed land at once, without the animation.
+    dots = children.filter((child) => child.tagName === "circle");
+    for (const dot of dots) dot.dataset.y = dot.getAttribute("cy") ?? "0";
+    land();
     const head = layout.dots.find((dot) => dot.kind === "head");
     update(top);
     pulse.setAttribute("cx", String(head?.x ?? -99));
@@ -185,6 +198,20 @@ function initGraph(root: HTMLElement): void {
       rows[Number((event.target as Element).getAttribute("data-row"))];
     if (row) delete row.dataset.hover;
   });
+
+  // Pointing at or focusing a row lifts its node, the other way round from the above.
+  const hot = (event: Event, on: boolean) => {
+    const row = (event.target as Element).closest<HTMLElement>("[data-commit]");
+    const index = row ? rows.indexOf(row) : -1;
+    if (index < 0) return;
+    for (const dot of canvas.querySelectorAll(`[data-row="${index}"]`)) {
+      dot.toggleAttribute("data-hot", on);
+    }
+  };
+  root.addEventListener("pointerover", (event) => hot(event, true));
+  root.addEventListener("pointerout", (event) => hot(event, false));
+  root.addEventListener("focusin", (event) => hot(event, true));
+  root.addEventListener("focusout", (event) => hot(event, false));
 
   // No drawing while the script runs: reading positions then would force a layout of the
   // whole page in the middle of loading. The observer fires once right away anyway.

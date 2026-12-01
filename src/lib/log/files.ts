@@ -4,6 +4,7 @@
  * changes, so the answer is cached at the edge for a year.
  */
 import { z } from "astro/zod";
+import { isHidden } from "../hidden";
 
 /** More than this and the panel says "and N more"; GitHub itself stops at 300 per page. */
 export const MAX_FILES = 100;
@@ -50,7 +51,12 @@ const responseSchema = z.object({
 });
 
 export function toLogFiles(body: unknown): LogFiles {
-  const { sha, files } = responseSchema.parse(body);
+  const parsed = responseSchema.parse(body);
+  const files = parsed.files.filter(
+    (file) =>
+      !isHidden(file.filename) && !isHidden(file.previous_filename ?? ""),
+  );
+  const sha = parsed.sha;
   return {
     oid: sha,
     files: files.slice(0, MAX_FILES).map((file) => ({

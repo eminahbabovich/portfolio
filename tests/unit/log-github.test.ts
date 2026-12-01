@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { findLogRepo } from "../../src/data/repos";
 import type { SnapshotStore } from "../../src/lib/github";
+import { hiddenWords } from "../../src/lib/hidden";
 import {
   getLog,
   LOG_FRESH_MS,
   logCacheKey,
   readCachedLog,
+  toLogSnapshot,
   type LogSnapshot,
 } from "../../src/lib/log/github";
 import { toLogFiles, MAX_FILES } from "../../src/lib/log/files";
@@ -184,6 +186,45 @@ describe("getLog", () => {
   });
 });
 
+describe("toLogSnapshot", () => {
+  const word = hiddenWords[0] ?? "";
+  const hide = (oid: string) => (commit: (typeof commits)[number]) =>
+    commit.oid === oid
+      ? { ...commit, message: `Rules for ${word} in ${word}.md` }
+      : commit;
+
+  it("leaves out a commit that names a hidden tool and links its child past it", () => {
+    const hidden = commits[3];
+    const child = commits[2];
+    if (!hidden || !child) throw new Error("fixture too short");
+    const nodes = commits.map(hide(hidden.oid)).map(node);
+    const log = toLogSnapshot(repo, 80, nodes, [], now);
+    expect(log.total).toBe(79);
+    expect(log.commits.map((c) => c.oid)).not.toContain(hidden.oid);
+    expect(log.commits.find((c) => c.oid === child.oid)?.parents).toEqual(
+      hidden.parents,
+    );
+    expect(JSON.stringify(log).toLowerCase()).not.toContain(word);
+  });
+
+  it("ends the line where a hidden root commit was", () => {
+    const root = {
+      ...commits[0],
+      oid: "f".repeat(40),
+      parents: [],
+    } as (typeof commits)[number];
+    const first = commits[0];
+    if (!first) throw new Error("fixture empty");
+    const nodes = [
+      { ...first, parents: [root.oid] },
+      { ...root, message: `${word.toUpperCase()} plan` },
+    ].map(node);
+    const log = toLogSnapshot(repo, 2, nodes, [], now);
+    expect(log.commits).toHaveLength(1);
+    expect(log.commits[0]?.parents).toEqual([]);
+  });
+});
+
 describe("readCachedLog", () => {
   it("ignores a copy made with other folders, whose bits mean something else", () => {
     const raw = JSON.stringify({
@@ -233,6 +274,19 @@ describe("toLogFiles", () => {
       ],
       total: 1,
     });
+  });
+
+  it("leaves out files whose path names a hidden tool", () => {
+    const result = toLogFiles({
+      sha: "fc426986a8a7d331f5fbbfdfe4edb8d67650bff6",
+      files: [
+        file(1),
+        { ...file(2), filename: `${hiddenWords[0]?.toUpperCase()}.md` },
+        { ...file(3), filename: `.${hiddenWords[0]}/settings.json` },
+      ],
+    });
+    expect(result.files.map((f) => f.path)).toEqual(["src/file-1.ts"]);
+    expect(result.total).toBe(1);
   });
 
   it("stops the list at MAX_FILES and keeps the full count", () => {

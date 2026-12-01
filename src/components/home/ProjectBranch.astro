@@ -63,7 +63,10 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
         : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
     ]}
   >
-    <div class:list={["flex flex-col gap-5", side === "left" && "lg:order-2"]}>
+    <div
+      class:list={["flex flex-col gap-5", side === "left" && "lg:order-2"]}
+      data-reveal
+    >
       <h2 id={titleId} class="text-section">
         {data.title}
       </h2>
@@ -96,6 +99,7 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
       tabindex="-1"
       aria-hidden="true"
       class="shot block overflow-hidden rounded-frame border border-line bg-surface"
+      data-reveal
     >
       <Image
         src={data.cover}
@@ -109,7 +113,7 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
     </a>
   </div>
 
-  <div class="mt-12 max-w-text">
+  <div class="mt-12 max-w-text" data-reveal="fade">
     <ol aria-label={t(locale, "branch.milestones")}>
       {commits.map((commit) => (
         <li>
@@ -174,6 +178,9 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
   }
 
   .branch-link {
+    transition:
+      text-decoration-color 200ms ease-out,
+      text-decoration-thickness 200ms ease-out;
     text-decoration: underline;
     text-decoration-color: var(--color-line-strong);
     text-decoration-thickness: 1px;
@@ -194,6 +201,14 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
   .shot:hover {
     border-color: var(--color-line-strong);
     border-top-color: var(--branch);
+  }
+
+  .shot :global(img) {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .shot:hover :global(img) {
+    transform: scale(1.02);
   }
 
   .commit-row {
