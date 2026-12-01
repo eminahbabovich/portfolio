@@ -5,6 +5,7 @@ import { localizePath, formatMonthYear } from "../../i18n/utils";
 import { intlLocale } from "../../i18n/intl";
 import { git } from "../../data/git";
 import { profile } from "../../data/profile";
+import { findLogRepo } from "../../data/repos";
 import type { Project } from "../../lib/projects";
 
 interface Props {
@@ -20,6 +21,7 @@ const { locale, project, side = "right", priority = false } = Astro.props;
 const { data, slug } = project;
 const titleId = `branch-${slug}`;
 const caseStudy = localizePath(locale, `/projects/${slug}`);
+const log = findLogRepo(slug) && localizePath(locale, `/log/${slug}`);
 const dateFormat = new Intl.DateTimeFormat(intlLocale(locale), {
   day: "numeric",
   month: "short",
@@ -76,6 +78,11 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
         <a href={caseStudy} class="branch-link">
           {t(locale, "project.caseStudy")}
         </a>
+        {log && (
+          <a href={log} class="branch-link">
+            {t(locale, "log.history")}
+          </a>
+        )}
         <a href={data.live} class="branch-link">
           {t(locale, "project.live")}
         </a>
