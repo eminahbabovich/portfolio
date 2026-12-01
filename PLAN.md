@@ -134,6 +134,7 @@ Neon sjaj, gradijent mrlje, sjenke, glassmorphism, "matrix" kišu, animaciju kuc
 | `/` · `/bs/` | Početna kao git graf | statički |
 | `/projects` · `/bs/projects` | Svi projekti | statički |
 | `/projects/[slug]` | Case study (SlotBook, RoomSplit, …) | statički, MDX |
+| `/log/[repo]` | Cijela git historija repoa kao graf: SlotBook, RoomSplit i ovaj sajt | statički okvir, commitovi iz `/api/log` |
 | `/notes` · `/notes/[slug]` | Dev bilješke (blog) | statički, MDX |
 | `/about` | Ko sam, fotografija, historija na grafu, obrazovanje, jezici, kontakt forma | statički |
 | `/cv` | CV u okviru (iz iste stranice se štampa PDF) + preuzimanje EN/BS | statički |
@@ -142,6 +143,8 @@ Neon sjaj, gradijent mrlje, sjenke, glassmorphism, "matrix" kišu, animaciju kuc
 | `/api/chat` | AI asistent (streaming) | Worker |
 | `/api/contact` | Kontakt forma | Worker |
 | `/api/github` | GitHub podaci (keširano 1h) | Worker |
+| `/api/log/[repo]` | Svi commitovi repoa s roditeljima, diffstatom i folderima koje su mijenjali (KV 1h) | Worker |
+| `/api/log/[repo]/[hash]` | Fajlovi jednog commita (rate limit 30/min, keš zauvijek) | Worker |
 | `/api/cv/[lang]` | Broji preuzimanja CV-a pa preusmjeri na PDF (opcionalno) | Worker |
 
 `eminahbabovic.com/cv` je kratak link koji mogu staviti bilo gdje.
@@ -234,6 +237,16 @@ Svaki projekat ima MDX stranicu s ovim dijelovima:
 
 Screenshotovi kao AVIF/WebP preko Astro `<Image>`. Kratke animacije kao mali `mp4/webm` loop, ne GIF.
 Tekst pišem sam. Na intervjuu će pitati baš o tome, pa mora biti moj.
+
+### 5.8a Istraživač historije (`/log/[repo]`)
+Cijela historija jednog repoa onako kako je crta `git log --graph`: svaki commit je red, grane i merge-ovi su trake pored glavne linije. Repoi su u `src/data/repos.ts`.
+- **Podaci:** `/api/log/<repo>` povlači historiju glavne grane preko GitHub GraphQL-a, po 100 commitova po stranici. Za svaki folder iz `areas` (npr. `backend/`) ide još jedan upit s `history(path:)`, pa se za svaki commit zna koje je foldere mijenjao bez posebnog zahtjeva po commitu. Rezultat ide u KV na sat (`log:v1:<repo>`); kad GitHub ne odgovori, servira se stara kopija.
+- **Podaci nisu u repou.** Neke poruke u tim repoima spominju alat kojim su pisane, a u ovom repou ne smije biti traga toga. Zato se sve povlači uživo.
+- **Graf:** `src/lib/log/graph.ts` (čiste funkcije, unit testirane): `topoOrder` (djeca prije roditelja, noviji prvi), `layoutGraph` (svaka traka čeka jedan commit, main ostaje u traci 0), `simplifyGraph` (kad je filter uključen, roditelj postaje najbliži commit koji je ostao, kao `git log -- <putanja>`). Redovi imaju fiksnu visinu, pa se graf računa iz broja reda i ništa se ne mjeri.
+- **Filteri:** pretraga poruka, folderi i jedan dan iz trake aktivnosti. Ispod je tačna git komanda koja daje istu listu (`-i --grep=…`, `-F` kad tekst ima regex znakove, `--since/--until`, `-- backend/`), s dugmetom Kopiraj komandu.
+- **Commit:** klik ili Enter otvara detalje: puni hash, roditelji (merge ima oba, klik vodi na njih), datum, diffstat i promijenjeni fajlovi. Fajlove daje `/api/log/<repo>/<hash>` iz GitHub REST-a; ruta prvo provjerava rate limit, pa da je commit stvarno u historiji tog repoa, pa tek onda pita GitHub. Commit se ne mijenja, pa je odgovor keširan zauvijek.
+- **Tastatura:** ↑↓ ili j/k između commitova, Home/End, Enter otvara, `/` vodi u pretragu, Escape zatvara detalje na mobitelu. Link s hashom (`/log/slotbook/#2b6d9e3`) otvara taj commit.
+- **Boje:** historija projekta je u boji njegove grane; na historiji ovog sajta main je neutralan, a grane pull requestova su plave.
 
 ### 5.9 Dev bilješke (blog)
 - MDX, polja: naslov, opis, datum, `lang` (en ili bs), tagovi, `draft`.
@@ -424,6 +437,14 @@ Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free plan
 - [x] Stari tokeni, tekstura čelika, bento i tilt obrisani; §3 opisuje novi dizajn
 - [x] Pregled: tastatura, kontrasti, mobitel, obje teme, oba jezika, Lighthouse
 - **Gotovo kad:** svaka stranica prati §3, a testovi, Lighthouse i screenshotovi su prošli.
+
+### Istraživač historije (poslije redizajna)
+- [x] `/api/log/[repo]`: GraphQL sa straničenjem, folderi preko `history(path:)`, KV keš i stara kopija kad GitHub padne
+- [x] `/api/log/[repo]/[hash]`: rate limit, samo commitovi iz historije, fajlovi iz REST-a, keš zauvijek
+- [x] Raspored grafa s više traka, pojednostavljeni graf kad je filter uključen, unit testovi na pravoj historiji ovog sajta
+- [x] Stranica: traka aktivnosti, pretraga, folderi, git komanda s kopiranjem, detalji commita, tastatura, link na commit, mobilni prikaz
+- [x] Linkovi s case studyja, grana na početnoj, `initial commit`, paleta, sitemap i share slike
+- **Gotovo kad:** sva tri repoa se crtaju iz pravih podataka, a testovi, Lighthouse i screenshotovi su prošli.
 
 ### Faza 7: dev bilješke (dan 14)
 - [ ] Notes kolekcija, lista, stranica bilješke, RSS
