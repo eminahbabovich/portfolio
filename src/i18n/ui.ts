@@ -76,6 +76,18 @@ const en = {
   "case.architecture": "How a request travels",
   "case.allProjects": "All projects",
 
+  "notes.title": "Notes",
+  "notes.lead":
+    "Short write-ups about what I built, what broke and how I fixed it.",
+  "notes.empty": "No notes published yet.",
+  "notes.all": "All notes",
+  "notes.draft": "Draft",
+  // Shown on a note written in that language, on the other version of the site.
+  "notes.lang.en": "In English",
+  "notes.lang.bs": "In Bosnian",
+  "meta.notes":
+    "Notes by Emin Ahbabović on building and deploying full-stack apps with React and Spring Boot.",
+
   "clock.title": "Local time",
   "cv.title": "CV",
   "cv.otherLanguage": "Bosnian version",
@@ -341,6 +353,17 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "case.commits": "Commitova",
     "case.architecture": "Put jednog zahtjeva",
     "case.allProjects": "Svi projekti",
+
+    "notes.title": "Bilješke",
+    "notes.lead":
+      "Kratki tekstovi o tome šta sam napravio, šta je puklo i kako sam to popravio.",
+    "notes.empty": "Još nema objavljenih bilješki.",
+    "notes.all": "Sve bilješke",
+    "notes.draft": "Nacrt",
+    "notes.lang.en": "Na engleskom",
+    "notes.lang.bs": "Na bosanskom",
+    "meta.notes":
+      "Bilješke Emina Ahbabovića o pravljenju i postavljanju full-stack aplikacija u Reactu i Spring Bootu.",
 
     "clock.title": "Lokalno vrijeme",
     "cv.title": "CV",

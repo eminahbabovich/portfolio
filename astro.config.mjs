@@ -22,6 +22,11 @@ export default defineConfig({
   // The whole stylesheet is ~5 KB gzipped: inlining it saves a render-blocking request.
   build: { inlineStylesheets: "always" },
   integrations: [react()],
+  markdown: {
+    // Code in notes is coloured through CSS variables mapped to the site tokens
+    // (global.css), so blocks follow the theme and add no accent colours.
+    shikiConfig: { theme: "css-variables" },
+  },
   i18n: {
     locales: ["en", "bs"],
     defaultLocale: "en",

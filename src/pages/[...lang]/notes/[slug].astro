@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NoteMeta from "../../../components/notes/NoteMeta.astro";
+import { defaultLocale, locales, t, type Locale } from "../../../i18n/ui";
+import { localizePath } from "../../../i18n/utils";
+import { getNotes, type Note } from "../../../lib/notes";
+
+// Every note on both versions of the site: the page around it follows the reader's
+// language, the note itself stays in the language it was written in.
+export const getStaticPaths = (async () => {
+  const notes = await getNotes();
+  return locales.flatMap((locale) =>
+    notes.map((note) => ({
+      params: {
+        lang: locale === defaultLocale ? undefined : locale,
+        slug: note.id,
+      },
+      props: { locale, note },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  note: Note;
+}
+
+const { locale, note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${note.data.title} · ${t(locale, "site.title")}`}
+  description={note.data.description}
+  contentLocale={note.data.lang}
+>
+  <main
+    id="main"
+    class="mx-auto max-w-site px-4 pt-8 pb-24 md:px-6 md:pb-40 lg:pt-12"
+  >
+    <a
+      href={localizePath(locale, "/notes")}
+      class="text-15 text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+    >
+      {t(locale, "notes.all")}
+    </a>
+
+    <article class="mt-10 max-w-text">
+      <header>
+        <NoteMeta locale={locale} note={note} />
+        <h1 class="mt-3 text-section" lang={note.data.lang}>
+          {note.data.title}
+        </h1>
+        <p class="mt-5 text-22 leading-snug text-body" lang={note.data.lang}>
+          {note.data.description}
+        </p>
+      </header>
+
+      <div class="prose mt-12 border-t border-line pt-10" lang={note.data.lang}>
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
