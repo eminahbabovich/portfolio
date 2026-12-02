@@ -33,3 +33,24 @@ for (const [path, lang, heading] of [
     }
   });
 }
+
+test("the RSS feed has every note on the list and every page points to it", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/rss.xml");
+  expect(response.ok()).toBe(true);
+  const xml = await response.text();
+  expect(xml).toContain('<rss version="2.0"');
+
+  await page.goto("/notes/");
+  const listed = await page.locator("main ol h2 a").count();
+  expect(xml.match(/<item>/g) ?? []).toHaveLength(listed);
+  await expect(
+    page.locator('link[rel="alternate"][type="application/rss+xml"]'),
+  ).toHaveAttribute("href", "/rss.xml");
+  await expect(page.getByRole("link", { name: "RSS feed" })).toHaveAttribute(
+    "href",
+    "/rss.xml",
+  );
+});

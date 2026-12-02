@@ -82,6 +82,7 @@ const en = {
   "notes.empty": "No notes published yet.",
   "notes.all": "All notes",
   "notes.draft": "Draft",
+  "notes.rss": "RSS feed",
   // Shown on a note written in that language, on the other version of the site.
   "notes.lang.en": "In English",
   "notes.lang.bs": "In Bosnian",
@@ -360,6 +361,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notes.empty": "Još nema objavljenih bilješki.",
     "notes.all": "Sve bilješke",
     "notes.draft": "Nacrt",
+    "notes.rss": "RSS feed",
     "notes.lang.en": "Na engleskom",
     "notes.lang.bs": "Na bosanskom",
     "meta.notes":

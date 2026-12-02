@@ -68,6 +68,12 @@ const ogImage = new URL(
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${t(locale, "notes.title")} · ${t(locale, "site.title")}`}
+      href="/rss.xml"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />

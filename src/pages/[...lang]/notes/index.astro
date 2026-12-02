@@ -25,6 +25,13 @@ const notes = await getNotes();
       <p class="mt-4 text-22 leading-snug text-body">
         {t(locale, "notes.lead")}
       </p>
+      <a
+        href="/rss.xml"
+        type="application/rss+xml"
+        class="mt-5 inline-block text-15 text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+      >
+        {t(locale, "notes.rss")}
+      </a>
 
       {notes.length > 0 ? (
         <ol class="mt-12 border-t border-line md:mt-16">

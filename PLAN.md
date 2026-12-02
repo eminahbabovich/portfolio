@@ -447,7 +447,7 @@ Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free plan
 - **Gotovo kad:** sva tri repoa se crtaju iz pravih podataka, a testovi, Lighthouse i screenshotovi su prošli.
 
 ### Faza 7: dev bilješke (dan 14)
-- [ ] Notes kolekcija, lista, stranica bilješke, RSS
+- [x] Notes kolekcija, lista, stranica bilješke, RSS
 - [ ] Prva bilješka (pišem sam)
 - **Gotovo kad:** bilješka je objavljena, RSS validan, prikazuje se u kartici na početnoj.
 
