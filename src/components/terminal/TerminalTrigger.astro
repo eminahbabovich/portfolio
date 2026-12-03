@@ -1,5 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
+import { formatDay } from "../../i18n/utils";
+import { getNotes, noteDay, notePath } from "../../lib/notes";
 import { getProjects } from "../../lib/projects";
 import { serializeJsonLd } from "../../lib/seo";
 import { buildTerminalPayload } from "../../lib/terminal";
@@ -16,11 +18,17 @@ const projects = (await getProjects(locale)).map((project) => ({
   summary: project.data.summary,
   branch: project.data.branch,
 }));
+const notes = (await getNotes()).map((note) => ({
+  title: note.data.title,
+  date: formatDay(locale, noteDay(note)),
+  href: notePath(locale, note),
+}));
 const payload = buildTerminalPayload({
   locale,
   pathname: Astro.url.pathname,
   translated,
   projects,
+  notes,
 });
 ---
 

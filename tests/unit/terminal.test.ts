@@ -27,12 +27,14 @@ const en = buildTerminalData({
   pathname: "/about/",
   translated: true,
   projects,
+  notes: [],
 });
 const bs = buildTerminalData({
   locale: "bs",
   pathname: "/bs/projects/slotbook/",
   translated: true,
   projects,
+  notes: [],
 });
 const text = (input: string, data = en) =>
   runCommand(input, data).lines.map((line) => line.text);
@@ -115,8 +117,29 @@ describe("runCommand", () => {
       pathname: "/404/",
       translated: false,
       projects,
+      notes: [],
     });
     expect(runCommand("lang bs", notFound).lines[0]?.tone).toBe("error");
+  });
+
+  it("says there are no notes yet, then lists them as links", () => {
+    expect(runCommand("notes", bs).lines).toEqual([
+      { text: "Još nema objavljenih bilješki.", tone: "muted" },
+    ]);
+    const withNote = buildTerminalData({
+      locale: "bs",
+      pathname: "/bs/",
+      translated: true,
+      projects,
+      notes: [
+        { title: "Prva", date: "3. decembra 2026.", href: "/bs/notes/prva/" },
+      ],
+    });
+    expect(runCommand("notes", withNote).lines).toEqual([
+      { text: "Prva", href: "/bs/notes/prva/" },
+      { text: "  3. decembra 2026.", tone: "muted" },
+      { text: "Sve bilješke", href: "/bs/notes/" },
+    ]);
   });
 
   it("toggles or sets the theme", () => {

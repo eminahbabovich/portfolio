@@ -54,6 +54,12 @@ export interface TerminalData {
     links: { label: string; href: string }[];
   };
   stack: string[];
+  /** Published notes, newest first, and the link to the list. */
+  notes: {
+    list: { title: string; date: string; href: string }[];
+    all: { label: string; href: string };
+    empty: string;
+  };
   /** Same page in each language; null on pages without a translation. */
   lang: { hrefs: Record<string, string> | null; current: string };
   messages: {
@@ -82,6 +88,7 @@ export const commandNames = [
   "cv",
   "contact",
   "stack",
+  "notes",
   "lang",
   "theme",
   "ask",
@@ -179,6 +186,19 @@ export function runCommand(input: string, data: TerminalData): CommandResult {
       };
     case "stack":
       return { lines: [{ text: data.stack.join(" · ") }] };
+    case "notes":
+      if (data.notes.list.length === 0) {
+        return { lines: [{ text: data.notes.empty, tone: "muted" }] };
+      }
+      return {
+        lines: [
+          ...data.notes.list.flatMap((note) => [
+            { text: note.title, href: note.href },
+            { text: `  ${note.date}`, tone: "muted" as const },
+          ]),
+          { text: data.notes.all.label, href: data.notes.all.href },
+        ],
+      };
     case "lang": {
       const target = rest.toLowerCase();
       const hrefs = data.lang.hrefs;

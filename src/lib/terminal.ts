@@ -35,6 +35,8 @@ export interface TerminalInput {
     /** Colours the project's name in the output, as on the git graph. */
     branch: string;
   }[];
+  /** Published notes, newest first, with the date already written out. */
+  notes: readonly { title: string; date: string; href: string }[];
 }
 
 /** A link as the terminal prints it: github.com/eminahbabovich. */
@@ -47,6 +49,7 @@ export function buildTerminalData({
   pathname,
   translated,
   projects,
+  notes,
 }: TerminalInput): TerminalData {
   const tl = (key: Parameters<typeof t>[1]) => t(locale, key);
   const profileLinks = [links.github, links.linkedin].filter(
@@ -64,6 +67,7 @@ export function buildTerminalData({
         { usage: "cv", description: tl("terminal.help.cv") },
         { usage: "contact", description: tl("terminal.help.contact") },
         { usage: "stack", description: tl("terminal.help.stack") },
+        { usage: "notes", description: tl("terminal.help.notes") },
         { usage: "lang en|bs", description: tl("terminal.help.lang") },
         {
           usage: "theme [light|dark|system]",
@@ -92,6 +96,11 @@ export function buildTerminalData({
       links: profileLinks.map((href) => ({ label: bare(href), href })),
     },
     stack: [...stack],
+    notes: {
+      list: [...notes],
+      all: { label: tl("notes.all"), href: localizePath(locale, "/notes") },
+      empty: tl("notes.empty"),
+    },
     lang: {
       hrefs: translated
         ? Object.fromEntries(
