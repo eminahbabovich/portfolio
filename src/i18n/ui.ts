@@ -39,6 +39,7 @@ const en = {
   "nav.projects": "Projects",
   "nav.about": "About",
   "nav.cv": "CV",
+  "nav.notes": "Notes",
 
   "about.title": "About",
   "about.education": "Education",
@@ -82,6 +83,7 @@ const en = {
   "notes.empty": "No notes published yet.",
   "notes.all": "All notes",
   "notes.draft": "Draft",
+  "notes.kicker": "Note",
   "notes.rss": "RSS feed",
   // Shown on a note written in that language, on the other version of the site.
   "notes.lang.en": "In English",
@@ -117,6 +119,7 @@ const en = {
   "history.enrolled": "Started software engineering at PTF Zenica",
   "lately.title": "Lately",
   "lately.recent": "Latest public commits",
+  "lately.note": "Latest note",
   "contact.available": "Open to internships, and I can start right away.",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
@@ -317,6 +320,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "nav.projects": "Projekti",
     "nav.about": "O meni",
     "nav.cv": "CV",
+    "nav.notes": "Bilješke",
 
     "about.title": "O meni",
     "about.education": "Obrazovanje",
@@ -361,6 +365,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notes.empty": "Još nema objavljenih bilješki.",
     "notes.all": "Sve bilješke",
     "notes.draft": "Nacrt",
+    "notes.kicker": "Bilješka",
     "notes.rss": "RSS feed",
     "notes.lang.en": "Na engleskom",
     "notes.lang.bs": "Na bosanskom",
@@ -396,6 +401,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "history.enrolled": "Upisao softversko inženjerstvo na PTF-u u Zenici",
     "lately.title": "Nedavno",
     "lately.recent": "Zadnji javni commitovi",
+    "lately.note": "Zadnja bilješka",
     "contact.available": "Otvoren sam za praksu i mogu početi odmah.",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",

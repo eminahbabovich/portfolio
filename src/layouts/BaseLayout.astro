@@ -49,9 +49,11 @@ const canonical = translated
   : null;
 const alternates =
   translated && !contentLocale ? alternatesFor(Astro.url.pathname, site) : [];
-// Pages without their own image (the 404) share the home page's.
+// Pages without their own image (the 404) share the home page's. A note has one image,
+// in its own language, on both versions of its page.
+const imageLocale = contentLocale ?? locale;
 const ogImage = new URL(
-  ogImagePath(translated ? Astro.url.pathname : "/", locale),
+  ogImagePath(translated ? Astro.url.pathname : "/", imageLocale),
   site,
 ).href;
 ---

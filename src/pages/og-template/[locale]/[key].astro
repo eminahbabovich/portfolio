@@ -4,7 +4,7 @@ import type { GetStaticPaths } from "astro";
 import { Font } from "astro:assets";
 import "../../../styles/global.css";
 import { locales } from "../../../i18n/ui";
-import { pageCards, type PageCard } from "../../../lib/pages";
+import { shareCards, type PageCard } from "../../../lib/pages";
 import { ogImageSize, ogKey, requireSite } from "../../../lib/seo";
 import { profile } from "../../../data/profile";
 import { git } from "../../../data/git";
@@ -12,7 +12,7 @@ import { git } from "../../../data/git";
 export const getStaticPaths = (async () => {
   const perLocale = await Promise.all(
     locales.map(async (locale) =>
-      (await pageCards(locale)).map((card) => ({
+      (await shareCards(locale)).map((card) => ({
         params: { locale, key: ogKey(card.path) },
         props: { card },
       })),

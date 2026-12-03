@@ -86,21 +86,37 @@ export function escapeXml(value: string): string {
 }
 
 /**
- * A sitemap with one entry per page and locale. `paths` are the default-locale paths;
- * each entry lists all its translations, as Google asks for multilingual sitemaps.
+ * A sitemap entry, given by its default-locale path. A page written in one language only
+ * (a note) names that locale: it gets one URL and lists no translations.
  */
-export function sitemapXml(site: URL, paths: readonly string[]): string {
-  const urls = paths.flatMap((path) => {
-    const alternates = alternatesFor(path, site)
-      .map(
-        ({ hreflang, href }) =>
-          `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`,
-      )
-      .join("\n");
-    return locales.map((locale) => {
-      const loc = new URL(switchLocalePath(path, locale), site).href;
-      return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n${alternates}\n  </url>`;
-    });
+export interface SitemapPage {
+  path: string;
+  locale?: Locale;
+}
+
+/**
+ * A sitemap with one entry per page and locale. Each entry lists all its translations,
+ * as Google asks for multilingual sitemaps.
+ */
+export function sitemapXml(site: URL, pages: readonly SitemapPage[]): string {
+  const entry = (loc: string, alternates: readonly string[]) =>
+    [
+      `  <url>`,
+      `    <loc>${escapeXml(loc)}</loc>`,
+      ...alternates,
+      `  </url>`,
+    ].join("\n");
+  const urls = pages.flatMap(({ path, locale: only }) => {
+    if (only) {
+      return [entry(new URL(switchLocalePath(path, only), site).href, [])];
+    }
+    const alternates = alternatesFor(path, site).map(
+      ({ hreflang, href }) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`,
+    );
+    return locales.map((locale) =>
+      entry(new URL(switchLocalePath(path, locale), site).href, alternates),
+    );
   });
 
   return [
