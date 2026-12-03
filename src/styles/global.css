@@ -38,6 +38,9 @@
   body {
     min-height: 100dvh;
     background-color: var(--color-bg);
+    /* Set here too, not only inherited from html: WebKit kept body's first, pre-theme
+       colour after the inline script set data-theme, so the name showed black on dark. */
+    color: var(--color-text);
     font-size: var(--text-17);
     line-height: 1.6;
     font-variation-settings: "wdth" 100;
