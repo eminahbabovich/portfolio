@@ -23,6 +23,12 @@ interface Props {
   description: string;
   /** False for pages that exist only once, like the 404 that carries both languages. */
   translated?: boolean;
+  /**
+   * The one language a page's content is written in (a note). Both versions of the site
+   * show it, so the canonical URL points at the version in that language and the page
+   * lists no translations.
+   */
+  contentLocale?: Locale;
   /** schema.org data for this page, rendered as JSON-LD. */
   jsonLd?: object;
 }
@@ -32,17 +38,22 @@ const {
   title = t(locale, "site.title"),
   description,
   translated = true,
+  contentLocale,
   jsonLd,
 } = Astro.props;
 
 const site = requireSite(Astro.site);
 const canonical = translated
-  ? new URL(switchLocalePath(Astro.url.pathname, locale), site).href
+  ? new URL(switchLocalePath(Astro.url.pathname, contentLocale ?? locale), site)
+      .href
   : null;
-const alternates = translated ? alternatesFor(Astro.url.pathname, site) : [];
-// Pages without their own image (the 404) share the home page's.
+const alternates =
+  translated && !contentLocale ? alternatesFor(Astro.url.pathname, site) : [];
+// Pages without their own image (the 404) share the home page's. A note has one image,
+// in its own language, on both versions of its page.
+const imageLocale = contentLocale ?? locale;
 const ogImage = new URL(
-  ogImagePath(translated ? Astro.url.pathname : "/", locale),
+  ogImagePath(translated ? Astro.url.pathname : "/", imageLocale),
   site,
 ).href;
 ---
@@ -59,6 +70,12 @@ const ogImage = new URL(
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${t(locale, "notes.title")} · ${t(locale, "site.title")}`}
+      href="/rss.xml"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />

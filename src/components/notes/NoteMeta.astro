@@ -1,0 +1,33 @@
+---
+import { t, type Locale } from "../../i18n/ui";
+import { formatDay } from "../../i18n/utils";
+import { noteDay, type Note } from "../../lib/notes";
+
+interface Props {
+  locale: Locale;
+  note: Note;
+}
+
+const { locale, note } = Astro.props;
+const day = noteDay(note);
+// A note written in the other language says so, before the reader opens it.
+const otherLanguage = note.data.lang !== locale;
+---
+
+<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-15 text-muted">
+  <time datetime={day}>{formatDay(locale, day)}</time>
+  {otherLanguage && (
+    <span class="pill">{t(locale, `notes.lang.${note.data.lang}`)}</span>
+  )}
+  {note.data.draft && <span class="pill">{t(locale, "notes.draft")}</span>}
+</p>
+
+<style>
+  .pill {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    padding: 0 0.375rem;
+    font-size: var(--text-13);
+    line-height: 1.5;
+  }
+</style>

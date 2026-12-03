@@ -45,7 +45,7 @@ describe("serializeJsonLd", () => {
 });
 
 describe("sitemapXml", () => {
-  const xml = sitemapXml(site, ["/", "/about/"]);
+  const xml = sitemapXml(site, [{ path: "/" }, { path: "/about/" }]);
 
   it("has one entry per page and locale", () => {
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
@@ -62,6 +62,13 @@ describe("sitemapXml", () => {
       '<xhtml:link rel="alternate" hreflang="bs" href="https://eminahbabovic.com/bs/about/"/>',
     );
     expect(xml).toContain('hreflang="x-default"');
+  });
+
+  it("gives a page in one language one entry and no translations", () => {
+    const note = sitemapXml(site, [{ path: "/notes/first/", locale: "bs" }]);
+    const locs = [...note.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    expect(locs).toEqual(["https://eminahbabovic.com/bs/notes/first/"]);
+    expect(note).not.toContain("xhtml:link");
   });
 });
 

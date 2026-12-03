@@ -135,4 +135,67 @@
     padding-left: 1.25rem;
     list-style: disc;
   }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.375rem;
+  }
+
+  .prose li::marker {
+    color: var(--color-muted);
+  }
+
+  .prose blockquote {
+    border-left: 2px solid var(--color-line-strong);
+    padding-left: 1.25rem;
+  }
+
+  .prose hr {
+    margin-block: 3rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Code blocks: Shiki's css-variables theme, mapped onto the site's own tokens so a
+     block never brings in an accent colour of its own. */
+  .prose pre {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    padding: 1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-15);
+    line-height: 1.6;
+    tab-size: 2;
+    /* Show `=>` and `&&` as typed, not as arrows and joined glyphs. */
+    font-variant-ligatures: none;
+  }
+
+  .prose pre code {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  .astro-code {
+    --astro-code-foreground: var(--color-body);
+    --astro-code-background: var(--color-surface);
+    --astro-code-token-keyword: var(--color-text);
+    --astro-code-token-function: var(--color-text);
+    --astro-code-token-constant: var(--color-text);
+    --astro-code-token-parameter: var(--color-body);
+    --astro-code-token-string: var(--color-body);
+    --astro-code-token-string-expression: var(--color-body);
+    --astro-code-token-punctuation: var(--color-muted);
+    --astro-code-token-comment: var(--color-muted);
+    --astro-code-token-link: var(--color-text);
+  }
 }

@@ -51,6 +51,8 @@ export interface PaletteInput {
   /** False on pages without a translation (the 404): no language switch then. */
   translated: boolean;
   projects: readonly { slug: string; title: string }[];
+  /** The notes page is listed once a note is published, as in the header. */
+  hasNotes: boolean;
 }
 
 export function buildPaletteData({
@@ -58,6 +60,7 @@ export function buildPaletteData({
   pathname,
   translated,
   projects,
+  hasNotes,
 }: PaletteInput): PaletteData {
   const others = locales.filter((other) => other !== locale);
   const inOtherLanguages = (key: UiKey) => others.map((o) => t(o, key));
@@ -119,6 +122,7 @@ export function buildPaletteData({
           page("projects", "nav.projects", "/projects"),
           page("about", "nav.about", "/about"),
           page("cv", "nav.cv", "/cv"),
+          ...(hasNotes ? [page("notes", "nav.notes", "/notes")] : []),
         ],
       },
       {

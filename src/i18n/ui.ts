@@ -39,6 +39,7 @@ const en = {
   "nav.projects": "Projects",
   "nav.about": "About",
   "nav.cv": "CV",
+  "nav.notes": "Notes",
 
   "about.title": "About",
   "about.education": "Education",
@@ -76,6 +77,20 @@ const en = {
   "case.architecture": "How a request travels",
   "case.allProjects": "All projects",
 
+  "notes.title": "Notes",
+  "notes.lead":
+    "Short write-ups about what I built, what broke and how I fixed it.",
+  "notes.empty": "No notes published yet.",
+  "notes.all": "All notes",
+  "notes.draft": "Draft",
+  "notes.kicker": "Note",
+  "notes.rss": "RSS feed",
+  // Shown on a note written in that language, on the other version of the site.
+  "notes.lang.en": "In English",
+  "notes.lang.bs": "In Bosnian",
+  "meta.notes":
+    "Notes by Emin Ahbabović on building and deploying full-stack apps with React and Spring Boot.",
+
   "clock.title": "Local time",
   "cv.title": "CV",
   "cv.otherLanguage": "Bosnian version",
@@ -104,6 +119,7 @@ const en = {
   "history.enrolled": "Started software engineering at PTF Zenica",
   "lately.title": "Lately",
   "lately.recent": "Latest public commits",
+  "lately.note": "Latest note",
   "contact.available": "Open to internships, and I can start right away.",
   "contact.title": "Contact",
   "contact.lead": "The fastest way to reach me is email.",
@@ -201,6 +217,7 @@ const en = {
   "terminal.help.cv": "Download my CV",
   "terminal.help.contact": "How to reach me",
   "terminal.help.stack": "What I work with",
+  "terminal.help.notes": "List my notes",
   "terminal.help.lang": "Read this page in another language",
   "terminal.help.theme": "Switch the theme",
   "terminal.help.ask": "Ask the AI assistant about my work",
@@ -304,6 +321,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "nav.projects": "Projekti",
     "nav.about": "O meni",
     "nav.cv": "CV",
+    "nav.notes": "Bilješke",
 
     "about.title": "O meni",
     "about.education": "Obrazovanje",
@@ -342,6 +360,19 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "case.architecture": "Put jednog zahtjeva",
     "case.allProjects": "Svi projekti",
 
+    "notes.title": "Bilješke",
+    "notes.lead":
+      "Kratki tekstovi o tome šta sam napravio, šta je puklo i kako sam to popravio.",
+    "notes.empty": "Još nema objavljenih bilješki.",
+    "notes.all": "Sve bilješke",
+    "notes.draft": "Nacrt",
+    "notes.kicker": "Bilješka",
+    "notes.rss": "RSS feed",
+    "notes.lang.en": "Na engleskom",
+    "notes.lang.bs": "Na bosanskom",
+    "meta.notes":
+      "Bilješke Emina Ahbabovića o pravljenju i postavljanju full-stack aplikacija u Reactu i Spring Bootu.",
+
     "clock.title": "Lokalno vrijeme",
     "cv.title": "CV",
     "cv.otherLanguage": "Verzija na engleskom",
@@ -371,6 +402,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "history.enrolled": "Upisao softversko inženjerstvo na PTF-u u Zenici",
     "lately.title": "Nedavno",
     "lately.recent": "Zadnji javni commitovi",
+    "lately.note": "Zadnja bilješka",
     "contact.available": "Otvoren sam za praksu i mogu početi odmah.",
     "contact.title": "Kontakt",
     "contact.lead": "Najbrže ćeš me dobiti mailom.",
@@ -467,6 +499,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "terminal.help.cv": "Preuzmi moj CV",
     "terminal.help.contact": "Kako da me kontaktiraš",
     "terminal.help.stack": "S čim radim",
+    "terminal.help.notes": "Spisak mojih bilješki",
     "terminal.help.lang": "Pročitaj ovu stranicu na drugom jeziku",
     "terminal.help.theme": "Promijeni temu",
     "terminal.help.ask": "Pitaj AI asistenta o mom radu",

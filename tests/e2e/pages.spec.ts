@@ -115,7 +115,10 @@ test("every page lists both languages as alternates", async ({ page }) => {
 
 test("the 404 page has no language switch or alternates", async ({ page }) => {
   await page.goto("/no-such-page/");
-  await expect(page.locator('head link[rel="alternate"]')).toHaveCount(0);
+  // Translations only: the RSS feed link is on every page, this one included.
+  await expect(
+    page.locator('head link[rel="alternate"][hreflang]'),
+  ).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Bosanski" })).toHaveCount(0);
 });
 

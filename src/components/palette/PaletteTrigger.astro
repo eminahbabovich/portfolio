@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from "../../i18n/ui";
+import { getNotes } from "../../lib/notes";
 import { buildPaletteData } from "../../lib/palette";
 import { getProjects } from "../../lib/projects";
 import { serializeJsonLd } from "../../lib/seo";
@@ -19,6 +20,7 @@ const data = buildPaletteData({
   pathname: Astro.url.pathname,
   translated,
   projects,
+  hasNotes: (await getNotes()).length > 0,
 });
 const label = (shortcut: string) =>
   `${t(locale, "palette.open")} (${shortcut})`;

@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NoteMeta from "../../../components/notes/NoteMeta.astro";
+import { t } from "../../../i18n/ui";
+import { localeStaticPaths, type LocaleProps } from "../../../i18n/utils";
+import { getNotes, notePath } from "../../../lib/notes";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as LocaleProps;
+const notes = await getNotes();
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, "notes.title")} · ${t(locale, "site.title")}`}
+  description={t(locale, "meta.notes")}
+>
+  <main
+    id="main"
+    class="mx-auto max-w-site px-4 pt-10 pb-24 md:px-6 md:pt-16 md:pb-40"
+  >
+    <div class="max-w-text">
+      <h1 class="text-section">{t(locale, "notes.title")}</h1>
+      <p class="mt-4 text-22 leading-snug text-body">
+        {t(locale, "notes.lead")}
+      </p>
+      <a
+        href="/rss.xml"
+        type="application/rss+xml"
+        class="mt-5 inline-block text-15 text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+      >
+        {t(locale, "notes.rss")}
+      </a>
+
+      {notes.length > 0 ? (
+        <ol class="mt-12 border-t border-line md:mt-16">
+          {notes.map((note) => (
+            <li class="border-b border-line py-8">
+              <NoteMeta locale={locale} note={note} />
+              <h2 class="mt-2 text-22" lang={note.data.lang}>
+                <a href={notePath(locale, note)} class="note-link">
+                  {note.data.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-body" lang={note.data.lang}>
+                {note.data.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="mt-12 border-t border-line pt-8 text-body md:mt-16">
+          {t(locale, "notes.empty")}
+        </p>
+      )}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .note-link {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 150ms ease-out;
+  }
+
+  .note-link:hover {
+    text-decoration-color: var(--color-line-strong);
+  }
+</style>

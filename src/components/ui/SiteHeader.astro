@@ -2,6 +2,7 @@
 import { locales, t, type Locale } from "../../i18n/ui";
 import { localizePath, switchLocalePath } from "../../i18n/utils";
 import { profile } from "../../data/profile";
+import { getNotes } from "../../lib/notes";
 import PaletteTrigger from "../palette/PaletteTrigger.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
@@ -25,10 +26,15 @@ const switches = translated
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 const home = localizePath(locale, "/");
 
+// Notes join the menu with the first published note, so it never leads to an empty list.
+const hasNotes = (await getNotes()).length > 0;
 const items = [
   { href: localizePath(locale, "/projects"), label: t(locale, "nav.projects") },
   { href: localizePath(locale, "/about"), label: t(locale, "nav.about") },
   { href: localizePath(locale, "/cv"), label: t(locale, "nav.cv") },
+  ...(hasNotes
+    ? [{ href: localizePath(locale, "/notes"), label: t(locale, "nav.notes") }]
+    : []),
 ];
 
 // A section link stays marked on its subpages (/projects/slotbook/ marks Projects).
