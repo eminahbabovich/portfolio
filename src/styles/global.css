@@ -24,6 +24,15 @@
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Keeps focused elements and anchor targets out from under the sticky header
+       (WCAG 2.4.11). The header wraps to up to three rows on narrow phones. */
+    scroll-padding-top: 8rem;
+  }
+
+  @media (width >= 40rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
   }
 
   body {
@@ -76,9 +85,10 @@
     color: var(--color-text);
   }
 
-  /* Milestone links on the case study land here: clear of the sticky header. */
+  /* Milestone links on the case study land here, a little below the header clearance
+     that html's scroll-padding-top already gives. */
   .prose :is(h2, h3) {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 1.5rem;
   }
 
   .prose > * + * {
