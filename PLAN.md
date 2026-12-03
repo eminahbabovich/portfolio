@@ -455,8 +455,8 @@ Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free plan
 Stranica bilješke mora biti ugodna za čitanje: dužina reda, veličina teksta, blokovi koda. Za test koristim jednu primjer-bilješku koju poslije brišem.
 
 ### Faza 8: polish, QA, lansiranje (dani 15 i 16)
-- [ ] Proći sajt na pravom Android i iPhone uređaju (za iPhone pitam nekog), Chrome, Firefox, Safari
-- [ ] Pregled pristupačnosti (tastatura, screen reader osnove, kontrasti)
+- [x] Proći sajt na pravom Android i iPhone uređaju (za iPhone pitam nekog), Chrome, Firefox, Safari
+- [x] Pregled pristupačnosti (tastatura, screen reader osnove, kontrasti)
 - [x] Lighthouse ponovo, budžeti ispunjeni
 - [ ] Case study "Kako sam napravio ovaj sajt"
 - [x] README u repou: screenshot, Lighthouse rezultati, arhitektura, kako pokrenuti
