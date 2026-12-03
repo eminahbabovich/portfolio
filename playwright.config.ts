@@ -19,6 +19,20 @@ export default defineConfig({
       testIgnore: ["shots.spec.ts", "cv-pdf.spec.ts", "og.spec.ts"],
       use: { ...devices["Desktop Chrome"] },
     },
+    // The same tests in the other engines and on phones, run with `npm run test:browsers`
+    // (needs `npx playwright install firefox webkit` once).
+    ...(
+      [
+        ["firefox", devices["Desktop Firefox"]],
+        ["webkit", devices["Desktop Safari"]],
+        ["iphone", devices["iPhone 14"]],
+        ["pixel", devices["Pixel 7"]],
+      ] as const
+    ).map(([name, device]) => ({
+      name,
+      testIgnore: ["shots.spec.ts", "cv-pdf.spec.ts", "og.spec.ts"],
+      use: { ...device },
+    })),
     {
       // Design review screenshots, run with `npm run shots`.
       name: "shots",

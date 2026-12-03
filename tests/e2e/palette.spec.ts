@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { allowClipboard } from "./fixtures/browser";
 import { githubResult } from "./fixtures/github";
 
 const dialog = (page: Page) => page.getByRole("dialog");
@@ -94,8 +95,12 @@ test("the header button opens it on a phone and Escape gives focus back", async 
   await expect(button).toBeFocused();
 });
 
-test("copy email from the palette confirms it", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("copy email from the palette confirms it", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  await allowClipboard(context, browserName);
   await page.goto("/");
   await page.keyboard.press("Control+k");
   await search(page).fill("copy");

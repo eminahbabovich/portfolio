@@ -2,7 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 test("skip link is the first tab stop and moves focus to main content", async ({
   page,
+  browserName,
 }) => {
+  // WebKit in Playwright moves Tab between buttons and fields only, never links,
+  // like Safari before "Press Tab to highlight each item" is turned on.
+  test.skip(browserName === "webkit", "Tab does not reach links in WebKit");
   await page.goto("/");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
@@ -32,7 +36,11 @@ async function focusHiddenByHeader(page: Page): Promise<string[]> {
   const hidden: string[] = [];
   for (let step = 0; step < 80; step++) {
     await page.keyboard.press("Shift+Tab");
-    const state = await page.evaluate(() => {
+    const state = await page.evaluate(async () => {
+      // Let a scroll that follows focus (focus-clearance.ts) land first.
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(done)),
+      );
       const active = document.activeElement;
       const header = document.querySelector("header.site-header");
       if (!active || active === document.body || !header) return "done";
@@ -190,7 +198,7 @@ function auditPage(): string[] {
         ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`)
             ?.textContent
         : null) ??
-      (el instanceof HTMLElement ? el.innerText : "") ??
+      (el instanceof HTMLElement ? el.innerText || el.textContent : "") ??
       "";
     const images = [...el.querySelectorAll("img[alt], svg title")]
       .map((i) => i.getAttribute("alt") ?? i.textContent)

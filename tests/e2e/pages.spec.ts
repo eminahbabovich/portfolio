@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { allowClipboard } from "./fixtures/browser";
 
 test("about lists education, languages and what I look for", async ({
   page,
@@ -62,11 +63,13 @@ test("an unknown path returns the 404 page with the requested path", async ({
 test("copy email puts the address on the clipboard and says so", async ({
   page,
   context,
+  browserName,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const canRead = await allowClipboard(context, browserName);
   await page.goto("/about/");
   await page.getByRole("button", { name: "Copy email" }).click();
   await expect(page.locator("#toast")).toHaveText("Email copied");
+  if (!canRead) return;
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toBe("hello@eminahbabovic.com");
 });
