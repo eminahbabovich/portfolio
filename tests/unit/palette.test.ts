@@ -18,12 +18,14 @@ describe("buildPaletteData", () => {
     pathname: "/projects/slotbook/",
     translated: true,
     projects,
+    hasNotes: true,
   });
   const bs = buildPaletteData({
     locale: "bs",
     pathname: "/bs/about/",
     translated: true,
     projects,
+    hasNotes: true,
   });
 
   it("links pages and projects in the page's language", () => {
@@ -71,9 +73,26 @@ describe("buildPaletteData", () => {
       pathname: "/404/",
       translated: false,
       projects,
+      hasNotes: false,
     });
     const ids = notFound.groups.flatMap((g) => g.items).map((i) => i.id);
     expect(ids).not.toContain("lang-bs");
+  });
+
+  it("lists the notes page only once a note is published", () => {
+    expect(find(bs, "notes").run).toEqual({
+      type: "navigate",
+      href: "/bs/notes/",
+    });
+    const none = buildPaletteData({
+      locale: "en",
+      pathname: "/",
+      translated: true,
+      projects,
+      hasNotes: false,
+    });
+    const ids = none.groups.flatMap((g) => g.items).map((i) => i.id);
+    expect(ids).not.toContain("notes");
   });
 
   it("gives every item a unique id and a label", () => {

@@ -448,6 +448,7 @@ Prvo provjeravam u Workers AI katalogu koji od kandidat modela radi na Free plan
 
 ### Faza 7: dev bilješke (dan 14)
 - [x] Notes kolekcija, lista, stranica bilješke, RSS
+- [x] Sitemap i share slike za bilješke; link u meniju, paleti i blok na početnoj čim je prva bilješka objavljena
 - [ ] Prva bilješka (pišem sam)
 - **Gotovo kad:** bilješka je objavljena, RSS validan, prikazuje se u kartici na početnoj.
 

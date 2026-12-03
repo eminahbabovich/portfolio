@@ -54,3 +54,52 @@ test("the RSS feed has every note on the list and every page points to it", asyn
     "/rss.xml",
   );
 });
+
+test("the menu and the home page link to notes only once one is published", async ({
+  page,
+}) => {
+  await page.goto("/notes/");
+  const titles = await page.locator("main ol h2 a").allTextContents();
+  const nav = page.getByRole("navigation", { name: "Main" });
+
+  await page.goto("/");
+  if (titles.length === 0) {
+    await expect(nav.getByRole("link", { name: "Notes" })).toHaveCount(0);
+    await expect(page.getByText("Latest note")).toHaveCount(0);
+    return;
+  }
+  await expect(nav.getByRole("link", { name: "Notes" })).toHaveAttribute(
+    "href",
+    "/notes/",
+  );
+  // The newest note, the first on the list.
+  await expect(
+    page.locator("main").getByRole("link", { name: titles[0] }),
+  ).toBeVisible();
+});
+
+test("the sitemap lists each note once, at the version in its language", async ({
+  page,
+  request,
+}) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("<loc>https://eminahbabovic.com/notes/</loc>");
+  expect(xml).toContain("<loc>https://eminahbabovic.com/bs/notes/</loc>");
+
+  await page.goto("/notes/");
+  const hrefs = await page
+    .locator("main ol h2 a")
+    .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href") ?? ""));
+  for (const href of hrefs) {
+    await page.goto(href);
+    const canonical = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute("href");
+    const slug = new URL(canonical ?? "").pathname
+      .split("/")
+      .filter(Boolean)
+      .pop();
+    expect(xml.match(new RegExp(`/notes/${slug}/</loc>`, "g"))).toHaveLength(1);
+    expect(xml).toContain(`<loc>${canonical}</loc>`);
+  }
+});
