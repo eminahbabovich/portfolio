@@ -5,6 +5,7 @@ import { initContactForm } from "../components/contact/contact-form";
 import { initPaletteTrigger } from "../components/palette/trigger";
 import { initTerminalTrigger } from "../components/terminal/trigger";
 import { initCopyEmail } from "../components/ui/copy-email";
+import { initFocusClearance } from "../components/ui/focus-clearance";
 import { initThemeToggle } from "../components/ui/theme-toggle";
 
 initCopyEmail();
@@ -13,3 +14,4 @@ initChatTrigger();
 initPaletteTrigger();
 initTerminalTrigger();
 initThemeToggle();
+initFocusClearance();
