@@ -407,7 +407,7 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 ### Faza 4: komandna paleta i terminal (dani 7 i 8)
 - [x] Paleta po 5.4, dugme za mobitel
 - [x] Terminal po 5.5, lazy load
-- [ ] Testovi za oba
+- [x] Testovi za oba
 - **Gotovo kad:** sve iz palete radi tastaturom, terminal komande rade, početni JS i dalje < 80 KB.
 
 Paleta je na `cmdk`, terminal bez dodatnih biblioteka. `ask` komanda za sad vodi na AI karticu na početnoj (chat dolazi u Fazi 6, tad pitanje ide direktno asistentu). Veličinu bundlea mjerim prije i poslije.
@@ -457,9 +457,9 @@ Stranica bilješke mora biti ugodna za čitanje: dužina reda, veličina teksta,
 ### Faza 8: polish, QA, lansiranje (dani 15 i 16)
 - [ ] Proći sajt na pravom Android i iPhone uređaju (za iPhone pitam nekog), Chrome, Firefox, Safari
 - [ ] Pregled pristupačnosti (tastatura, screen reader osnove, kontrasti)
-- [ ] Lighthouse ponovo, budžeti ispunjeni
+- [x] Lighthouse ponovo, budžeti ispunjeni
 - [ ] Case study "Kako sam napravio ovaj sajt"
-- [ ] README u repou: screenshot, Lighthouse rezultati, arhitektura, kako pokrenuti
+- [x] README u repou: screenshot, Lighthouse rezultati, arhitektura, kako pokrenuti
 - [ ] Lansiranje (sekcija 13)
 - **Gotovo kad:** nema poznatih bugova, sve sa liste iz sekcije 13 je urađeno.
 
@@ -550,7 +550,7 @@ Kartični podaci, lozinke i tokeni nikad ne idu u repo ni u poruke. Unosim ih sa
 ## 13. Lansiranje (checklist)
 
 - [ ] Google Search Console: dodati domenu (verifikacija DNS TXT zapisom u Cloudflareu), poslati sitemap
-- [ ] Link na sajt u zaglavlju CV-a
+- [x] Link na sajt u zaglavlju CV-a
 - [ ] LinkedIn: Website polje + objava o sajtu (screenshot ili kratak video wow kartice i AI chata)
 - [ ] GitHub profil README: link na sajt
 - [ ] Email potpis s linkom
