@@ -62,6 +62,8 @@ Frontend je React 19 s Viteom. Vercel prosljeđuje `/api` backendu na Renderu, p
 
 `BookingIstovremenoApiTest` šalje 20 zahtjeva za isti termin kroz pravi HTTP server, u četiri runde. U svakoj prođe tačno jedan, a ostalih 19 dobije `409`. Prva verzija je padala u deadlock (`40P01`): PostgreSQL prvo upiše red pa tek onda traži sukobe, pa su dvije transakcije čekale jedna na drugu. Sad rezervacija prvo zaključa resurs. Bez locka je test znao proći i dvaput zaredom, zato ima četiri runde.
 
+<!-- race -->
+
 ### Ljetno vrijeme ne pomjera termine
 
 Radno vrijeme je lokalno, u zoni organizacije (`Europe/Sarajevo`), a termini su u bazi `TIMESTAMPTZ`. Pravilo "ponedjeljkom od 08:00" daje termin u 08:00 po satu na zidu i zimi (+01:00) i ljeti (+02:00). U noći kad se sat vraća, pravilo od 00 do 04 ima pet satnih termina, ne četiri. Kad sam za probu uzeo pomak zone za trenutak upita umjesto za datum termina, pala su sva četiri DST testa.

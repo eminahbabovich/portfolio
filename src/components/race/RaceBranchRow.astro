@@ -1,0 +1,49 @@
+---
+// "▶ Run the race" under SlotBook's commits on the home page. A <details>, so it opens
+// without JS too (showing the final result); race.ts starts the replay when it opens.
+import { t, type Locale } from "../../i18n/ui";
+import { raceLabels } from "../../data/race";
+import RaceDemo from "./RaceDemo.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<details class="race-row">
+  <summary class="race-summary font-mono text-13">
+    <span aria-hidden="true">{raceLabels.play}</span>
+    {t(locale, "race.run")}
+  </summary>
+  <div class="pt-4 pb-6">
+    <RaceDemo locale={locale} variant="compact" />
+  </div>
+</details>
+
+<style>
+  .race-summary {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--branch);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .race-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .race-summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .race-row[open] .race-summary span {
+    display: inline-block;
+    rotate: 90deg;
+  }
+</style>

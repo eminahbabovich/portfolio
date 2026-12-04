@@ -1,0 +1,29 @@
+---
+// Renders the default slot (a Markdown entry's <Content />) and puts the "insert" slot
+// where the HTML comment `marker` stands. Plain Markdown cannot hold components, and this
+// keeps the case studies in .md without adding MDX.
+interface Props {
+  /** The comment in the Markdown, e.g. "race" for <!-- race -->. */
+  marker: string;
+}
+
+const { marker } = Astro.props;
+const html = await Astro.slots.render("default");
+// A conditional `slot="insert"` still counts as present, so look at what it rendered.
+const insert = Astro.slots.has("insert")
+  ? (await Astro.slots.render("insert")).trim()
+  : "";
+const comment = `<!-- ${marker} -->`;
+const index = html.indexOf(comment);
+if (insert && index === -1) {
+  throw new Error(`InsertAt: the content has no ${comment} to insert at`);
+}
+const parts =
+  index === -1
+    ? [html, ""]
+    : [html.slice(0, index), html.slice(index + comment.length)];
+---
+
+<Fragment set:html={parts[0]} />
+{insert && <Fragment set:html={insert} />}
+<Fragment set:html={parts[1]} />

@@ -278,6 +278,65 @@ const en = {
   "log.status.renamed": "renamed",
   "log.copyBlocked":
     "Copying is blocked in this browser. Select the command and copy it by hand.",
+  "race.run": "Run the race",
+  "race.label": "Twenty requests for one slot",
+  "race.replay": "Replay of a real test run, {date}, SlotBook @ {hash}",
+  "race.again": "Run it again",
+  "race.sameRun": "Same recording every time.",
+  "race.requests": "{n} requests",
+  "race.fastest": "fastest {ms} ms",
+  "race.slowest": "slowest {ms} ms",
+  "race.list": "All {n} requests",
+  "race.col.request": "Request",
+  "race.col.status": "Status",
+  "race.col.time": "Response",
+  "race.explain":
+    "Each request locks the resource first, so the other {others} wait their turn, find the slot taken and get 409. The constraint is the guarantee: even if that Java check were wrong, PostgreSQL would refuse a second booking for the same seat and time.",
+  "race.code": "See it in the SlotBook repo",
+  "race.more": "How it works",
+  "terminal.help.race": "Replay twenty bookings for one slot",
+  "terminal.race": "Running the race.",
+  "match.title": "Does Emin fit your role?",
+  "match.lead":
+    "Paste a job ad and see which requirements my work already covers, which only partly, and which not yet.",
+  "match.label": "Job ad",
+  "match.placeholder": "Paste the whole ad, with the requirements.",
+  "match.count": "{count} of {max} characters",
+  "match.privacy":
+    "The ad isn't stored. An AI model reads it, so check the linked work yourself.",
+  "match.submit": "Compare with my work",
+  "match.comparing": "comparing",
+  "match.met": "{n} met",
+  "match.partly": "{n} partly",
+  "match.notYet": "{n} not yet",
+  "match.status.meets": "Met:",
+  "match.status.partly": "Partly:",
+  "match.status.not_yet": "Not yet:",
+  "match.evidence": "Proof:",
+  "match.nice": "nice to have",
+  "match.ready": "Comparison ready.",
+  "match.result": "Comparison for {role}",
+  "match.email": "Email me about this role",
+  "match.emailSubject": "About the role: {role}",
+  "match.palette": "Compare a job ad",
+  "match.error.invalid_request":
+    "The request was incomplete. Reload the page and try again.",
+  "match.error.too_short":
+    "Paste at least {min} characters of the ad, including the requirements.",
+  "match.error.too_long":
+    "The ad is over {max} characters. Paste only the part with the role and its requirements.",
+  "match.error.rate_limited":
+    "Several ads were compared from your network in the last minute. Wait a minute and try again.",
+  "match.error.turnstile_failed":
+    "The spam check did not pass. Reload the page and try again.",
+  "match.error.daily_limit":
+    "Comparisons are paused for today. Email me the ad instead.",
+  "match.error.model_error":
+    "The comparison did not come back in a usable form. Try again in a minute, or email me the ad.",
+  "match.error.network":
+    "The comparison did not arrive. Check your connection and try again.",
+  "terminal.help.match": "Compare a job ad with my work",
+  "terminal.match": "Opening the job ad comparison.",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -560,6 +619,66 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "log.status.renamed": "preimenovan",
     "log.copyBlocked":
       "Kopiranje je blokirano u ovom browseru. Označi komandu i kopiraj je ručno.",
+    "race.run": "Pokreni trku",
+    "race.label": "Dvadeset zahtjeva za jedan termin",
+    "race.replay":
+      "Snimak stvarnog pokretanja testa, {date}, SlotBook @ {hash}",
+    "race.again": "Pokreni ponovo",
+    "race.sameRun": "Svaki put isti snimak.",
+    "race.requests": "{n} zahtjeva",
+    "race.fastest": "najbrži {ms} ms",
+    "race.slowest": "najsporiji {ms} ms",
+    "race.list": "Svih {n} zahtjeva",
+    "race.col.request": "Zahtjev",
+    "race.col.status": "Status",
+    "race.col.time": "Odgovor",
+    "race.explain":
+      "Svaki zahtjev prvo zaključa resurs, pa ostalih {others} čeka na red, vidi da je termin zauzet i dobije 409. Constraint je garancija: i kad bi ta provjera u Javi pogriješila, PostgreSQL ne bi pustio drugu rezervaciju za isto mjesto i vrijeme.",
+    "race.code": "Pogledaj u SlotBook repou",
+    "race.more": "Kako ovo radi",
+    "terminal.help.race": "Pusti snimak: 20 rezervacija za jedan termin",
+    "terminal.race": "Puštam trku.",
+    "match.title": "Da li Emin odgovara tvojoj poziciji?",
+    "match.lead":
+      "Zalijepi oglas i vidi koje zahtjeve moj rad već pokriva, koje samo djelimično, a koje još ne.",
+    "match.label": "Oglas za posao",
+    "match.placeholder": "Zalijepi cijeli oglas, sa zahtjevima.",
+    "match.count": "{count} od {max} znakova",
+    "match.privacy":
+      "Oglas se ne čuva. Čita ga AI model, pa linkovani rad provjeri i sam.",
+    "match.submit": "Uporedi s mojim radom",
+    "match.comparing": "upoređujem",
+    "match.met": "{n} ispunjeno",
+    "match.partly": "{n} djelimično",
+    "match.notYet": "{n} još ne",
+    "match.status.meets": "Ispunjeno:",
+    "match.status.partly": "Djelimično:",
+    "match.status.not_yet": "Još ne:",
+    "match.evidence": "Dokaz:",
+    "match.nice": "prednost",
+    "match.ready": "Poređenje je spremno.",
+    "match.result": "Poređenje za poziciju {role}",
+    "match.email": "Piši mi o ovoj poziciji",
+    "match.emailSubject": "Pozicija: {role}",
+    "match.palette": "Uporedi oglas za posao",
+    "match.error.invalid_request":
+      "Zahtjev nije potpun. Osvježi stranicu i pokušaj ponovo.",
+    "match.error.too_short":
+      "Zalijepi barem {min} znakova oglasa, zajedno sa zahtjevima.",
+    "match.error.too_long":
+      "Oglas ima više od {max} znakova. Zalijepi samo dio s pozicijom i zahtjevima.",
+    "match.error.rate_limited":
+      "S tvoje mreže je u zadnjoj minuti upoređeno više oglasa. Sačekaj minutu pa pokušaj ponovo.",
+    "match.error.turnstile_failed":
+      "Provjera protiv spama nije prošla. Osvježi stranicu i pokušaj ponovo.",
+    "match.error.daily_limit":
+      "Poređenja su za danas pauzirana. Pošalji mi oglas mailom.",
+    "match.error.model_error":
+      "Poređenje nije stiglo u upotrebljivom obliku. Pokušaj ponovo za minut ili mi pošalji oglas mailom.",
+    "match.error.network":
+      "Poređenje nije stiglo. Provjeri vezu i pokušaj ponovo.",
+    "terminal.help.match": "Uporedi oglas za posao s mojim radom",
+    "terminal.match": "Otvaram poređenje s oglasom.",
   },
 };
 

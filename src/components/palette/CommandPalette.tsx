@@ -6,6 +6,8 @@ import {
   OPEN_PALETTE_EVENT,
   OPEN_TERMINAL_EVENT,
   openChat,
+  openMatch,
+  runRace,
 } from "../../lib/events";
 import { setThemePreference } from "../../lib/theme";
 import { showToast } from "../ui/toast";
@@ -45,6 +47,12 @@ async function run(action: PaletteRun, data: PaletteData) {
       return;
     case "chat":
       openChat();
+      return;
+    case "race":
+      runRace(action.href);
+      return;
+    case "match":
+      openMatch(action.href);
       return;
   }
 }

@@ -56,7 +56,7 @@ const fence = (text: string) => text.replaceAll(/<\/?knowledge>/gi, "");
 
 const month = (date: Date) => date.toISOString().slice(0, 7);
 
-function caseStudyBlock(study: CaseStudy, locale: Locale): string {
+export function caseStudyBlock(study: CaseStudy, locale: Locale): string {
   return [
     `### ${study.title}`,
     `Case study page: ${localizePath(locale, study.path)}`,

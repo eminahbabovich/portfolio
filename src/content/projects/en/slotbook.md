@@ -62,6 +62,8 @@ The frontend is React 19 with Vite. Vercel forwards `/api` to the backend on Ren
 
 `BookingIstovremenoApiTest` sends 20 requests for the same slot through a real HTTP server, in four rounds. In each round exactly one gets through and the other 19 get `409`. The first version deadlocked (`40P01`): PostgreSQL writes the row first and then looks for conflicts, so two transactions waited on each other. Booking now locks the resource first. Without the lock the test sometimes passed twice in a row, which is why it runs four rounds.
 
+<!-- race -->
+
 ### Daylight saving time does not move slots
 
 Opening hours are local, in the organisation's zone (`Europe/Sarajevo`), and slots are stored as `TIMESTAMPTZ`. A rule like "Mondays from 08:00" gives an 08:00 slot by the wall clock in both winter (+01:00) and summer (+02:00). On the night the clocks go back, a rule from 00 to 04 has five hourly slots, not four. When I tried taking the zone offset at query time instead of the slot's date, all four DST tests failed.

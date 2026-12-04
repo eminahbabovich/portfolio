@@ -16,6 +16,8 @@ export const git = {
   commitLabel: "commit",
   /** The command the history explorer imitates. */
   logCommand: "git log --graph",
+  /** Heading of the job ad comparison's result. */
+  matchDiff: "git diff job-ad..emin",
   mergeLabel: "Merge:",
   parentLabel: "parent",
 } as const;

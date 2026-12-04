@@ -5,6 +5,9 @@ import { render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ButtonLink from "../../../components/ui/ButtonLink.astro";
 import GitGraph from "../../../components/home/GitGraph.astro";
+import InsertAt from "../../../components/ui/InsertAt.astro";
+import RaceDemo from "../../../components/race/RaceDemo.astro";
+import { raceProject } from "../../../data/race";
 import { defaultLocale, locales, t } from "../../../i18n/ui";
 import {
   formatDateRange,
@@ -207,7 +210,14 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
           </section>
 
           <div class="prose mt-4">
-            <Content />
+            <InsertAt marker="race">
+              <Content />
+              {slug === raceProject && (
+                <div slot="insert" class="race-block">
+                  <RaceDemo locale={locale} variant="full" />
+                </div>
+              )}
+            </InsertAt>
           </div>
         </div>
       </div>
@@ -217,8 +227,10 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
 
 <script>
   import { initGitGraph } from "../../../components/home/git-graph";
+  import { initRace } from "../../../components/race/race";
 
   initGitGraph();
+  initRace();
 </script>
 
 <style>
@@ -229,6 +241,11 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
   /* The one place the branch colour touches the content: a line on the screenshot. */
   .shot {
     border-top: 2px solid var(--branch);
+  }
+
+  /* Scroll target for #race leaves room for the sticky header. */
+  .race-block {
+    scroll-margin-top: 6rem;
   }
 
   .case-log-link {

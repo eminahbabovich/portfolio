@@ -17,3 +17,28 @@ export function openChat(question?: string): void {
     new CustomEvent<OpenChatDetail>(OPEN_CHAT_EVENT, { detail: { question } }),
   );
 }
+
+/**
+ * Ask the current page for a feature it may have. A page that has it cancels the event
+ * and handles it; anywhere else the caller goes to `fallbackHref`, where it is.
+ */
+export function requestOnPage(eventName: string, fallbackHref: string): void {
+  const handled = !document.dispatchEvent(
+    new Event(eventName, { cancelable: true }),
+  );
+  if (!handled) window.location.assign(fallbackHref);
+}
+
+/** The race demo: on the home page and the SlotBook case study. */
+export const RUN_RACE_EVENT = "race:run";
+
+export function runRace(fallbackHref: string): void {
+  requestOnPage(RUN_RACE_EVENT, fallbackHref);
+}
+
+/** The job ad comparison on the home page. */
+export const OPEN_MATCH_EVENT = "match:open";
+
+export function openMatch(fallbackHref: string): void {
+  requestOnPage(OPEN_MATCH_EVENT, fallbackHref);
+}

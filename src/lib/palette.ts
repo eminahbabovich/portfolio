@@ -1,6 +1,7 @@
 import { cv } from "../data/cv";
 import { links } from "../data/links";
 import { profile } from "../data/profile";
+import { raceProject } from "../data/race";
 import { logRepos } from "../data/repos";
 import { locales, t, type Locale, type UiKey } from "../i18n/ui";
 import { localizePath, switchLocalePath } from "../i18n/utils";
@@ -14,6 +15,10 @@ export type PaletteRun =
   | { type: "copy-email"; email: string }
   | { type: "theme"; preference: ThemePreference }
   | { type: "terminal" }
+  /** Plays the race demo here if the page has it, otherwise opens it in the case study. */
+  | { type: "race"; href: string }
+  /** Opens the job ad comparison: here on the home page, otherwise on it. */
+  | { type: "match"; href: string }
   | { type: "chat" };
 
 export interface PaletteItem {
@@ -164,6 +169,14 @@ export function buildPaletteData({
             email: profile.email,
           }),
           item("ask", "action.askAboutMe", { type: "chat" }),
+          item("match", "match.palette", {
+            type: "match",
+            href: `${localizePath(locale, "/")}#match`,
+          }),
+          item("race", "race.run", {
+            type: "race",
+            href: `${localizePath(locale, `/projects/${raceProject}`)}#race`,
+          }),
           item("terminal", "palette.terminal", { type: "terminal" }),
           ...languageItems,
           item(

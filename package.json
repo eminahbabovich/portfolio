@@ -20,6 +20,7 @@
     "og": "playwright test --project=og",
     "font": "python scripts/subset-font.py",
     "eval:chat": "node scripts/eval-chat.mjs",
+    "eval:match": "node scripts/eval-match.mjs",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "postinstall": "node scripts/workers-ci-build.mjs"
