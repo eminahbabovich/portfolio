@@ -465,6 +465,38 @@ Stranica bilješke mora biti ugodna za čitanje: dužina reda, veličina teksta,
 
 Pregled je strog: performanse, pristupačnost, tekstovi na oba jezika, rubni slučajevi (prazni podaci, greške API-ja, spor internet). Problemi idu na listu po prioritetu i rješavaju se redom.
 
+### Faza 9: "Twenty clicks, one booking" (race demo)
+Interaktivni demo najtežeg dijela SlotBooka: 20 zahtjeva u istom trenutku traži isti termin, baza pusti jedan, ostali dobiju `409 Conflict`. Ide u case study SlotBooka (puna verzija, ispod problema dvostrukih rezervacija), u SlotBook granu na početnoj (`▶ Run the race`, kompaktno, otvara se ispod reda, nije modal), u paletu ("Run the race") i u terminal (`race`).
+
+Podaci su replay stvarnog Testcontainers testa iz SlotBook repoa: test zapiše JSON (za svaki zahtjev redni broj, HTTP status i ms od starta), a JSON ide u `src/data/race-run.json` sa datumom i hashom SlotBook commita. Test proširujem tek kad to odobrim, a pokrećem ga ja. Live mod preko `/api/race` dolazi tek kad SlotBook backend dobije demo endpoint. UI uvijek kaže šta prikazuje: replay (datum, hash) ili live.
+
+Island `client:visible` ispod 15 KB gzip, SVG + CSS/JS bez biblioteka, reduced motion odmah pokaže kraj, rezultat postoji i kao HTML lista u `<details>`, radi na 375px.
+
+- [ ] Demo radi na case study stranici i na početnoj, na oba jezika, u obje teme
+- [ ] Sve brojke dolaze iz `race-run.json` (ili live API-ja), nijedna nije izmišljena
+- [ ] Isječak koda je stvaran i link vodi na tačnu liniju u SlotBook repou
+- [ ] Paleta i terminal (`race`) pokreću demo
+- [ ] Testovi: Vitest za parsiranje i skaliranje JSON-a, Playwright da se demo prikaže i da reduced motion pokaže konačno stanje
+- **Gotovo kad:** demo pušta stvarni test run na obje stranice, oba jezika i obje teme, svaka brojka ima izvor, a testovi i screenshotovi su prošli.
+
+### Faza 10: "Paste a job ad" (iskreno poređenje s oglasom)
+Regruter zalijepi oglas, AI izdvoji zahtjeve i za svaki kaže ispunjavam li ga, s dokazom sa sajta. Rezultat je `git diff job-ad..emin`: `+` ispunjava, `~` djelimično, `-` još ne. Bez procenta "match score". Sekcija na početnoj između Stack i History (commit `match` na grafu), plus paleta ("Compare a job ad") i terminal (`match`).
+
+`POST /api/match` (Zod, 200 do 6.000 znakova), Turnstile, `MATCH_LIMITER` 3 / 60 s i isti dnevni AI budžet kao chat. Dokazi dolaze samo s whitelist liste `src/lib/match/evidence.ts`, a server sam briše nepoznate dokaze i spušta `meets` bez dokaza na `partly` ili `not_yet`. Oglas se ne čuva i ne loguje. Počinje tek kad je Faza 9 mergana.
+
+- [ ] Sekcija radi na oba jezika i u obje teme, i na 375px
+- [ ] Nijedan `+` bez važećeg dokaza (provjereno testom na serverskom pravilu)
+- [ ] Svih 6 eval oglasa daje smislen i pošten rezultat, injection oglas ne prolazi
+- [ ] Rate limit, Turnstile i dnevni budžet rade, s jasnim porukama
+- [ ] Paleta i terminal (`match`) otvaraju sekciju
+- [ ] Testovi: Vitest za Zod shemu, filtriranje dokaza i downgrade pravilo; Playwright za UI s mockanim API-jem
+- **Gotovo kad:** svaki `+` ima dokaz koji server provjeri, eval rezultate (`evals/match-*.md`) sam pročitam, a testovi i screenshotovi su prošli.
+
+**Za faze 9 i 10 treba od mene:**
+- [ ] Odobrenje za JSON izlaz u SlotBook concurrency testu, i da test pokrenem kod sebe
+- [ ] Odluka o live modu za race demo (treba demo endpoint u SlotBook backendu i hosting koji ne "spava")
+- [ ] Pregled `evals/match-*.md` i ostalih `evals/` rezultata prije merga
+
 ---
 
 ## 9. Sadržaj koji moram skupiti
