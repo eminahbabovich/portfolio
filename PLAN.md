@@ -484,12 +484,12 @@ Regruter zalijepi oglas, AI izdvoji zahtjeve i za svaki kaže ispunjavam li ga, 
 
 `POST /api/match` (Zod, 200 do 6.000 znakova), Turnstile, `MATCH_LIMITER` 3 / 60 s i isti dnevni AI budžet kao chat. Dokazi dolaze samo s whitelist liste `src/lib/match/evidence.ts`, a server sam briše nepoznate dokaze i spušta `meets` bez dokaza na `partly` ili `not_yet`. Oglas se ne čuva i ne loguje. Počinje tek kad je Faza 9 mergana.
 
-- [ ] Sekcija radi na oba jezika i u obje teme, i na 375px
-- [ ] Nijedan `+` bez važećeg dokaza (provjereno testom na serverskom pravilu)
-- [ ] Svih 6 eval oglasa daje smislen i pošten rezultat, injection oglas ne prolazi
-- [ ] Rate limit, Turnstile i dnevni budžet rade, s jasnim porukama
-- [ ] Paleta i terminal (`match`) otvaraju sekciju
-- [ ] Testovi: Vitest za Zod shemu, filtriranje dokaza i downgrade pravilo; Playwright za UI s mockanim API-jem
+- [x] Sekcija radi na oba jezika i u obje teme, i na 375px
+- [x] Nijedan `+` bez važećeg dokaza (provjereno testom na serverskom pravilu)
+- [x] Svih 6 eval oglasa daje smislen i pošten rezultat, injection oglas ne prolazi
+- [x] Rate limit, Turnstile i dnevni budžet rade, s jasnim porukama
+- [x] Paleta i terminal (`match`) otvaraju sekciju
+- [x] Testovi: Vitest za Zod shemu, filtriranje dokaza i downgrade pravilo; Playwright za UI s mockanim API-jem
 - **Gotovo kad:** svaki `+` ima dokaz koji server provjeri, eval rezultate (`evals/match-*.md`) sam pročitam, a testovi i screenshotovi su prošli.
 
 **Za faze 9 i 10 treba od mene:**
