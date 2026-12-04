@@ -108,7 +108,7 @@ export async function handleMatch(
   const { system, evidence } = await deps.context(locale);
   const messages: ModelMessage[] = [
     { role: "system", content: system },
-    { role: "user", content: buildMatchUserMessage(jobText) },
+    { role: "user", content: buildMatchUserMessage(jobText, locale) },
   ];
 
   let spent = 0;

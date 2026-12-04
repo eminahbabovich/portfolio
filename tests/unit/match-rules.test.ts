@@ -9,6 +9,7 @@ import {
   enforceRules,
   MAX_NOTE_CHARS,
   MAX_REQUIREMENTS,
+  twoSentences,
 } from "../../src/lib/match/rules";
 import {
   matchRequestSchema,
@@ -37,7 +38,7 @@ const input: EvidenceInput = {
       ...slotbook,
       commits: [
         {
-          ...slotbook.commits[0]!,
+          hash: "b29346f60531907c82165e33b4cb7a3b130c5f15",
           message: "Dvadeset rezervacija, jedan pobjednik",
           section: "dvadeset-klikova",
         },
@@ -256,6 +257,31 @@ describe("enforceRules", () => {
       "en",
     );
     expect(result.counts).toEqual({ met: 1, partly: 1, notYet: 1 });
+  });
+});
+
+describe("summary and notes", () => {
+  it("does not end a sentence inside Next.js", () => {
+    expect(
+      twoSentences(
+        "He covers React and TypeScript. He has not used Next.js or Remix yet. Third.",
+      ),
+    ).toBe(
+      "He covers React and TypeScript. He has not used Next.js or Remix yet.",
+    );
+  });
+
+  it("starts notes and the summary with a capital", () => {
+    const result = enforceRules(
+      {
+        ...output([requirement({ note: "koristi Docker." })]),
+        summary: "emin je student.",
+      },
+      evidence,
+      "bs",
+    );
+    expect(result.requirements[0]?.note).toBe("Koristi Docker.");
+    expect(result.summary).toBe("Emin je student.");
   });
 });
 

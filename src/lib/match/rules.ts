@@ -33,14 +33,21 @@ export function clip(text: string, max: number): string {
   return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:.-]+$/, "")}…`;
 }
 
-/** At most two sentences, and never longer than the limit. */
-function twoSentences(text: string): string {
-  const sentences = text
-    .replace(/\s+/g, " ")
-    .trim()
-    .match(/[^.!?]+[.!?]+/g);
-  const kept = sentences ? sentences.slice(0, 2).join("").trim() : text;
-  return clip(kept, MAX_SUMMARY_CHARS);
+/** First letter upper case: the model sometimes starts a note mid-sentence. */
+function sentenceCase(text: string): string {
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+/**
+ * At most two sentences, and never longer than the limit. A sentence ends at . ! or ?
+ * followed by a space and a capital, so "Next.js" or "Node.js" does not end one.
+ */
+export function twoSentences(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  const ends = [...clean.matchAll(/[.!?](?=\s+\p{Lu})/gu)];
+  const second = ends[1];
+  const kept = second ? clean.slice(0, (second.index ?? 0) + 1) : clean;
+  return clip(sentenceCase(kept), MAX_SUMMARY_CHARS);
 }
 
 export interface MatchedEvidence {
@@ -81,7 +88,7 @@ export function enforceRules(
     const ids = [...new Set(requirement.evidence.map((id) => id.trim()))]
       .filter((id) => byId.has(id))
       .slice(0, MAX_EVIDENCE);
-    const note = clip(requirement.note, MAX_NOTE_CHARS);
+    const note = sentenceCase(clip(requirement.note, MAX_NOTE_CHARS));
     let status = requirement.status;
     if (status === "meets" && ids.length === 0) {
       status = note ? "partly" : "not_yet";
