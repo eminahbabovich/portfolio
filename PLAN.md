@@ -472,11 +472,11 @@ Podaci su replay stvarnog Testcontainers testa iz SlotBook repoa: test zapiše J
 
 Island `client:visible` ispod 15 KB gzip, SVG + CSS/JS bez biblioteka, reduced motion odmah pokaže kraj, rezultat postoji i kao HTML lista u `<details>`, radi na 375px.
 
-- [ ] Demo radi na case study stranici i na početnoj, na oba jezika, u obje teme
-- [ ] Sve brojke dolaze iz `race-run.json` (ili live API-ja), nijedna nije izmišljena
-- [ ] Isječak koda je stvaran i link vodi na tačnu liniju u SlotBook repou
-- [ ] Paleta i terminal (`race`) pokreću demo
-- [ ] Testovi: Vitest za parsiranje i skaliranje JSON-a, Playwright da se demo prikaže i da reduced motion pokaže konačno stanje
+- [x] Demo radi na case study stranici i na početnoj, na oba jezika, u obje teme
+- [x] Sve brojke dolaze iz `race-run.json` (ili live API-ja), nijedna nije izmišljena
+- [x] Isječak koda je stvaran i link vodi na tačnu liniju u SlotBook repou
+- [x] Paleta i terminal (`race`) pokreću demo
+- [x] Testovi: Vitest za parsiranje i skaliranje JSON-a, Playwright da se demo prikaže i da reduced motion pokaže konačno stanje
 - **Gotovo kad:** demo pušta stvarni test run na obje stranice, oba jezika i obje teme, svaka brojka ima izvor, a testovi i screenshotovi su prošli.
 
 ### Faza 10: "Paste a job ad" (iskreno poređenje s oglasom)
