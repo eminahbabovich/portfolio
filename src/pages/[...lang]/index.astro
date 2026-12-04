@@ -8,6 +8,8 @@ import LatelySection from "../../components/home/LatelySection.astro";
 import AskSection from "../../components/home/AskSection.astro";
 import ContactSection from "../../components/home/ContactSection.astro";
 import GitGraph from "../../components/home/GitGraph.astro";
+import RaceBranchRow from "../../components/race/RaceBranchRow.astro";
+import { raceProject } from "../../data/race";
 import { localeStaticPaths, type LocaleProps } from "../../i18n/utils";
 import { getProjects } from "../../lib/projects";
 import { cv } from "../../data/cv";
@@ -39,7 +41,9 @@ const projects = await getProjects(locale);
             locale={locale}
             project={project}
             side={index % 2 === 0 ? "right" : "left"}
-          />
+          >
+            {project.slug === raceProject && <RaceBranchRow locale={locale} />}
+          </ProjectBranch>
         ))}
         <StackMatrix locale={locale} />
         <HistorySection locale={locale} />

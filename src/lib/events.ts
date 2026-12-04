@@ -17,3 +17,16 @@ export function openChat(question?: string): void {
     new CustomEvent<OpenChatDetail>(OPEN_CHAT_EVENT, { detail: { question } }),
   );
 }
+
+/**
+ * Ask for the race demo. A page that shows it cancels the event and plays it there;
+ * anywhere else the caller goes to the case study, where it is.
+ */
+export const RUN_RACE_EVENT = "race:run";
+
+export function runRace(fallbackHref: string): void {
+  const handled = !document.dispatchEvent(
+    new Event(RUN_RACE_EVENT, { cancelable: true }),
+  );
+  if (!handled) window.location.assign(fallbackHref);
+}

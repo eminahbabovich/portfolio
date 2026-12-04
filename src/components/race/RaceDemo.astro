@@ -1,0 +1,352 @@
+---
+// The race demo (PLAN.md, phase 9): one recorded round of SlotBook's concurrency test.
+// The SVG is rendered here in its final state, so without JS (or with reduced motion)
+// the result is already on the page; race.ts only replays the lines in their real timing.
+import { t, type Locale } from "../../i18n/ui";
+import { formatDay, localizePath } from "../../i18n/utils";
+import { profile } from "../../data/profile";
+import { raceLabels, raceProject, raceRun, raceSnippet } from "../../data/race";
+import {
+  raceDay,
+  raceGeometry,
+  scaleRace,
+  summarizeRace,
+  type RaceGeometry,
+} from "../../lib/race";
+
+interface Props {
+  locale: Locale;
+  /** "full" on the case study (with the code), "compact" inside the home page branch. */
+  variant: "full" | "compact";
+}
+
+const { locale, variant } = Astro.props;
+const full = variant === "full";
+const summary = summarizeRace(raceRun);
+const fill = (key: Parameters<typeof t>[1], values: Record<string, string>) =>
+  Object.entries(values).reduce(
+    (text, [name, value]) => text.replace(`{${name}}`, value),
+    t(locale, key),
+  );
+const source = fill("race.replay", {
+  date: formatDay(locale, raceDay(raceRun, profile.timeZone)),
+  hash: "{hash}",
+});
+const [sourceBefore, sourceAfter] = source.split("{hash}");
+const shortHash = raceRun.commit.slice(0, 7);
+const commitUrl = `${raceRun.repo}/commit/${raceRun.commit}`;
+const result = [
+  fill("race.requests", { n: String(summary.total) }),
+  `${summary.accepted} × 201`,
+  `${summary.rejected} × 409`,
+  fill("race.fastest", { ms: String(summary.fastest) }),
+  fill("race.slowest", { ms: String(summary.slowest) }),
+];
+const drawings: { orientation: "across" | "down"; geometry: RaceGeometry }[] = [
+  { orientation: "across", geometry: raceGeometry(raceRun, "across") },
+  { orientation: "down", geometry: raceGeometry(raceRun, "down") },
+];
+const timings = JSON.stringify(scaleRace(raceRun));
+const rows = [...raceRun.requests].sort((a, b) => a.n - b.n);
+// Built as one string: whitespace inside <pre> is content, and markup would add some.
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const codeHtml = raceSnippet.code
+  .split("\n")
+  .map(
+    (line, index) =>
+      `<span class="race-code-number" aria-hidden="true">${raceSnippet.firstLine + index}</span>${escapeHtml(line)}`,
+  )
+  .join("\n");
+const fileName = raceSnippet.path.split("/").at(-1);
+const caseStudy = `${localizePath(locale, `/projects/${raceProject}`)}#race`;
+---
+
+<figure
+  class="race"
+  id={full ? "race" : undefined}
+  data-race={variant}
+  data-timings={timings}
+  aria-label={t(locale, "race.label")}
+>
+  <figcaption class="text-13 text-muted">
+    {sourceBefore}
+    <a href={commitUrl} class="race-link font-mono">
+      {shortHash}
+    </a>
+    {sourceAfter}
+  </figcaption>
+
+  <div class="race-stage mt-4">
+    {drawings.map(({ orientation, geometry }) => {
+      const across = orientation === "across";
+      const { node } = geometry;
+      const label = { x: node.x + 14, y: node.y + 4 };
+      const conflict = across
+        ? { x: geometry.wall + 10, y: 12 }
+        : { x: 0, y: geometry.wall + 22 };
+      return (
+        <svg
+          class:list={["race-svg", `race-${orientation}`]}
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          {geometry.lanes.map((lane) => (
+            <path
+              d={lane.d}
+              pathLength="1"
+              class:list={["race-lane", lane.winner && "race-winner"]}
+              data-n={lane.n}
+            />
+          ))}
+          {geometry.lanes
+            .filter((lane) => !lane.winner)
+            .map((lane) => (
+              <path
+                class="race-tick"
+                data-n={lane.n}
+                d={
+                  across
+                    ? `M${lane.end.x} ${lane.end.y - 3} v6`
+                    : `M${lane.end.x - 3} ${lane.end.y} h6`
+                }
+              />
+            ))}
+          <circle class="race-node" cx={node.x} cy={node.y} r="6" />
+          <text class="race-text" x={label.x} y={label.y}>
+            {raceLabels.node}
+          </text>
+          <text
+            class="race-text race-created"
+            x={label.x}
+            y={label.y + 18}
+            data-at="winner"
+          >
+            {raceLabels.created}
+          </text>
+          <text
+            class="race-text race-conflict"
+            x={conflict.x}
+            y={conflict.y}
+            data-at="end"
+          >
+            {raceLabels.conflict}
+          </text>
+        </svg>
+      );
+    })}
+  </div>
+
+  <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-13 text-text">
+    {result.map((part) => (
+      <span class="whitespace-nowrap">{part}</span>
+    ))}
+  </p>
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <button type="button" class="race-again" data-race-again hidden>
+      {t(locale, "race.again")}
+    </button>
+    <span class="text-13 text-muted">{t(locale, "race.sameRun")}</span>
+  </div>
+
+  {full && (
+    <div class="mt-8">
+      <div class="race-code">
+        <p class="race-code-file font-mono text-12 text-muted">{fileName}</p>
+        <pre tabindex="0"><code set:html={codeHtml} /></pre>
+      </div>
+      <p class="mt-4 text-body">
+        {fill("race.explain", { others: String(summary.rejected) })}
+      </p>
+      <p class="mt-3 text-15 font-semibold">
+        <a href={raceSnippet.url} class="race-link">
+          {t(locale, "race.code")}
+        </a>
+      </p>
+    </div>
+  )}
+
+  <details class="race-list mt-6">
+    <summary class="text-15 font-semibold">
+      {fill("race.list", { n: String(summary.total) })}
+    </summary>
+    <table class="mt-3 w-full text-15">
+      <thead>
+        <tr class="text-left text-13 text-muted">
+          <th scope="col">{t(locale, "race.col.request")}</th>
+          <th scope="col">{t(locale, "race.col.status")}</th>
+          <th scope="col" class="text-right">
+            {t(locale, "race.col.time")}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="font-mono text-13 tabular-nums">
+        {rows.map((row) => (
+          <tr>
+            <td>#{row.n}</td>
+            <td class:list={[row.status === 409 && "text-del"]}>
+              {row.status}
+            </td>
+            <td class="text-right">{Math.round(row.ms)} ms</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+
+  {!full && (
+    <p class="mt-4 text-15 font-semibold">
+      <a href={caseStudy} class="race-link">
+        {t(locale, "race.more")}
+      </a>
+    </p>
+  )}
+</figure>
+
+<style>
+  .race-stage {
+    container-type: inline-size;
+  }
+
+  .race-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Lanes left to right where there is room, top to bottom on a phone. */
+  .race-across {
+    display: none;
+  }
+
+  @container (min-width: 32rem) {
+    .race-across {
+      display: block;
+    }
+
+    .race-down {
+      display: none;
+    }
+  }
+
+  .race-down {
+    max-width: 22rem;
+  }
+
+  .race-lane {
+    fill: none;
+    stroke: var(--color-line-strong);
+    stroke-width: 1.25;
+  }
+
+  .race-winner {
+    stroke: var(--branch);
+    stroke-width: 2.5;
+  }
+
+  .race-tick {
+    stroke: var(--color-del);
+    stroke-width: 2;
+  }
+
+  .race-node {
+    fill: var(--color-bg);
+    stroke: var(--color-text);
+    stroke-width: 2;
+  }
+
+  .race-text {
+    fill: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .race-created {
+    fill: var(--color-text);
+  }
+
+  .race-conflict {
+    fill: var(--color-del);
+  }
+
+  .race-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+  }
+
+  .race-link:hover {
+    text-decoration-color: var(--branch);
+  }
+
+  .race-again {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-button);
+    font-size: var(--text-15);
+    font-weight: 600;
+    transition: border-color 200ms ease-out;
+  }
+
+  .race-again:hover {
+    border-color: var(--color-text);
+  }
+
+  .race-code {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
+  }
+
+  .race-code-file {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* The demo sits inside the case study's .prose: drop its inline code and block styles. */
+  .race-code pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-13);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .race-code code {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  .race-code :global(.race-code-number) {
+    display: inline-block;
+    width: 2rem;
+    color: var(--color-muted);
+    user-select: none;
+  }
+
+  .race-list summary {
+    cursor: pointer;
+  }
+
+  .race-list th,
+  .race-list td {
+    padding-block: 0.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .race-list th {
+    font-weight: 400;
+  }
+</style>

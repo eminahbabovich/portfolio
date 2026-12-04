@@ -278,6 +278,24 @@ const en = {
   "log.status.renamed": "renamed",
   "log.copyBlocked":
     "Copying is blocked in this browser. Select the command and copy it by hand.",
+  "race.run": "Run the race",
+  "race.label": "Twenty requests for one slot",
+  "race.replay": "Replay of a real test run, {date}, SlotBook @ {hash}",
+  "race.again": "Run it again",
+  "race.sameRun": "Same recording every time.",
+  "race.requests": "{n} requests",
+  "race.fastest": "fastest {ms} ms",
+  "race.slowest": "slowest {ms} ms",
+  "race.list": "All {n} requests",
+  "race.col.request": "Request",
+  "race.col.status": "Status",
+  "race.col.time": "Response",
+  "race.explain":
+    "Each request locks the resource first, so the other {others} wait their turn, find the slot taken and get 409. The constraint is the guarantee: even if that Java check were wrong, PostgreSQL would refuse a second booking for the same seat and time.",
+  "race.code": "See it in the SlotBook repo",
+  "race.more": "How it works",
+  "terminal.help.race": "Replay twenty bookings for one slot",
+  "terminal.race": "Running the race.",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -560,6 +578,25 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "log.status.renamed": "preimenovan",
     "log.copyBlocked":
       "Kopiranje je blokirano u ovom browseru. Označi komandu i kopiraj je ručno.",
+    "race.run": "Pokreni trku",
+    "race.label": "Dvadeset zahtjeva za jedan termin",
+    "race.replay":
+      "Snimak stvarnog pokretanja testa, {date}, SlotBook @ {hash}",
+    "race.again": "Pokreni ponovo",
+    "race.sameRun": "Svaki put isti snimak.",
+    "race.requests": "{n} zahtjeva",
+    "race.fastest": "najbrži {ms} ms",
+    "race.slowest": "najsporiji {ms} ms",
+    "race.list": "Svih {n} zahtjeva",
+    "race.col.request": "Zahtjev",
+    "race.col.status": "Status",
+    "race.col.time": "Odgovor",
+    "race.explain":
+      "Svaki zahtjev prvo zaključa resurs, pa ostalih {others} čeka na red, vidi da je termin zauzet i dobije 409. Constraint je garancija: i kad bi ta provjera u Javi pogriješila, PostgreSQL ne bi pustio drugu rezervaciju za isto mjesto i vrijeme.",
+    "race.code": "Pogledaj u SlotBook repou",
+    "race.more": "Kako ovo radi",
+    "terminal.help.race": "Pusti snimak: 20 rezervacija za jedan termin",
+    "terminal.race": "Puštam trku.",
   },
 };
 

@@ -57,3 +57,48 @@ for (const target of pages) {
     }
   }
 }
+
+// Close-ups of the race demo: the full one in the case study, the compact one opened
+// under SlotBook on the home page.
+const races = [
+  { name: "race-case", path: "/projects/slotbook/", open: null },
+  { name: "race-home", path: "/bs/", open: "Pokreni trku" },
+] as const;
+
+for (const target of races) {
+  for (const viewport of viewports) {
+    for (const colorScheme of schemes) {
+      test(`${target.name} ${viewport.name} ${colorScheme}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({
+          width: viewport.width,
+          height: viewport.height,
+        });
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await page.route("**/api/github", (route) =>
+          route.fulfill({ json: githubResult }),
+        );
+        await page.goto(target.path);
+        await page.evaluate(() => document.fonts.ready);
+        if (target.open) await page.getByText(target.open).click();
+        // The sticky header would cover the top of an element shot.
+        await page
+          .locator(".site-header")
+          .evaluate((header) =>
+            header.style.setProperty("visibility", "hidden"),
+          );
+        const figure = page.locator("[data-race]");
+        await figure.scrollIntoViewIfNeeded();
+        await figure.locator("details").evaluate((d) => {
+          (d as HTMLDetailsElement).open = true;
+        });
+        // The branch row too, so the close-up shows where the demo opens from.
+        const shot = target.open ? page.locator(".race-row") : figure;
+        await shot.screenshot({
+          path: `shots/${target.name}-${viewport.name}-${colorScheme}.png`,
+        });
+      });
+    }
+  }
+}
