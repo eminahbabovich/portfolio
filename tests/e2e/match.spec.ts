@@ -220,6 +220,16 @@ test("the terminal's match command opens the section here", async ({
   await expect(page.locator("#match")).toBeInViewport();
 });
 
+test("the palette puts the cursor in the ad field on the home page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  await page.getByRole("option", { name: "Compare a job ad" }).click();
+  await expect(field(page)).toBeFocused();
+  await expect(page.locator("#match")).toBeInViewport();
+});
+
 test("the palette leads to the comparison from other pages", async ({
   page,
 }) => {

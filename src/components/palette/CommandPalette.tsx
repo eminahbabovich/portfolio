@@ -52,7 +52,8 @@ async function run(action: PaletteRun, data: PaletteData) {
       runRace(action.href);
       return;
     case "match":
-      openMatch(action.href);
+      // After the palette has given focus back (changeOpen), so the textarea keeps it.
+      setTimeout(() => openMatch(action.href), 0);
       return;
   }
 }
