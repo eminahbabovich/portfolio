@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroHead from "../../components/home/HeroHead.astro";
 import ProjectBranch from "../../components/home/ProjectBranch.astro";
 import StackMatrix from "../../components/home/StackMatrix.astro";
+import MatchSection from "../../components/home/MatchSection.astro";
 import HistorySection from "../../components/home/HistorySection.astro";
 import LatelySection from "../../components/home/LatelySection.astro";
 import AskSection from "../../components/home/AskSection.astro";
@@ -46,6 +47,7 @@ const projects = await getProjects(locale);
           </ProjectBranch>
         ))}
         <StackMatrix locale={locale} />
+        <MatchSection locale={locale} />
         <HistorySection locale={locale} />
         <LatelySection locale={locale} />
         <AskSection locale={locale} />
