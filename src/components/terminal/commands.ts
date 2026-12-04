@@ -20,6 +20,7 @@ export type Effect =
   | { type: "download"; href: string }
   | { type: "theme"; preference: ThemePreference | "toggle" }
   | { type: "chat"; question: string }
+  | { type: "race"; href: string }
   | { type: "clear" }
   | { type: "exit" };
 
@@ -54,6 +55,8 @@ export interface TerminalData {
     links: { label: string; href: string }[];
   };
   stack: string[];
+  /** The race demo: played on this page if it has it, otherwise in the case study. */
+  race: { href: string; message: string };
   /** Published notes, newest first, and the link to the list. */
   notes: {
     list: { title: string; date: string; href: string }[];
@@ -89,6 +92,7 @@ export const commandNames = [
   "contact",
   "stack",
   "notes",
+  "race",
   "lang",
   "theme",
   "ask",
@@ -198,6 +202,11 @@ export function runCommand(input: string, data: TerminalData): CommandResult {
           ]),
           { text: data.notes.all.label, href: data.notes.all.href },
         ],
+      };
+    case "race":
+      return {
+        lines: [{ text: data.race.message }],
+        effect: { type: "race", href: data.race.href },
       };
     case "lang": {
       const target = rest.toLowerCase();

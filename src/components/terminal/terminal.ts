@@ -1,7 +1,7 @@
 // The terminal window, without a framework: loaded on first open (see TerminalTrigger.astro).
 // What each command does lives in commands.ts; this file only draws and wires the result.
 import type { TerminalPayload } from "../../lib/terminal";
-import { openChat } from "../../lib/events";
+import { openChat, runRace } from "../../lib/events";
 import { setThemePreference } from "../../lib/theme";
 import { complete, runCommand, type Effect, type Line } from "./commands";
 
@@ -142,6 +142,10 @@ function build({ data, ui }: TerminalPayload): HTMLDialogElement {
       case "chat":
         root.close();
         openChat(effect.question);
+        return;
+      case "race":
+        root.close();
+        runRace(effect.href);
         return;
       case "clear":
         output.replaceChildren();

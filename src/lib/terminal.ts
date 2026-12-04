@@ -3,6 +3,7 @@ import { about } from "../data/about";
 import { cv } from "../data/cv";
 import { links } from "../data/links";
 import { profile } from "../data/profile";
+import { raceProject } from "../data/race";
 import { stack } from "../data/stack";
 import { locales, t, type Locale } from "../i18n/ui";
 import { localizePath, switchLocalePath } from "../i18n/utils";
@@ -68,6 +69,7 @@ export function buildTerminalData({
         { usage: "contact", description: tl("terminal.help.contact") },
         { usage: "stack", description: tl("terminal.help.stack") },
         { usage: "notes", description: tl("terminal.help.notes") },
+        { usage: "race", description: tl("terminal.help.race") },
         { usage: "lang en|bs", description: tl("terminal.help.lang") },
         {
           usage: "theme [light|dark|system]",
@@ -96,6 +98,10 @@ export function buildTerminalData({
       links: profileLinks.map((href) => ({ label: bare(href), href })),
     },
     stack: [...stack],
+    race: {
+      href: `${localizePath(locale, `/projects/${raceProject}`)}#race`,
+      message: tl("terminal.race"),
+    },
     notes: {
       list: [...notes],
       all: { label: tl("notes.all"), href: localizePath(locale, "/notes") },

@@ -82,6 +82,15 @@ describe("runCommand", () => {
     expect(runCommand("open", en).lines[0]?.text).toMatch(/^Usage: open/);
   });
 
+  it("race plays the demo, or opens it in the case study", () => {
+    const result = runCommand("race", bs);
+    expect(result.lines[0]?.text).toBe("Puštam trku.");
+    expect(result.effect).toEqual({
+      type: "race",
+      href: "/bs/projects/slotbook/#race",
+    });
+  });
+
   it("downloads the CV in the page's language", () => {
     expect(runCommand("cv", bs).effect).toEqual({
       type: "download",

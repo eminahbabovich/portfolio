@@ -28,6 +28,14 @@ describe("buildPaletteData", () => {
     hasNotes: true,
   });
 
+  it("offers the race demo, falling back to the case study", () => {
+    expect(find(en, "race")).toMatchObject({
+      label: "Run the race",
+      keywords: ["Pokreni trku"],
+      run: { type: "race", href: "/projects/slotbook/#race" },
+    });
+  });
+
   it("links pages and projects in the page's language", () => {
     expect(find(en, "about").run).toEqual({
       type: "navigate",
