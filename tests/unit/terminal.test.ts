@@ -91,6 +91,17 @@ describe("runCommand", () => {
     });
   });
 
+  it("match opens the job ad comparison on the home page", () => {
+    expect(runCommand("match", en)).toEqual({
+      lines: [{ text: "Opening the job ad comparison." }],
+      effect: { type: "match", href: "/#match" },
+    });
+    expect(runCommand("match", bs).effect).toEqual({
+      type: "match",
+      href: "/bs/#match",
+    });
+  });
+
   it("downloads the CV in the page's language", () => {
     expect(runCommand("cv", bs).effect).toEqual({
       type: "download",

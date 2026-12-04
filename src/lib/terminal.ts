@@ -70,6 +70,7 @@ export function buildTerminalData({
         { usage: "stack", description: tl("terminal.help.stack") },
         { usage: "notes", description: tl("terminal.help.notes") },
         { usage: "race", description: tl("terminal.help.race") },
+        { usage: "match", description: tl("terminal.help.match") },
         { usage: "lang en|bs", description: tl("terminal.help.lang") },
         {
           usage: "theme [light|dark|system]",
@@ -101,6 +102,10 @@ export function buildTerminalData({
     race: {
       href: `${localizePath(locale, `/projects/${raceProject}`)}#race`,
       message: tl("terminal.race"),
+    },
+    match: {
+      href: `${localizePath(locale, "/")}#match`,
+      message: tl("terminal.match"),
     },
     notes: {
       list: [...notes],

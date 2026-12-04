@@ -36,6 +36,14 @@ describe("buildPaletteData", () => {
     });
   });
 
+  it("offers the job ad comparison", () => {
+    expect(find(en, "match")).toMatchObject({
+      label: "Compare a job ad",
+      keywords: ["Uporedi oglas za posao"],
+      run: { type: "match", href: "/#match" },
+    });
+  });
+
   it("links pages and projects in the page's language", () => {
     expect(find(en, "about").run).toEqual({
       type: "navigate",

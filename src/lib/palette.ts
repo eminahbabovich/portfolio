@@ -17,6 +17,8 @@ export type PaletteRun =
   | { type: "terminal" }
   /** Plays the race demo here if the page has it, otherwise opens it in the case study. */
   | { type: "race"; href: string }
+  /** Opens the job ad comparison: here on the home page, otherwise on it. */
+  | { type: "match"; href: string }
   | { type: "chat" };
 
 export interface PaletteItem {
@@ -167,6 +169,10 @@ export function buildPaletteData({
             email: profile.email,
           }),
           item("ask", "action.askAboutMe", { type: "chat" }),
+          item("match", "match.palette", {
+            type: "match",
+            href: `${localizePath(locale, "/")}#match`,
+          }),
           item("race", "race.run", {
             type: "race",
             href: `${localizePath(locale, `/projects/${raceProject}`)}#race`,
