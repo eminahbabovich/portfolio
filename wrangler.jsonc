@@ -49,6 +49,12 @@
       "namespace_id": "1003",
       "simple": { "limit": 30, "period": 60 },
     },
+    // Job ad comparison: 3 comparisons a minute per IP.
+    {
+      "name": "MATCH_LIMITER",
+      "namespace_id": "1004",
+      "simple": { "limit": 3, "period": 60 },
+    },
   ],
   // Workers AI always runs on Cloudflare, also in local dev (it needs `wrangler login`).
   "ai": {

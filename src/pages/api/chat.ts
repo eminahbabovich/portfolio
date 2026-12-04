@@ -3,6 +3,7 @@ import { env } from "cloudflare:workers";
 import { contact } from "../../data/contact";
 import type { Locale } from "../../i18n/ui";
 import { handleChat } from "../../lib/ai/chat";
+import { aiBudget } from "../../lib/ai/budget";
 import { AI_MODEL, MAX_ANSWER_TOKENS } from "../../lib/ai/config";
 import { loadPromptInput } from "../../lib/ai/knowledge";
 import { buildSystemPrompt } from "../../lib/ai/prompt";
@@ -29,16 +30,11 @@ function systemPrompt(locale: Locale): Promise<string> {
   return prompt;
 }
 
-/** Neurons spent today (UTC, when the free allocation resets). */
-function budgetKey(now: Date): string {
-  return `chat:neurons:${now.toISOString().slice(0, 10)}`;
-}
-
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const ip = clientIp(request, () => clientAddress);
   const turnstileSecret = readSecret("TURNSTILE_SECRET_KEY");
   const now = new Date();
-  const key = budgetKey(now);
+  const budget = aiBudget(now);
 
   const result = await handleChat(await readJsonBody(request, MAX_BODY_CHARS), {
     allow: async () => (await env.CHAT_LIMITER.limit({ key: ip })).success,
@@ -58,14 +54,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         },
         fetch,
       ),
-    spentToday: async () => Number(await env.CACHE.get(key)) || 0,
-    // One KV write per answer, far under the free 1,000 a day at this budget.
-    addSpent: async (neurons) => {
-      const spent = Number(await env.CACHE.get(key)) || 0;
-      await env.CACHE.put(key, String(spent + neurons), {
-        expirationTtl: 2 * 24 * 60 * 60,
-      });
-    },
+    spentToday: budget.spentToday,
+    addSpent: budget.addSpent,
     runModel: async (messages) => {
       const stream: unknown = await env.AI.run(
         AI_MODEL as never,
