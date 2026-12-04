@@ -296,6 +296,45 @@ const en = {
   "race.more": "How it works",
   "terminal.help.race": "Replay twenty bookings for one slot",
   "terminal.race": "Running the race.",
+  "match.title": "Does Emin fit your role?",
+  "match.lead":
+    "Paste a job ad and see which requirements my work already covers, which only partly, and which not yet.",
+  "match.label": "Job ad",
+  "match.placeholder": "Paste the whole ad, with the requirements.",
+  "match.count": "{count} of {max} characters",
+  "match.privacy":
+    "The ad isn't stored. An AI model reads it, so check the linked work yourself.",
+  "match.submit": "Compare with my work",
+  "match.comparing": "comparing",
+  "match.met": "{n} met",
+  "match.partly": "{n} partly",
+  "match.notYet": "{n} not yet",
+  "match.status.meets": "Met:",
+  "match.status.partly": "Partly:",
+  "match.status.not_yet": "Not yet:",
+  "match.evidence": "Proof:",
+  "match.result": "Comparison for {role}",
+  "match.email": "Email me about this role",
+  "match.emailSubject": "About the role: {role}",
+  "match.palette": "Compare a job ad",
+  "match.error.invalid_request":
+    "The request was incomplete. Reload the page and try again.",
+  "match.error.too_short":
+    "Paste at least {min} characters of the ad, including the requirements.",
+  "match.error.too_long":
+    "The ad is over {max} characters. Paste only the part with the role and its requirements.",
+  "match.error.rate_limited":
+    "Several ads were compared from your network in the last minute. Wait a minute and try again.",
+  "match.error.turnstile_failed":
+    "The spam check did not pass. Reload the page and try again.",
+  "match.error.daily_limit":
+    "Comparisons are paused for today. Email me the ad instead.",
+  "match.error.model_error":
+    "The comparison did not come back in a usable form. Try again in a minute, or email me the ad.",
+  "match.error.network":
+    "The comparison did not arrive. Check your connection and try again.",
+  "terminal.help.match": "Compare a job ad with my work",
+  "terminal.match": "Opening the job ad comparison.",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -597,6 +636,45 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "race.more": "Kako ovo radi",
     "terminal.help.race": "Pusti snimak: 20 rezervacija za jedan termin",
     "terminal.race": "Puštam trku.",
+    "match.title": "Da li Emin odgovara tvojoj poziciji?",
+    "match.lead":
+      "Zalijepi oglas i vidi koje zahtjeve moj rad već pokriva, koje samo djelimično, a koje još ne.",
+    "match.label": "Oglas za posao",
+    "match.placeholder": "Zalijepi cijeli oglas, sa zahtjevima.",
+    "match.count": "{count} od {max} znakova",
+    "match.privacy":
+      "Oglas se ne čuva. Čita ga AI model, pa linkovani rad provjeri i sam.",
+    "match.submit": "Uporedi s mojim radom",
+    "match.comparing": "upoređujem",
+    "match.met": "{n} ispunjeno",
+    "match.partly": "{n} djelimično",
+    "match.notYet": "{n} još ne",
+    "match.status.meets": "Ispunjeno:",
+    "match.status.partly": "Djelimično:",
+    "match.status.not_yet": "Još ne:",
+    "match.evidence": "Dokaz:",
+    "match.result": "Poređenje za poziciju {role}",
+    "match.email": "Piši mi o ovoj poziciji",
+    "match.emailSubject": "Pozicija: {role}",
+    "match.palette": "Uporedi oglas za posao",
+    "match.error.invalid_request":
+      "Zahtjev nije potpun. Osvježi stranicu i pokušaj ponovo.",
+    "match.error.too_short":
+      "Zalijepi barem {min} znakova oglasa, zajedno sa zahtjevima.",
+    "match.error.too_long":
+      "Oglas ima više od {max} znakova. Zalijepi samo dio s pozicijom i zahtjevima.",
+    "match.error.rate_limited":
+      "S tvoje mreže je u zadnjoj minuti upoređeno više oglasa. Sačekaj minutu pa pokušaj ponovo.",
+    "match.error.turnstile_failed":
+      "Provjera protiv spama nije prošla. Osvježi stranicu i pokušaj ponovo.",
+    "match.error.daily_limit":
+      "Poređenja su za danas pauzirana. Pošalji mi oglas mailom.",
+    "match.error.model_error":
+      "Poređenje nije stiglo u upotrebljivom obliku. Pokušaj ponovo za minut ili mi pošalji oglas mailom.",
+    "match.error.network":
+      "Poređenje nije stiglo. Provjeri vezu i pokušaj ponovo.",
+    "terminal.help.match": "Uporedi oglas za posao s mojim radom",
+    "terminal.match": "Otvaram poređenje s oglasom.",
   },
 };
 
