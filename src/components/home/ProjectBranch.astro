@@ -1,4 +1,5 @@
 ---
+import WrapTitle from "../ui/WrapTitle.astro";
 import { Image } from "astro:assets";
 import { t, type Locale } from "../../i18n/ui";
 import { localizePath, formatMonthYear } from "../../i18n/utils";
@@ -68,7 +69,7 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
       data-reveal
     >
       <h2 id={titleId} class="text-section">
-        {data.title}
+        <WrapTitle text={data.title} />
       </h2>
       <p class="max-w-text text-body">{data.summary}</p>
       <p class="sr-only">{t(locale, "project.stack")}</p>

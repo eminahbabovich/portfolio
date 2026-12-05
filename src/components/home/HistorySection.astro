@@ -29,19 +29,16 @@ const commits = (count: number) =>
     new Intl.NumberFormat(intlLocale(locale)).format(count),
   );
 
-// Newest first, like git log.
+// Newest first, like git log. This site keeps its own name in the list.
 const rows = [
-  {
-    date: about.siteStarted,
-    title: t(locale, "about.thisSite"),
-    href: null as string | null,
-    meta: null as string | null,
-  },
   ...projects.map((project) => ({
     date: project.data.started,
-    title: project.data.title,
-    href: localizePath(locale, `/projects/${project.slug}`),
-    meta: commits(project.data.commitCount),
+    title:
+      project.data.branch === "portfolio"
+        ? t(locale, "about.thisSite")
+        : project.data.title,
+    href: localizePath(locale, `/projects/${project.slug}`) as string | null,
+    meta: commits(project.data.commitCount) as string | null,
   })),
   {
     // The academic year starts in autumn; the day is not known, so only the year shows.

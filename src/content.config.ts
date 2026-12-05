@@ -64,6 +64,8 @@ const projects = defineCollection({
         .array(z.object({ part: z.string().min(1), runsOn: z.string().min(1) }))
         .min(2),
       order: z.number().int(),
+      /** False keeps the project off the home page's branches (this site is already the page). */
+      home: z.boolean().default(true),
     }),
 });
 

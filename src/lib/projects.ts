@@ -21,6 +21,7 @@ const sharedFields = [
   "live",
   "repo",
   "order",
+  "home",
 ] as const;
 
 function split(entry: ProjectEntry): Project {

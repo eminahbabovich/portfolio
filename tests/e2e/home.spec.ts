@@ -224,7 +224,7 @@ test("history lists the projects and this site, newest first", async ({
   await page.goto("/");
   const history = page.getByRole("region", { name: "History" });
   await expect(history.getByRole("listitem")).toHaveText([
-    /This site/,
+    /This site.*commits/,
     /SlotBook.*235 commits/,
     /RoomSplit.*51 commits/,
     /2024.*Started software engineering at PTF Zenica/,
@@ -233,6 +233,9 @@ test("history lists the projects and this site, newest first", async ({
     "href",
     "/projects/slotbook/",
   );
+  await expect(
+    history.getByRole("link", { name: "This site" }),
+  ).toHaveAttribute("href", "/projects/portfolio/");
 });
 
 test("contact shows the address, the links and the initial commit", async ({

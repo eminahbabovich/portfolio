@@ -12,6 +12,8 @@ export interface LogRepo {
   branch: "slotbook" | "roomsplit" | "portfolio";
   /** True when the project has a case study at /projects/<slug>/. */
   caseStudy: boolean;
+  /** This site's own history is main, drawn neutral, not a branch off it. */
+  thisSite: boolean;
   title: Localized;
   description: Localized;
   /**
@@ -27,6 +29,7 @@ export const logRepos: readonly LogRepo[] = [
     name: "SlotBook",
     branch: "slotbook",
     caseStudy: true,
+    thisSite: false,
     title: {
       en: "SlotBook, commit by commit",
       bs: "SlotBook, commit po commit",
@@ -42,6 +45,7 @@ export const logRepos: readonly LogRepo[] = [
     name: "roomsplit",
     branch: "roomsplit",
     caseStudy: true,
+    thisSite: false,
     title: {
       en: "RoomSplit, commit by commit",
       bs: "RoomSplit, commit po commit",
@@ -56,7 +60,8 @@ export const logRepos: readonly LogRepo[] = [
     slug: "portfolio",
     name: "portfolio",
     branch: "portfolio",
-    caseStudy: false,
+    caseStudy: true,
+    thisSite: true,
     title: {
       en: "This site, commit by commit",
       bs: "Ovaj sajt, commit po commit",
