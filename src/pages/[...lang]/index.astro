@@ -20,7 +20,9 @@ import { t } from "../../i18n/ui";
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
-const projects = await getProjects(locale);
+const projects = (await getProjects(locale)).filter(
+  (project) => project.data.home,
+);
 ---
 
 <BaseLayout

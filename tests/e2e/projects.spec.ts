@@ -13,7 +13,7 @@ test("the home page links each project to its case study", async ({ page }) => {
 test("the projects page lists every project", async ({ page }) => {
   await page.goto("/projects/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
-  for (const name of ["SlotBook", "RoomSplit"]) {
+  for (const name of ["SlotBook", "RoomSplit", "eminahbabovic.com"]) {
     await expect(page.getByRole("region", { name })).toBeVisible();
   }
   // The first screenshot is the largest paint, so it is not lazy.
@@ -46,6 +46,26 @@ for (const [path, heading, nav] of [
     }
   });
 }
+
+test("this site has a case study but no branch on the home page", async ({
+  page,
+}) => {
+  await page.goto("/projects/portfolio/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "eminahbabovic.com",
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "A job ad comparison that cannot overclaim",
+    }),
+  ).toBeVisible();
+  // The visitor is already on the live site, so there is no "Live demo".
+  await expect(page.getByRole("link", { name: "Live demo" })).toHaveCount(0);
+  await page.goto("/");
+  await expect(
+    page.getByRole("region", { name: "eminahbabovic.com" }),
+  ).toHaveCount(0);
+});
 
 test("the Bosnian case study uses Bosnian dates", async ({ page }) => {
   await page.goto("/bs/projects/slotbook/");

@@ -56,10 +56,10 @@ const [leadStart, leadEnd] = t(locale, "log.lead").split("{command}");
       <p
         class:list={[
           "font-mono text-13",
-          repo.caseStudy ? "branch-name" : "text-muted",
+          repo.thisSite ? "text-muted" : "branch-name",
         ]}
       >
-        {repo.caseStudy ? `${git.branchPrefix}${repo.slug}` : git.main}
+        {repo.thisSite ? git.main : `${git.branchPrefix}${repo.slug}`}
       </p>
       <h1 class="mt-3 text-section">{repo.title[locale]}</h1>
       <p class="mt-5 max-w-text text-22 leading-snug text-body">

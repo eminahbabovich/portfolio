@@ -52,7 +52,7 @@ export async function pageCards(locale: Locale): Promise<PageCard[]> {
       description: repo.description[locale],
       kicker: t(locale, "log.history"),
       // This site's own history is main, not a branch off it.
-      ...(repo.caseStudy ? { branch: repo.branch, slug: repo.slug } : {}),
+      ...(repo.thisSite ? {} : { branch: repo.branch, slug: repo.slug }),
     })),
     {
       path: "/about/",

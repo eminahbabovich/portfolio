@@ -1,4 +1,6 @@
 ---
+import WrapTitle from "../ui/WrapTitle.astro";
+import { isThisSite } from "../../lib/wrap";
 import { Image } from "astro:assets";
 import { t, type Locale } from "../../i18n/ui";
 import { localizePath, formatMonthYear } from "../../i18n/utils";
@@ -38,6 +40,7 @@ const commits = data.commits.map((commit) => ({
     .replace("{removed}", String(commit.removed)),
 }));
 const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
+const thisSite = isThisSite(data.live, Astro.site);
 ---
 
 <section
@@ -68,7 +71,7 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
       data-reveal
     >
       <h2 id={titleId} class="text-section">
-        {data.title}
+        <WrapTitle text={data.title} />
       </h2>
       <p class="max-w-text text-body">{data.summary}</p>
       <p class="sr-only">{t(locale, "project.stack")}</p>
@@ -86,9 +89,11 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
             {t(locale, "log.history")}
           </a>
         )}
-        <a href={data.live} class="branch-link">
-          {t(locale, "project.live")}
-        </a>
+        {!thisSite && (
+          <a href={data.live} class="branch-link">
+            {t(locale, "project.live")}
+          </a>
+        )}
         <a href={data.repo} class="branch-link">
           {t(locale, "project.code")}
         </a>
@@ -162,7 +167,9 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
       <span data-commit-anchor class="font-mono text-13 text-muted">
         {git.mergeType}
       </span>
-      <span class="text-text">{shipped}</span>
+      <span class="text-text">
+        <WrapTitle text={shipped} />
+      </span>
       <time
         class="font-mono text-13 whitespace-nowrap text-muted"
         datetime={data.finished.toISOString().slice(0, 10)}

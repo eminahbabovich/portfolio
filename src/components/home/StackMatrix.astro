@@ -10,9 +10,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const projects = await getProjects(locale);
+// The site's own column says "This site" rather than its domain.
 const title = (column: StackColumn) =>
-  projects.find((project) => project.data.branch === column)?.data.title ??
-  t(locale, "about.thisSite");
+  column === "portfolio"
+    ? t(locale, "about.thisSite")
+    : (projects.find((project) => project.data.branch === column)?.data.title ??
+      column);
 const columns = stackColumns.map((column) => ({
   column,
   title: title(column),

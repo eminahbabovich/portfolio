@@ -31,8 +31,15 @@ const slotbook = {
     },
   ],
 };
+const portfolio = {
+  slug: "portfolio",
+  title: "eminahbabovic.com",
+  branch: "portfolio",
+  stack: ["Astro", "TypeScript"],
+  commits: [],
+};
 const input: EvidenceInput = {
-  en: [slotbook],
+  en: [slotbook, portfolio],
   bs: [
     {
       ...slotbook,
@@ -44,6 +51,7 @@ const input: EvidenceInput = {
         },
       ],
     },
+    portfolio,
   ],
 };
 const evidence = buildEvidence(input);
@@ -97,6 +105,17 @@ describe("buildEvidence", () => {
       bs: "/bs/projects/slotbook/#dvadeset-klikova",
     });
     expect(commit?.label.bs).toBe("Dvadeset rezervacija, jedan pobjednik");
+  });
+
+  it("points this site at its case study, with the stack matrix's skills", () => {
+    const site = evidence.find((item) => item.id === "portfolio");
+    expect(site?.href).toEqual({
+      en: "/projects/portfolio/",
+      bs: "/bs/projects/portfolio/",
+    });
+    expect(site?.skills).toEqual(
+      expect.arrayContaining(["TypeScript", "Tailwind CSS", "Astro"]),
+    );
   });
 
   it("takes project skills from the stack and the stack matrix", () => {

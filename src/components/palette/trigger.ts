@@ -11,7 +11,11 @@ export function initPaletteTrigger(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     "[data-palette-open]",
   )) {
-    button.addEventListener("click", open);
+    button.addEventListener("click", () => {
+      // Safari does not focus a clicked button; the palette returns focus to it on close.
+      button.focus({ preventScroll: true });
+      open();
+    });
     // Start loading when a click looks likely, so the palette opens without a wait.
     button.addEventListener("pointerenter", load, { once: true });
     button.addEventListener("focus", load, { once: true });

@@ -50,7 +50,7 @@ const text = {
   areas: repo.areas,
   github: githubUrl,
   // A project's own history is drawn in its colour; this site's main line stays neutral.
-  mainBranch: repo.caseStudy,
+  mainBranch: !repo.thisSite,
   mergeLabel: git.mergeLabel,
   parentLabel: git.parentLabel,
   commitLabel: git.commitLabel,

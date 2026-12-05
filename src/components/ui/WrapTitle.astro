@@ -1,0 +1,10 @@
+---
+import { wrapAtDots } from "../../lib/wrap";
+
+/** A title that may break before each dot (see wrapAtDots). */
+interface Props {
+  text: string;
+}
+---
+
+<Fragment set:html={wrapAtDots(Astro.props.text)} />

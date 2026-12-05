@@ -29,7 +29,3 @@ playwright-report/
 .idea/
 .DS_Store
 Thumbs.db
-
-# local tool instructions, stay on this machine
-CLAUDE.md
-.claude/

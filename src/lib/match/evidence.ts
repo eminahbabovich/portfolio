@@ -110,14 +110,6 @@ export function buildEvidence(input: EvidenceInput): Evidence[] {
     }
   }
 
-  evidence.push({
-    id: "portfolio",
-    label: each((locale) => t(locale, "about.thisSite")),
-    href: each((locale) => localizePath(locale, "/about")),
-    branch: "portfolio",
-    skills: matrixSkills("portfolio"),
-  });
-
   const { school, programme, year } = about.education;
   evidence.push({
     id: "edu-ptf",

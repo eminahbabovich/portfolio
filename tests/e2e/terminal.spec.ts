@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { allowClipboard } from "./fixtures/browser";
 
 const terminal = (page: Page) => page.getByRole("dialog", { name: "Terminal" });
 const input = (page: Page) => terminal(page).getByRole("textbox");
@@ -84,8 +85,9 @@ test("theme and lang change the page", async ({ page }) => {
 test("contact copies the email inside the terminal", async ({
   page,
   context,
+  browserName,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await allowClipboard(context, browserName);
   await page.goto("/");
   await page.keyboard.press("Backquote");
   await run(page, "contact");

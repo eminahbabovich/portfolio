@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-05
 ---
 
 <!--
@@ -37,7 +37,7 @@ How well he knows each technology shows in the projects: what he built with it a
 
 ## This website
 
-He built eminahbabovic.com, starting in November 2026: Astro and TypeScript, deployed on Cloudflare Workers, with a command palette, a terminal, live GitHub activity, a contact form and this AI assistant.
+He built eminahbabovic.com, starting in November 2026: Astro, TypeScript and Tailwind CSS, deployed on Cloudflare Workers, with a command palette, a terminal, live GitHub activity, a contact form and this AI assistant.
 
 ## Interests
 

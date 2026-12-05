@@ -4,6 +4,7 @@ const paths = [
   "/",
   "/projects/",
   "/projects/slotbook/",
+  "/projects/portfolio/",
   "/bs/projects/roomsplit/",
   "/about/",
   "/bs/cv/",
