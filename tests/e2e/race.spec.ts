@@ -11,13 +11,22 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-/** Running Web Animations on the demo's lanes, ticks and labels. */
+/**
+ * Running replay animations on the demo's lanes, ticks and labels. CSS transitions and
+ * animations are left out: a click restyles the button, and under reduced motion those
+ * last 0.01 ms but still count as running until the next frame.
+ */
 function animations(figure: Locator) {
   return figure.evaluate(
     (root) =>
       root
         .getAnimations({ subtree: true })
-        .filter((a) => a.playState === "running").length,
+        .filter(
+          (a) =>
+            a.playState === "running" &&
+            !(a instanceof CSSTransition) &&
+            !(a instanceof CSSAnimation),
+        ).length,
   );
 }
 
