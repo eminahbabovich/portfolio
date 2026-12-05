@@ -1,20 +1,10 @@
 ---
-/**
- * A title that may break before each dot, so a domain like "eminahbabovic.com" wraps on a
- * phone instead of pushing the page sideways. Built as one string so no stray space
- * ends up around the <wbr>.
- */
+import { wrapAtDots } from "../../lib/wrap";
+
+/** A title that may break before each dot (see wrapAtDots). */
 interface Props {
   text: string;
 }
-
-const escape = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-const html = escape(Astro.props.text).split(".").join("<wbr>.");
 ---
 
-<Fragment set:html={html} />
+<Fragment set:html={wrapAtDots(Astro.props.text)} />

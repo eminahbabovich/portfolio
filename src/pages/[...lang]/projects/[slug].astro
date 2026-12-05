@@ -7,6 +7,7 @@ import ButtonLink from "../../../components/ui/ButtonLink.astro";
 import GitGraph from "../../../components/home/GitGraph.astro";
 import InsertAt from "../../../components/ui/InsertAt.astro";
 import WrapTitle from "../../../components/ui/WrapTitle.astro";
+import { isThisSite } from "../../../lib/wrap";
 import RaceDemo from "../../../components/race/RaceDemo.astro";
 import { raceProject } from "../../../data/race";
 import { defaultLocale, locales, t } from "../../../i18n/ui";
@@ -39,6 +40,8 @@ const { project } = Astro.props;
 const { locale, data, slug } = project;
 const { Content, headings } = await render(project.entry);
 const period = formatDateRange(locale, data.started, data.finished);
+// This site's case study has no "Live demo": the visitor is already on it.
+const thisSite = isThisSite(data.live, Astro.site);
 const number = new Intl.NumberFormat(intlLocale(locale));
 
 // Each milestone links to the heading that explains it. A wrong slug fails the build
@@ -94,9 +97,13 @@ const shipped = t(locale, "branch.shipped").replace("{title}", data.title);
           {data.lead}
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={data.live}>{t(locale, "project.live")}</ButtonLink>
+          {!thisSite && (
+            <ButtonLink href={data.live}>
+              {t(locale, "project.live")}
+            </ButtonLink>
+          )}
           {log && (
-            <ButtonLink href={log} variant="secondary">
+            <ButtonLink href={log} variant={thisSite ? "primary" : "secondary"}>
               {t(locale, "log.history")}
             </ButtonLink>
           )}

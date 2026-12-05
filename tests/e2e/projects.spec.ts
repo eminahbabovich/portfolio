@@ -59,6 +59,8 @@ test("this site has a case study but no branch on the home page", async ({
       name: "A job ad comparison that cannot overclaim",
     }),
   ).toBeVisible();
+  // The visitor is already on the live site, so there is no "Live demo".
+  await expect(page.getByRole("link", { name: "Live demo" })).toHaveCount(0);
   await page.goto("/");
   await expect(
     page.getByRole("region", { name: "eminahbabovic.com" }),
