@@ -31,6 +31,7 @@ export const stackMatrix: { name: string; usedIn: readonly StackColumn[] }[] = [
   { name: "Vitest", usedIn: ["slotbook", "portfolio"] },
   { name: "Playwright", usedIn: ["slotbook", "portfolio"] },
   { name: "Astro", usedIn: ["portfolio"] },
+  { name: "Tailwind CSS", usedIn: ["portfolio"] },
   { name: "Cloudflare Workers", usedIn: ["portfolio"] },
   { name: "Python", usedIn: ["portfolio"] },
   { name: "Git", usedIn: ["slotbook", "roomsplit", "portfolio"] },
