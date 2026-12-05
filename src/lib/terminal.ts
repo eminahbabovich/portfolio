@@ -92,7 +92,7 @@ export function buildTerminalData({
         projects[0]?.slug ?? "",
       ),
     },
-    cv: { href: cv.files[locale], message: tl("terminal.cvDownloading") },
+    cv: { href: cv.file, message: tl("terminal.cvDownloading") },
     contact: {
       email: profile.email,
       copyLabel: tl("action.copyEmail"),

@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ButtonLink from "../../components/ui/ButtonLink.astro";
 import CvDocument from "../../components/cv/CvDocument.astro";
-import { t, type Locale } from "../../i18n/ui";
+import { t } from "../../i18n/ui";
 import {
   formatMonthYear,
   localeStaticPaths,
@@ -13,7 +13,6 @@ import { cv } from "../../data/cv";
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as LocaleProps;
-const otherLocale: Locale = locale === "en" ? "bs" : "en";
 ---
 
 <BaseLayout
@@ -23,12 +22,7 @@ const otherLocale: Locale = locale === "en" ? "bs" : "en";
 >
   <main id="main" class="mx-auto max-w-[56rem] px-4 py-8 md:px-6 lg:py-12">
     <div class="cv-actions flex flex-wrap items-center gap-3">
-      <ButtonLink href={cv.files[locale]}>
-        {t(locale, "cv.download")}
-      </ButtonLink>
-      <ButtonLink href={cv.files[otherLocale]} variant="secondary">
-        {t(locale, "cv.otherLanguage")}
-      </ButtonLink>
+      <ButtonLink href={cv.file}>{t(locale, "cv.download")}</ButtonLink>
       <p class="text-15 text-muted sm:ml-auto">
         {`${t(locale, "cv.updated")} ${formatMonthYear(locale, cv.updated)}`}
       </p>
@@ -40,7 +34,7 @@ const otherLocale: Locale = locale === "en" ? "bs" : "en";
 </BaseLayout>
 
 <style is:global>
-  /* The PDF is printed from this page: A4, light colours, nothing but the document. */
+  /* Printing this page gives A4 with light colours and nothing but the document. */
   @page {
     size: A4;
     margin: 12mm 15mm;

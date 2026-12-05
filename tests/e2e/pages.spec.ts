@@ -26,8 +26,8 @@ test("the Bosnian about page is in Bosnian", async ({ page }) => {
 });
 
 for (const [path, file] of [
-  ["/cv/", "/cv/emin-ahbabovic-cv-en.pdf"],
-  ["/bs/cv/", "/cv/emin-ahbabovic-cv-bs.pdf"],
+  ["/cv/", "/cv/emin-ahbabovic-cv.pdf"],
+  ["/bs/cv/", "/cv/emin-ahbabovic-cv.pdf"],
 ] as const) {
   test(`${path} shows the CV and its PDF downloads`, async ({
     page,

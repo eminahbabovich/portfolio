@@ -1,114 +1,192 @@
-import type { Locale } from "../i18n/ui";
 import type { Localized } from "./types";
+
+export interface CvEntry {
+  /** A product name stays as it is; a description is translated. */
+  title: string | Localized;
+  /** What it is, after the title: "appointment booking platform". */
+  kind?: Localized;
+  /** A link shown after the title, without https://. */
+  link?: string;
+  period: Localized;
+  /** A second line under the title: team, school, place. */
+  context?: Localized;
+  bullets: readonly Localized[];
+  stack?: readonly string[];
+}
 
 export interface SkillGroup {
   name: Localized;
-  items: readonly string[];
+  /** Names of tools stay as they are; general terms are translated. */
+  items: readonly (string | Localized)[];
 }
 
 /**
- * The CV is rendered as a page (/cv/) and printed to PDF from that page with
- * `npm run cv:pdf`, so the website and the PDF never drift apart.
+ * The CV page (/cv/) shows the same content as the PDF Emin made himself,
+ * public/cv/emin-ahbabovic-cv.pdf. The PDF is English only and is offered in both
+ * languages; when it changes, update this file and `updated` to match.
  */
 export const cv = {
-  /** Change this whenever the CV content changes, then run `npm run cv:pdf`. */
   updated: new Date("2026-12-05"),
-  files: {
-    en: "/cv/emin-ahbabovic-cv-en.pdf",
-    bs: "/cv/emin-ahbabovic-cv-bs.pdf",
-  } satisfies Record<Locale, string>,
+  file: "/cv/emin-ahbabovic-cv.pdf",
   headline: {
-    en: "Software engineering student · full-stack with Spring Boot and React",
-    bs: "Student softverskog inženjerstva · full-stack sa Spring Bootom i Reactom",
+    en: "Software Engineering Student · Java, Spring Boot & React",
+    bs: "Student softverskog inženjerstva · Java, Spring Boot i React",
   } satisfies Localized,
   summary: {
-    en: "Third-year student who builds and deploys complete web apps: Java and Spring Boot on the backend, PostgreSQL, React on the frontend. I test the parts that usually break, like concurrent bookings, time zones and money. Looking for an internship or a junior position, remote or on site.",
-    bs: "Student treće godine koji pravi i pušta u rad cijele web aplikacije: Java i Spring Boot na backendu, PostgreSQL, React na frontendu. Testiram dijelove koji obično pucaju, kao istovremene rezervacije, vremenske zone i novac. Tražim praksu ili junior poziciju, remote ili u firmi.",
+    en: "Third-year Software Engineering student (GPA 8.8/10) who builds full-stack web apps with Spring Boot and React. My latest project, SlotBook, went from idea to a working booking platform in about three weeks. Fluent in English after a school year in the U.S. Looking for an internship where I can work on real code with an experienced team.",
+    bs: "Student treće godine softverskog inženjerstva (prosjek 8,8/10) koji pravi full-stack web aplikacije sa Spring Bootom i Reactom. Moj zadnji projekat, SlotBook, je za otprilike tri sedmice od ideje postao platforma za rezervacije koja radi. Engleski tečno govorim nakon školske godine u SAD-u. Tražim praksu gdje mogu raditi na pravom kodu s iskusnim timom.",
   } satisfies Localized,
-  /** Bullet points per project slug; title, dates, stack and links come from the projects collection. */
-  highlights: {
-    slotbook: {
-      en: [
-        "PostgreSQL itself rejects overlapping bookings (EXCLUDE constraint). A test sends 20 simultaneous requests for one slot and exactly one succeeds.",
-        "Opening hours follow each organisation's time zone, so daylight saving time never moves a slot. Tests cover both clock changes.",
-        "Stripe payments with webhooks that are safe to deliver twice, waiting lists, QR check-in, email and push notifications.",
-        "595 backend tests against a real PostgreSQL (Testcontainers), 337 Vitest and 9 Playwright tests, CI with gitleaks.",
+  projects: [
+    {
+      title: "SlotBook",
+      kind: {
+        en: "appointment booking platform",
+        bs: "platforma za rezervaciju termina",
+      },
+      period: { en: "Nov 2026", bs: "nov. 2026." },
+      bullets: [
+        {
+          en: "Full-stack app for booking appointments: Spring Boot REST API with a React frontend",
+          bs: "Full-stack aplikacija za rezervaciju termina: Spring Boot REST API i React frontend",
+        },
+        {
+          en: "Booking logic stops the same time slot from being booked twice, even when many users try to book it at once",
+          bs: "Logika rezervacija ne dozvoljava da se isti termin rezerviše dvaput, ni kad ga mnogo korisnika pokuša rezervisati u istom trenutku",
+        },
+        {
+          en: "AI chat assistant that helps customers find a free slot and book through conversation",
+          bs: "AI chat asistent koji korisnicima pomaže da nađu slobodan termin i rezervišu ga kroz razgovor",
+        },
       ],
-      bs: [
-        "Preklapanje rezervacija odbija sam PostgreSQL (EXCLUDE constraint). Test šalje 20 istovremenih zahtjeva za isti termin i prođe tačno jedan.",
-        "Radno vrijeme prati vremensku zonu organizacije, pa ljetno vrijeme ne pomjera termine. Testovi pokrivaju obje promjene sata.",
-        "Plaćanje preko Stripea s webhookovima koji smiju stići dvaput, lista čekanja, QR potvrda dolaska, mail i push obavijesti.",
-        "595 backend testova na pravom PostgreSQL-u (Testcontainers), 337 Vitest i 9 Playwright testova, CI s gitleaksom.",
+      stack: ["Java", "Spring Boot", "React", "SQL"],
+    },
+    {
+      title: "eSekretar",
+      kind: { en: "student records system", bs: "evidencija studenata" },
+      period: { en: "Nov 2026 – present", bs: "nov. 2026. – danas" },
+      context: {
+        en: "Team project for Student Center Zenica · 3 developers",
+        bs: "Timski projekat za Studentski centar Zenica · 3 developera",
+      },
+      bullets: [
+        {
+          en: "Java desktop application built with a Waterfall process, with tasks planned and tracked in YouTrack",
+          bs: "Java desktop aplikacija rađena po Waterfall procesu, sa zadacima planiranim i praćenim u YouTracku",
+        },
+        {
+          en: "Building the students module: student and international student records, waiting list, transfers and dashboard",
+          bs: "Pravim modul za studente: evidencija domaćih i stranih studenata, lista čekanja, premještaji i dashboard",
+        },
+        {
+          en: "Wrote the business process analysis, user roles, use case diagram and use case descriptions for phase one",
+          bs: "Za prvu fazu sam napisao analizu poslovnih procesa, korisničke uloge, dijagram slučajeva korištenja i njihove opise",
+        },
+      ],
+      stack: ["Java", "Git", "YouTrack", "UML"],
+    },
+    {
+      title: { en: "Portfolio website", bs: "Portfolio sajt" },
+      link: "eminahbabovic.com",
+      period: { en: "2026", bs: "2026." },
+      bullets: [
+        {
+          en: "Personal developer site with my projects, live on my own domain",
+          bs: "Lični developerski sajt s mojim projektima, uživo na mojoj domeni",
+        },
+      ],
+      stack: ["Astro", "React", "TypeScript"],
+    },
+    {
+      title: "RoomSplit",
+      kind: {
+        en: "shared expenses app",
+        bs: "aplikacija za zajedničke troškove",
+      },
+      period: { en: "2026", bs: "2026." },
+      bullets: [
+        {
+          en: "Web app for splitting bills between roommates, live at roomsplit-seven.vercel.app",
+          bs: "Web aplikacija za dijeljenje računa među cimerima, uživo na roomsplit-seven.vercel.app",
+        },
+      ],
+      stack: ["React", "Vercel"],
+    },
+  ] satisfies CvEntry[],
+  education: [
+    {
+      title: {
+        en: "BSc in Software Engineering",
+        bs: "Bachelor softverskog inženjerstva",
+      },
+      period: { en: "2024 – present", bs: "2024. – danas" },
+      context: {
+        en: "Polytechnic Faculty, University of Zenica",
+        bs: "Politehnički fakultet Univerziteta u Zenici",
+      },
+      bullets: [
+        {
+          en: "GPA 8.8 / 10 · Object-Oriented Programming: 10 / 10",
+          bs: "Prosjek 8,8 / 10 · Objektno orijentisano programiranje: 10 / 10",
+        },
+        {
+          en: "Relevant courses: Web Programming, E-Business, System and Network Administration",
+          bs: "Bitni predmeti: Web programiranje, E-poslovanje, Administracija sistema i mreža",
+        },
       ],
     },
-    roomsplit: {
-      en: [
-        "Splits money in whole cents, so the shares always add up to the total. Amounts are never rounded silently.",
-        "Finds the minimum number of settle-up payments with an exact dynamic-programming algorithm, checked against an independent solver on 400 random cases.",
-        "Spring Security with JWT, Flyway migrations, a multi-stage Docker image, deployed on Render, Neon and Vercel.",
-      ],
-      bs: [
-        "Novac dijeli u feninzima, pa je zbir dijelova uvijek jednak ukupnom iznosu. Iznosi se nikad ne zaokružuju tiho.",
-        "Nalazi najmanji broj uplata za poravnanje tačnim algoritmom (dinamičko programiranje), provjerenim protiv nezavisnog rješenja na 400 nasumičnih primjera.",
-        "Spring Security s JWT-om, Flyway migracije, multi-stage Docker slika, deploy na Render, Neon i Vercel.",
-      ],
-    },
-    portfolio: {
-      en: [
-        "Prerendered pages and an API in one Cloudflare Worker, 12 KB of JavaScript on the home page, in English and Bosnian.",
-        "AI assistant and job ad comparison; the server drops any claim without real evidence. 249 unit and 180 e2e tests.",
-      ],
-      bs: [
-        "Unaprijed generisane stranice i API u jednom Cloudflare Workeru, 12 KB JavaScripta na početnoj, na engleskom i bosanskom.",
-        "AI asistent i poređenje s oglasom; server izbaci svaku tvrdnju bez pravog dokaza. 249 unit i 180 e2e testova.",
+    {
+      title: { en: "YES Exchange Program", bs: "YES program razmjene" },
+      period: { en: "2022 – 2023", bs: "2022. – 2023." },
+      context: {
+        en: "U.S. Department of State scholarship · Lee's Summit, Missouri, USA",
+        bs: "Stipendija State Departmenta SAD-a · Lee's Summit, Missouri, SAD",
+      },
+      bullets: [
+        {
+          en: "A school year at a U.S. high school, living with a host family",
+          bs: "Školska godina u američkoj srednjoj školi, uz život kod porodice domaćina",
+        },
       ],
     },
-  } satisfies Record<string, Record<Locale, readonly string[]>>,
+    {
+      title: { en: "High School Diploma", bs: "Srednja škola" },
+      kind: { en: "Gymnasium", bs: "Gimnazija" },
+      period: { en: "2024", bs: "2024." },
+      context: {
+        en: "Visoko, Bosnia and Herzegovina",
+        bs: "Visoko, Bosna i Hercegovina",
+      },
+      bullets: [],
+    },
+  ] satisfies CvEntry[],
   skills: [
     {
-      name: { en: "Backend", bs: "Backend" },
+      name: { en: "Languages", bs: "Jezici" },
       items: [
-        "Java 21",
-        "Spring Boot",
-        "Spring Security (JWT)",
-        "JPA / Hibernate",
-        "Flyway",
-      ],
-    },
-    {
-      name: { en: "Frontend", bs: "Frontend" },
-      items: [
-        "React",
+        "Java",
         "JavaScript",
         "TypeScript",
-        "CSS",
-        "Tailwind CSS",
-        "Astro",
+        "Python",
+        "SQL",
+        "HTML & CSS",
       ],
     },
     {
-      name: { en: "Data", bs: "Baze" },
-      items: ["PostgreSQL", "SQL"],
+      name: { en: "Frameworks", bs: "Frameworci" },
+      items: ["Spring Boot", "React", "Astro"],
     },
     {
-      name: { en: "Testing", bs: "Testiranje" },
-      items: ["JUnit 5", "Testcontainers", "MockMvc", "Vitest", "Playwright"],
+      name: { en: "Tools", bs: "Alati" },
+      items: ["Git", "GitHub", "Vercel", "YouTrack"],
     },
     {
-      name: { en: "Tools and hosting", bs: "Alati i hosting" },
+      name: { en: "Concepts", bs: "Koncepti" },
       items: [
-        "Git",
-        "GitHub Actions",
-        "Docker",
-        "Vercel",
-        "Render",
-        "Neon",
-        "Cloudflare Workers",
+        "REST APIs",
+        "OOP",
+        { en: "Relational databases", bs: "Relacione baze podataka" },
+        { en: "UML & use cases", bs: "UML i slučajevi korištenja" },
       ],
-    },
-    {
-      name: { en: "Also", bs: "Još" },
-      items: ["Python"],
     },
   ] satisfies SkillGroup[],
 } as const;

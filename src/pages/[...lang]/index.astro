@@ -38,7 +38,7 @@ const projects = (await getProjects(locale)).filter(
     <div data-graph class="graph-root relative">
       <GitGraph />
       <div class="flex max-w-content flex-col gap-24 pt-10 pb-16 md:gap-40 md:pt-16 md:pb-24">
-        <HeroHead locale={locale} cvHref={cv.files[locale]} />
+        <HeroHead locale={locale} cvHref={cv.file} />
         {projects.map((project, index) => (
           <ProjectBranch
             locale={locale}
