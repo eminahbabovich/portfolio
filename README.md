@@ -8,7 +8,9 @@ Uživo: [eminahbabovic.com](https://eminahbabovic.com) (engleski) i [eminahbabov
 
 ## Šta ima
 
-- Case study za SlotBook i RoomSplit, s prekretnicama koje vode do teksta koji ih objašnjava
+- Case study za SlotBook, RoomSplit i ovaj sajt, s prekretnicama koje vode do teksta koji ih objašnjava
+- Race demo: snimak pravog SlotBook testa u kojem 20 zahtjeva traži isti termin, a prođe jedan
+- Poređenje s oglasom: regruter zalijepi oglas i dobije `git diff job-ad..emin`, gdje svaki `+` mora imati dokaz sa sajta koji provjeri server
 - `/log/[repo]`: cijela git historija SlotBooka, RoomSplita i ovog sajta kao graf, s pretragom, folderima i detaljima svakog commita
 - AI asistent koji odgovara o mom radu (Workers AI), uz rate limit, Turnstile i dnevni limit
 - Komandna paleta na `Ctrl K` i terminal na tipki lijevo od `1`
@@ -23,7 +25,7 @@ Astro 7 s React 19 islandima, TypeScript strict, Tailwind CSS v4. Sajt radi kao 
 | ------------ | ------------------------------------------------------------------------------------------------------- |
 | Stranice     | Astro, content collections sa Zod shemama, `src/i18n/ui.ts` za sve tekstove                             |
 | Interakcija  | React samo za paletu (`cmdk`); terminal, chat i graf su obični TypeScript moduli                        |
-| API          | `src/pages/api/`: `chat`, `contact`, `github`, `log`                                                    |
+| API          | `src/pages/api/`: `chat`, `match`, `contact`, `github`, `log`                                           |
 | Podaci uživo | GitHub GraphQL i REST, keš u KV-u, stara kopija kad GitHub ne odgovara                                  |
 | Zaštita      | Rate Limiting bindinzi, Turnstile, Zod validacija na svakom ulazu                                       |
 | Font         | Mona Sans, izrezan na jedan fajl od ~62 KB (`scripts/subset-font.py`); JetBrains Mono samo za git i kod |
@@ -56,8 +58,8 @@ Na početnoj se u prvom učitavanju šalje oko 19 KB JavaScripta (gzip), a budž
 
 Testovi:
 
-- 195 unit testova (Vitest): graf, i18n, prompt asistenta, GitHub i log API, kontakt
-- 154 e2e testa (Playwright) na produkcijskom buildu u workerdu, uz provjeru kontrasta, tastature i naslova na glavnim stranicama u obje teme
+- 249 unit testova (Vitest): graf, i18n, prompt asistenta, pravila poređenja s oglasom, GitHub i log API, kontakt
+- 180 e2e testova (Playwright) na produkcijskom buildu u workerdu, uz provjeru kontrasta, tastature i naslova na glavnim stranicama u obje teme
 - isti e2e testovi i u Firefoxu, Safariju (WebKit), na iPhoneu i Pixelu: `npm run test:browsers`
 - GitHub Actions na svaki PR: lint, `astro check`, Vitest, build, Playwright
 
@@ -85,6 +87,7 @@ Bez `GITHUB_TOKEN` sajt radi, samo dijelovi s GitHub podacima pokažu stanje kad
 | `npm run cv:pdf`                    | štampa `/cv/` i `/bs/cv/` u `public/cv/*.pdf`                                                      |
 | `npm run og`                        | slike za dijeljenje u `public/og/`                                                                 |
 | `npm run eval:chat`                 | pitanja za AI asistenta, rezultati u `evals/`                                                      |
+| `npm run eval:match`                | šest testnih oglasa kroz poređenje, rezultati u `evals/`                                           |
 | `npm run font`                      | ponovo reže font (treba `pip install fonttools brotli`)                                            |
 
 Deploy ide sam: Workers Builds pokrene build na svaki push na `main`. Tajne (`GITHUB_TOKEN`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`) su samo u Cloudflare dashboardu, preko `wrangler secret put`.
