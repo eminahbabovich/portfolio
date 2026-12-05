@@ -75,10 +75,13 @@ test.describe("case study", () => {
     await figure.scrollIntoViewIfNeeded();
     await figure.getByRole("button", { name: "Run it again" }).click();
     expect(await animations(figure)).toBe(0);
-    const winner = figure.locator(".race-across .race-winner");
+    // Lanes run across where there is room and down on a phone; check the one on screen.
+    const across = await figure.locator(".race-across").isVisible();
+    const drawing = figure.locator(across ? ".race-across" : ".race-down");
+    const winner = drawing.locator(".race-winner");
     await expect(winner).toBeVisible();
     await expect(winner).not.toHaveCSS("stroke-dashoffset", "1px");
-    await expect(figure.locator(".race-across .race-tick")).toHaveCount(19);
+    await expect(drawing.locator(".race-tick")).toHaveCount(19);
   });
 });
 

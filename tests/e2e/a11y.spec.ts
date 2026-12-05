@@ -63,6 +63,8 @@ for (const width of [320, 390, 1440]) {
   test(`focused elements stay clear of the sticky header at ${width}px`, async ({
     page,
   }) => {
+    // Up to 80 Shift+Tab presses on two long pages; emulated phones in WebKit are slow.
+    test.slow();
     await page.setViewportSize({ width, height: width > 800 ? 900 : 700 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const path of ["/", "/about/"]) {
