@@ -12,7 +12,7 @@ export interface SkillGroup {
  */
 export const cv = {
   /** Change this whenever the CV content changes, then run `npm run cv:pdf`. */
-  updated: new Date("2026-12-01"),
+  updated: new Date("2026-12-05"),
   files: {
     en: "/cv/emin-ahbabovic-cv-en.pdf",
     bs: "/cv/emin-ahbabovic-cv-bs.pdf",
@@ -53,6 +53,16 @@ export const cv = {
         "Spring Security s JWT-om, Flyway migracije, multi-stage Docker slika, deploy na Render, Neon i Vercel.",
       ],
     },
+    portfolio: {
+      en: [
+        "Prerendered pages and an API in one Cloudflare Worker, 12 KB of JavaScript on the home page, in English and Bosnian.",
+        "AI assistant and job ad comparison; the server drops any claim without real evidence. 245 unit and 175 e2e tests.",
+      ],
+      bs: [
+        "Unaprijed generisane stranice i API u jednom Cloudflare Workeru, 12 KB JavaScripta na početnoj, na engleskom i bosanskom.",
+        "AI asistent i poređenje s oglasom; server izbaci svaku tvrdnju bez pravog dokaza. 245 unit i 175 e2e testova.",
+      ],
+    },
   } satisfies Record<string, Record<Locale, readonly string[]>>,
   skills: [
     {
@@ -67,7 +77,14 @@ export const cv = {
     },
     {
       name: { en: "Frontend", bs: "Frontend" },
-      items: ["React", "JavaScript", "TypeScript", "CSS", "Astro"],
+      items: [
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "CSS",
+        "Tailwind CSS",
+        "Astro",
+      ],
     },
     {
       name: { en: "Data", bs: "Baze" },
