@@ -360,11 +360,11 @@ Turnstile site key (javan) i adresa primaoca stoje u `src/data/contact.ts`, ne u
 Pravilo: jedna faza = jedna git grana = jedan PR. Na početku faze prvo napišem korake, pa tek onda kodiram.
 
 ### Faza 0: priprema (~1 sat)
-- [ ] Cloudflare nalog + 2FA
-- [ ] Kupiti domenu (sekcija 10, koraci 1 do 5)
-- [ ] Javni GitHub repo `portfolio` s planom u rootu
-- [ ] Skupiti sadržaj iz sekcije 9 (CV PDF i screenshotovi su najbitniji; tekstovi mogu kasnije)
-- [ ] Node 22 ili noviji (`node -v`)
+- [x] Cloudflare nalog + 2FA
+- [x] Kupiti domenu (sekcija 10, koraci 1 do 5)
+- [x] Javni GitHub repo `portfolio` s planom u rootu
+- [x] Skupiti sadržaj iz sekcije 9 (CV PDF i screenshotovi su najbitniji; tekstovi mogu kasnije)
+- [x] Node 22 ili noviji (`node -v`)
 
 ### Faza 1: setup i prvi deploy (dan 1)
 - [x] Astro 7 + React + TypeScript strict + Tailwind v4 + `@astrojs/cloudflare`
@@ -391,7 +391,7 @@ Feedback na dizajn pišem konkretno, uz screenshot: "ime je preveliko na mobitel
 
 ### Faza 3: stranice, sadržaj, domena → MVP (dani 4 do 6)
 - [x] Content collections (projects, notes, ai) sa Zod shemama
-- [ ] `/projects` i case study SlotBook i RoomSplit (moj tekst)
+- [x] `/projects` i case study SlotBook i RoomSplit (moj tekst)
 - [x] `/about`, `/cv` s preuzimanjem EN/BS, `/404`
 - [x] Copy email + toast
 - [x] Kompletan EN/BS (svi tekstovi, prekidač, hreflang)
@@ -458,7 +458,7 @@ Stranica bilješke mora biti ugodna za čitanje: dužina reda, veličina teksta,
 - [x] Proći sajt na pravom Android i iPhone uređaju (za iPhone pitam nekog), Chrome, Firefox, Safari
 - [x] Pregled pristupačnosti (tastatura, screen reader osnove, kontrasti)
 - [x] Lighthouse ponovo, budžeti ispunjeni
-- [ ] Case study "Kako sam napravio ovaj sajt"
+- [x] Case study "Kako sam napravio ovaj sajt"
 - [x] README u repou: screenshot, Lighthouse rezultati, arhitektura, kako pokrenuti
 - [ ] Lansiranje (sekcija 13)
 - **Gotovo kad:** nema poznatih bugova, sve sa liste iz sekcije 13 je urađeno.
@@ -493,7 +493,7 @@ Regruter zalijepi oglas, AI izdvoji zahtjeve i za svaki kaže ispunjavam li ga, 
 - **Gotovo kad:** svaki `+` ima dokaz koji server provjeri, eval rezultate (`evals/match-*.md`) sam pročitam, a testovi i screenshotovi su prošli.
 
 **Za faze 9 i 10 treba od mene:**
-- [ ] Odobrenje za JSON izlaz u SlotBook concurrency testu, i da test pokrenem kod sebe
+- [x] Odobrenje za JSON izlaz u SlotBook concurrency testu, i da test pokrenem kod sebe
 - [ ] Odluka o live modu za race demo (treba demo endpoint u SlotBook backendu i hosting koji ne "spava")
 - [ ] Pregled `evals/match-*.md` i ostalih `evals/` rezultata prije merga
 
@@ -504,21 +504,21 @@ Regruter zalijepi oglas, AI izdvoji zahtjeve i za svaki kaže ispunjavam li ga, 
 Ovo ne može niko drugi napisati. Što prije, to bolje.
 
 **Obavezno do Faze 2:**
-- [ ] CV kao PDF, engleski (i bosanski ako bude BS verzija)
-- [ ] Screenshotovi SlotBooka i RoomSplita (desktop i mobitel, svijetla i tamna tema ako postoje), 2 do 4 po projektu
-- [ ] Live linkovi i GitHub linkovi za projekte
-- [ ] Jedna rečenica o sebi
-- [ ] Odluka: fotografija na sajtu da ili ne (ako da, dobra, svijetla, neutralna pozadina)
+- [x] CV kao PDF, engleski (i bosanski ako bude BS verzija)
+- [x] Screenshotovi SlotBooka i RoomSplita (desktop i mobitel, svijetla i tamna tema ako postoje), 2 do 4 po projektu
+- [x] Live linkovi i GitHub linkovi za projekte
+- [x] Jedna rečenica o sebi
+- [x] Odluka: fotografija na sajtu da ili ne (ako da, dobra, svijetla, neutralna pozadina)
 
 **Do Faze 3:**
-- [ ] Za svaki projekat: zašto sam ga pravio, moja uloga, 2 do 3 najteža problema i kako sam ih riješio, šta bih danas uradio drugačije
-- [ ] About: odakle sam, šta studiram, šta me zanima, jezici (bosanski, engleski, njemački B1), da li prikazati prosjek
-- [ ] Status: od kada sam dostupan, gdje (Zenica, Sarajevo, remote)
+- [x] Za svaki projekat: zašto sam ga pravio, moja uloga, 2 do 3 najteža problema i kako sam ih riješio, šta bih danas uradio drugačije
+- [x] About: odakle sam, šta studiram, šta me zanima, jezici (bosanski, engleski, njemački B1), da li prikazati prosjek
+- [x] Status: od kada sam dostupan, gdje (Zenica, Sarajevo, remote)
 
 **Do Faze 6 (`knowledge.md` za AI):**
-- [ ] Sve gore + tehnologije s iskrenim nivoom ("koristio u 2 projekta", "osnove")
-- [ ] Šta tražim (praksa, junior pozicija), šta me zanima (npr. AI, backend)
-- [ ] Šta AI NE smije reći (privatne stvari, broj telefona, adresa)
+- [x] Sve gore + tehnologije s iskrenim nivoom ("koristio u 2 projekta", "osnove")
+- [x] Šta tražim (praksa, junior pozicija), šta me zanima (npr. AI, backend)
+- [x] Šta AI NE smije reći (privatne stvari, broj telefona, adresa)
 
 Pravilo: u `knowledge.md` ide samo ono što mi je okej da bilo ko pročita, jer AI to može ponoviti svakome.
 
