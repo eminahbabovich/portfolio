@@ -5,7 +5,7 @@ lead: Regruter ili tech lead treba za 30 sekundi vidjeti ko sam i šta sam napra
 role: Radio sam sam, od dizajna do deploya
 started: 2026-11-29
 finished: 2026-12-05
-commitCount: 133 # main on 2026-12-05, after the launch pull request
+commitCount: 138 # main on 2026-12-05, after the launch pull request is merged
 branch: portfolio
 # Milestones from this repo: hash, diffstat and date as git shows them.
 commits:
@@ -112,7 +112,7 @@ Mona Sans s Fontsourcea je dolazio kao dva fajla, ukupno 131 KB. Python skripta 
 
 ## Kako je testiran
 
-245 unit testova i 175 end-to-end testova se pokreće na svaki pull request, a end-to-end testovi idu na produkcijski build u workerdu. Jedna komanda pokreće iste end-to-end testove u Firefoxu, WebKitu, na iPhoneu i na Pixelu.
+249 unit testova i 180 end-to-end testova se pokreće na svaki pull request, a end-to-end testovi idu na produkcijski build u workerdu. Jedna komanda pokreće iste end-to-end testove u Firefoxu, WebKitu, na iPhoneu i na Pixelu.
 
 ## Šta bih danas uradio drugačije
 

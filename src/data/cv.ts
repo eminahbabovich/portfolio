@@ -56,11 +56,11 @@ export const cv = {
     portfolio: {
       en: [
         "Prerendered pages and an API in one Cloudflare Worker, 12 KB of JavaScript on the home page, in English and Bosnian.",
-        "AI assistant and job ad comparison; the server drops any claim without real evidence. 245 unit and 175 e2e tests.",
+        "AI assistant and job ad comparison; the server drops any claim without real evidence. 249 unit and 180 e2e tests.",
       ],
       bs: [
         "Unaprijed generisane stranice i API u jednom Cloudflare Workeru, 12 KB JavaScripta na početnoj, na engleskom i bosanskom.",
-        "AI asistent i poređenje s oglasom; server izbaci svaku tvrdnju bez pravog dokaza. 245 unit i 175 e2e testova.",
+        "AI asistent i poređenje s oglasom; server izbaci svaku tvrdnju bez pravog dokaza. 249 unit i 180 e2e testova.",
       ],
     },
   } satisfies Record<string, Record<Locale, readonly string[]>>,

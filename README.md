@@ -54,7 +54,7 @@ Lighthouse za mobitel na živom sajtu, 3. decembra 2026. Za početnu je ovo medi
 | `/projects/roomsplit/` | 100         | 100           | 100            | 100 | 1,3 do 1,5 s | 0             |
 | `/log/portfolio/`      | 98 do 100   | 100           | 100            | 100 | 1,1 do 1,2 s | 0,002 do 0,04 |
 
-Na početnoj se u prvom učitavanju šalje oko 19 KB JavaScripta (gzip), a budžet je 80 KB. Paleta, terminal i chat se učitavaju tek kad ih otvoriš.
+Na početnoj se u prvom učitavanju šalje oko 12 KB JavaScripta (gzip, mjereno 5. decembra 2026.), a budžet je 80 KB. Paleta, terminal i chat se učitavaju tek kad ih otvoriš.
 
 Testovi:
 

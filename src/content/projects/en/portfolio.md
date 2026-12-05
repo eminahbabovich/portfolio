@@ -5,7 +5,7 @@ lead: A recruiter or tech lead should be able to see who I am and what I built i
 role: Sole developer, design to deployment
 started: 2026-11-29
 finished: 2026-12-05
-commitCount: 133 # main on 2026-12-05, after the launch pull request
+commitCount: 138 # main on 2026-12-05, after the launch pull request is merged
 branch: portfolio
 # Milestones from this repo: hash, diffstat and date as git shows them.
 commits:
@@ -108,7 +108,7 @@ Mona Sans from Fontsource came as two files, 131 KB together. A Python script (`
 
 ## How it is tested
 
-245 unit tests and 175 end-to-end tests run on every pull request, the end-to-end ones against the production build in workerd. One command runs the same end-to-end tests in Firefox, WebKit, on an iPhone and on a Pixel.
+249 unit tests and 180 end-to-end tests run on every pull request, the end-to-end ones against the production build in workerd. One command runs the same end-to-end tests in Firefox, WebKit, on an iPhone and on a Pixel.
 
 ## What I would do differently today
 
