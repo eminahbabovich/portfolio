@@ -108,6 +108,9 @@ test("the graph draws main, both branches and the initial commit next to the row
   page,
 }) => {
   await mockGithub(page);
+  // Fully drawn at once: without scroll-driven animations (Firefox) the nodes below
+  // the fold only appear when scrolled to.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const svg = page.locator("[data-graph-svg]");
   await expect(svg).toHaveAttribute("aria-hidden", "true");
@@ -150,7 +153,7 @@ test("the header stays on top and switches the theme", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const header = page.locator("header");
-  await page.mouse.wheel(0, 1200);
+  await page.evaluate(() => window.scrollTo(0, 1200));
   await expect
     .poll(() => header.evaluate((el) => el.getBoundingClientRect().top))
     .toBe(0);

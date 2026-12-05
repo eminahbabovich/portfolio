@@ -21,6 +21,9 @@ export function initChatTrigger(): void {
     );
     if (!trigger) return;
     event.preventDefault();
+    // Safari does not focus a clicked link or button, so the dialog would hand focus
+    // back to the page instead of the trigger when it closes.
+    trigger.focus({ preventScroll: true });
     open(trigger.dataset.question);
   });
 
