@@ -5,7 +5,7 @@ lead: Regruter ili tech lead treba za 30 sekundi vidjeti ko sam i šta sam napra
 role: Radio sam sam, od dizajna do deploya
 started: 2026-11-29
 finished: 2026-12-05
-commitCount: 139 # main on 2026-12-05, after the launch pull request is merged
+commitCount: 142 # main on 2026-12-05, after the new CV is merged
 branch: portfolio
 # Milestones from this repo: hash, diffstat and date as git shows them.
 commits:
