@@ -167,7 +167,7 @@ Neon sjaj, gradijent mrlje, sjenke, glassmorphism, "matrix" kišu, animaciju kuc
 ## 5. Funkcije: šta tačno radi svaka
 
 ### 5.1 CV
-- `public/cv/emin-ahbabovic-cv-en.pdf` i `-bs.pdf`. Ove fajlove mijenjam samo ja, ručno.
+- `public/cv/emin-ahbabovic-cv.pdf`, jedan PDF na engleskom za obje verzije sajta. Taj fajl pravim i mijenjam ja, a `/cv/` stranicu (`src/data/cv.ts`) usklađujem s njim.
 - `/cv` prikazuje sliku prve strane (generiše se jednom, ne učitava se cijeli PDF viewer), veličinu fajla i datum ažuriranja, plus dugmad Download / Open.
 - Opcionalno: `/api/cv/en` broji preuzimanja u KV pa preusmjeri na PDF. Tako vidim koliko ljudi je stvarno skinulo CV.
 

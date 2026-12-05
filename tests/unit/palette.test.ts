@@ -79,7 +79,7 @@ describe("buildPaletteData", () => {
   it("downloads the CV in the page's language", () => {
     expect(find(bs, "download-cv").run).toEqual({
       type: "download",
-      href: "/cv/emin-ahbabovic-cv-bs.pdf",
+      href: "/cv/emin-ahbabovic-cv.pdf",
     });
   });
 

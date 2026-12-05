@@ -17,7 +17,6 @@
     "test:e2e": "playwright test --project=e2e",
     "test:browsers": "playwright test --project=firefox --project=webkit --project=iphone --project=pixel",
     "shots": "playwright test --project=shots",
-    "cv:pdf": "playwright test --project=cv",
     "og": "playwright test --project=og",
     "font": "python scripts/subset-font.py",
     "eval:chat": "node scripts/eval-chat.mjs",

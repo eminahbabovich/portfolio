@@ -1,18 +1,15 @@
 ---
 import { t, type Locale } from "../../i18n/ui";
-import { formatDateRange } from "../../i18n/utils";
 import { profile } from "../../data/profile";
 import { links } from "../../data/links";
 import { about } from "../../data/about";
-import { cv } from "../../data/cv";
-import { getProjects } from "../../lib/projects";
+import { cv, type CvEntry } from "../../data/cv";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const projects = await getProjects(locale);
 const site = Astro.site ? Astro.site.host : "";
 
 // Printed links show the address itself, so they still work on paper.
@@ -31,9 +28,16 @@ const contacts = [
   ...(site ? [{ label: site, href: `https://${site}` }] : []),
 ];
 
-function host(url: string): string {
-  return url.replace(/^https:\/\//, "").replace(/\/$/, "");
-}
+const sections: { id: string; title: string; entries: readonly CvEntry[] }[] = [
+  { id: "cv-projects", title: t(locale, "cv.projects"), entries: cv.projects },
+  {
+    id: "cv-education",
+    title: t(locale, "about.education"),
+    entries: cv.education,
+  },
+];
+const word = (item: string | { en: string; bs: string }) =>
+  typeof item === "string" ? item : item[locale];
 ---
 
 <article class="cv-document" aria-labelledby="cv-name">
@@ -62,48 +66,44 @@ function host(url: string): string {
     <p>{cv.summary[locale]}</p>
   </section>
 
-  <section class="cv-section" aria-labelledby="cv-projects">
-    <h2 id="cv-projects">{t(locale, "cv.projects")}</h2>
-    {projects.map((project) => (
-      <div class="cv-item">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3>{project.data.title}</h3>
-          <p class="text-13 text-muted">
-            {formatDateRange(
-              locale,
-              project.data.started,
-              project.data.finished,
-            )}
-          </p>
+  {sections.map((section) => (
+    <section class="cv-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
+      {section.entries.map((entry) => (
+        <div class="cv-item">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3>
+              {word(entry.title)}
+              {entry.kind && (
+                <span class="font-normal text-muted">
+                  {" · "}
+                  {entry.kind[locale]}
+                </span>
+              )}
+              {entry.link && (
+                <span class="font-normal">
+                  {" · "}
+                  <a href={`https://${entry.link}`}>{entry.link}</a>
+                </span>
+              )}
+            </h3>
+            <p class="text-13 text-muted">{entry.period[locale]}</p>
+          </div>
+          {entry.context && <p class="text-15">{entry.context[locale]}</p>}
+          {entry.bullets.length > 0 && (
+            <ul class="cv-bullets">
+              {entry.bullets.map((line) => (
+                <li>{line[locale]}</li>
+              ))}
+            </ul>
+          )}
+          {entry.stack && (
+            <p class="mt-1 text-13 text-muted">{entry.stack.join(" · ")}</p>
+          )}
         </div>
-        <p class="text-15 text-muted">
-          {project.data.stack.join(" · ")}
-          {" · "}
-          <a href={project.data.live}>{host(project.data.live)}</a>
-          {" · "}
-          <a href={project.data.repo}>{host(project.data.repo)}</a>
-        </p>
-        <ul class="cv-bullets">
-          {(
-            cv.highlights[project.slug as keyof typeof cv.highlights]?.[
-              locale
-            ] ?? []
-          ).map((line) => (
-            <li>{line}</li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </section>
-
-  <section class="cv-section" aria-labelledby="cv-education">
-    <h2 id="cv-education">{t(locale, "about.education")}</h2>
-    <div class="cv-item">
-      <h3>{about.education.programme[locale]}</h3>
-      <p class="text-15">{about.education.school[locale]}</p>
-      <p class="text-13 text-muted">{about.education.year[locale]}</p>
-    </div>
-  </section>
+      ))}
+    </section>
+  ))}
 
   <section class="cv-section" aria-labelledby="cv-skills">
     <h2 id="cv-skills">{t(locale, "cv.skills")}</h2>
@@ -111,7 +111,7 @@ function host(url: string): string {
       {cv.skills.map((group) => (
         <>
           <dt class="font-semibold">{group.name[locale]}</dt>
-          <dd class="mb-1 sm:mb-0">{group.items.join(", ")}</dd>
+          <dd class="mb-1 sm:mb-0">{group.items.map(word).join(", ")}</dd>
         </>
       ))}
     </dl>

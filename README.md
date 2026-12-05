@@ -14,7 +14,7 @@ Uživo: [eminahbabovic.com](https://eminahbabovic.com) (engleski) i [eminahbabov
 - `/log/[repo]`: cijela git historija SlotBooka, RoomSplita i ovog sajta kao graf, s pretragom, folderima i detaljima svakog commita
 - AI asistent koji odgovara o mom radu (Workers AI), uz rate limit, Turnstile i dnevni limit
 - Komandna paleta na `Ctrl K` i terminal na tipki lijevo od `1`
-- Kontakt forma (Turnstile, honeypot, rate limit, Resend) i CV kao PDF na oba jezika
+- Kontakt forma (Turnstile, honeypot, rate limit, Resend) i CV kao PDF
 - Bilješke s RSS feedom
 
 ## Stack
@@ -84,7 +84,6 @@ Bez `GITHUB_TOKEN` sajt radi, samo dijelovi s GitHub podacima pokažu stanje kad
 | `npm run test:e2e`                  | Playwright u Chromiumu                                                                             |
 | `npm run test:browsers`             | Playwright u Firefoxu, WebKitu, na iPhoneu i Pixelu (prvo `npx playwright install firefox webkit`) |
 | `npm run shots`                     | screenshotovi stranica u `shots/` (1440 i 390, obje teme)                                          |
-| `npm run cv:pdf`                    | štampa `/cv/` i `/bs/cv/` u `public/cv/*.pdf`                                                      |
 | `npm run og`                        | slike za dijeljenje u `public/og/`                                                                 |
 | `npm run eval:chat`                 | pitanja za AI asistenta, rezultati u `evals/`                                                      |
 | `npm run eval:match`                | šest testnih oglasa kroz poređenje, rezultati u `evals/`                                           |

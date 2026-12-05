@@ -105,7 +105,7 @@ describe("runCommand", () => {
   it("downloads the CV in the page's language", () => {
     expect(runCommand("cv", bs).effect).toEqual({
       type: "download",
-      href: "/cv/emin-ahbabovic-cv-bs.pdf",
+      href: "/cv/emin-ahbabovic-cv.pdf",
     });
   });
 

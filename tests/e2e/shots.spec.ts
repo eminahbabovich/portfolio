@@ -9,6 +9,7 @@ const pages = [
   { name: "portfolio", path: "/projects/portfolio/" },
   { name: "about", path: "/about/" },
   { name: "cv", path: "/bs/cv/" },
+  { name: "cv-en", path: "/cv/" },
   { name: "404", path: "/missing/" },
 ] as const;
 const viewports = [

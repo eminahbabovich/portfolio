@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: "e2e",
-      testIgnore: ["shots.spec.ts", "cv-pdf.spec.ts", "og.spec.ts"],
+      testIgnore: ["shots.spec.ts", "og.spec.ts"],
       use: { ...devices["Desktop Chrome"] },
     },
     // The same tests in the other engines and on phones, run with `npm run test:browsers`
@@ -30,7 +30,7 @@ export default defineConfig({
       ] as const
     ).map(([name, device]) => ({
       name,
-      testIgnore: ["shots.spec.ts", "cv-pdf.spec.ts", "og.spec.ts"],
+      testIgnore: ["shots.spec.ts", "og.spec.ts"],
       use: { ...device },
     })),
     {
@@ -43,12 +43,6 @@ export default defineConfig({
       // Photographs the share images into public/og/, run with `npm run og`.
       name: "og",
       testMatch: "og.spec.ts",
-      use: { ...devices["Desktop Chrome"] },
-    },
-    {
-      // Prints /cv/ and /bs/cv/ to public/cv/, run with `npm run cv:pdf`.
-      name: "cv",
-      testMatch: "cv-pdf.spec.ts",
       use: { ...devices["Desktop Chrome"] },
     },
   ],

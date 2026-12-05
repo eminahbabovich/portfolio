@@ -45,7 +45,7 @@ const strings: MatchStrings = {
   emailSubject: t(locale, "match.emailSubject"),
   emailAddress: profile.email,
   cv: t(locale, "action.downloadCv"),
-  cvHref: cv.files[locale],
+  cvHref: cv.file,
   errors: {
     too_short: fill("match.error.too_short", "min", MIN_AD_CHARS),
     too_long: fill("match.error.too_long", "max", MAX_AD_CHARS),

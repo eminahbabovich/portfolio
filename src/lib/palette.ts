@@ -162,7 +162,7 @@ export function buildPaletteData({
         items: [
           item("download-cv", "action.downloadCv", {
             type: "download",
-            href: cv.files[locale],
+            href: cv.file,
           }),
           item("copy-email", "action.copyEmail", {
             type: "copy-email",

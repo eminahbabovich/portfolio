@@ -93,7 +93,6 @@ const en = {
 
   "clock.title": "Local time",
   "cv.title": "CV",
-  "cv.otherLanguage": "Bosnian version",
 
   "ask.title": "Ask about my work",
   "ask.hint": "An AI assistant answers from what I wrote about my projects.",
@@ -395,7 +394,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notFound.fatal": "fatal: stranica nije pronađena",
     "about.contact": "Javi mi se",
 
-    "cv.download": "Preuzmi PDF",
+    "cv.download": "Preuzmi PDF (na engleskom)",
     "cv.updated": "Ažurirano",
     "cv.summary": "Profil",
     "cv.projects": "Projekti",
@@ -434,7 +433,6 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
 
     "clock.title": "Lokalno vrijeme",
     "cv.title": "CV",
-    "cv.otherLanguage": "Verzija na engleskom",
 
     "ask.title": "Pitaj o mom radu",
     "ask.hint":
