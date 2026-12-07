@@ -55,6 +55,8 @@ const headLine = (page: Page) => page.locator('[data-commit="head"]');
 
 test("the hero shows the latest public commit as HEAD", async ({ page }) => {
   await mockGithub(page);
+  // "… ago" only while the fixture's commits are days old: set the clock to when it was taken.
+  await page.clock.setFixedTime(githubResult.snapshot.fetchedAt);
   await page.goto("/");
   const latest = githubResult.snapshot.latest;
   if (!latest) throw new Error("fixture has no latest commit");

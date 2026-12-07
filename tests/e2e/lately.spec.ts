@@ -56,6 +56,8 @@ test("the calendar is drawn in the text colour, not green", async ({
 
 test("speaks Bosnian on the Bosnian page", async ({ page }) => {
   await mockGithub(page);
+  // "… ago" only while the fixture's commits are days old: set the clock to when it was taken.
+  await page.clock.setFixedTime(githubResult.snapshot.fetchedAt);
   await page.goto("/bs/");
   const section = lately(page);
   await section.scrollIntoViewIfNeeded();
