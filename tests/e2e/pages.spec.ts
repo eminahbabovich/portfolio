@@ -58,6 +58,25 @@ test("an unknown path returns the 404 page with the requested path", async ({
   await expect(
     page.getByRole("link", { name: "Idi na početnu" }),
   ).toHaveAttribute("href", "/bs/");
+  // Nothing on the site is close to this path, so there is no guess.
+  await expect(page.getByText("The most similar")).toBeHidden();
+});
+
+test("a mistyped path names the most similar page", async ({ page }) => {
+  await page.goto("/projetcs/slotbok");
+  await expect(page.getByText("The most similar pages are")).toBeVisible();
+  // The whole path with two typos beats a page that only shares the last segment.
+  await expect(page.locator("[data-similar-list] a").first()).toHaveAttribute(
+    "href",
+    "/projects/slotbook/",
+  );
+});
+
+test("a mistyped Bosnian path is answered in Bosnian", async ({ page }) => {
+  await page.goto("/bs/projekti/");
+  await expect(page.getByText("fatal: stranica nije pronađena")).toBeVisible();
+  await expect(page.getByText("Najsličnija stranica je")).toBeVisible();
+  await expect(page.getByRole("link", { name: "/bs/projects/" })).toBeVisible();
 });
 
 test("copy email puts the address on the clipboard and says so", async ({

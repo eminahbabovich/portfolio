@@ -63,6 +63,8 @@ const en = {
   "notFound.title": "Page not found",
   "notFound.lead": "The address may have a typo, or the page has moved.",
   "notFound.home": "Go to the home page",
+  "notFound.similarOne": "The most similar page is",
+  "notFound.similarMany": "The most similar pages are",
 
   "projects.title": "Projects",
   "projects.lead": "What I built, how it works and what was hard about it.",
@@ -404,6 +406,8 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "notFound.lead":
       "Možda je adresa pogrešno upisana ili je stranica premještena.",
     "notFound.home": "Idi na početnu",
+    "notFound.similarOne": "Najsličnija stranica je",
+    "notFound.similarMany": "Najsličnije stranice su",
 
     "projects.title": "Projekti",
     "projects.lead": "Šta sam napravio, kako radi i šta je bilo najteže.",
