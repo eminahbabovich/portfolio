@@ -2,7 +2,8 @@
 // One 404 page for both languages: the asset server serves it for every missing path.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { t, type Locale } from "../i18n/ui";
-import { localizePath } from "../i18n/utils";
+import { localizePath, switchLocalePath } from "../i18n/utils";
+import { sitemapPages } from "../lib/pages";
 
 const sides: Locale[] = ["en", "bs"];
 const destinations = [
@@ -11,6 +12,34 @@ const destinations = [
   { key: "nav.about", path: "/about" },
   { key: "nav.cv", path: "/cv" },
 ] as const;
+
+// Every real path in each locale, for the "most similar page" guess under the error.
+const pages = await sitemapPages();
+const paths = Object.fromEntries(
+  sides.map((locale) => [
+    locale,
+    pages
+      .filter((page) => !page.locale || page.locale === locale)
+      .map((page) =>
+        page.locale
+          ? switchLocalePath(page.path, locale)
+          : localizePath(locale, page.path),
+      ),
+  ]),
+);
+const similar = {
+  paths,
+  strings: Object.fromEntries(
+    sides.map((locale) => [
+      locale,
+      {
+        fatal: t(locale, "notFound.fatal"),
+        one: t(locale, "notFound.similarOne"),
+        many: t(locale, "notFound.similarMany"),
+      },
+    ]),
+  ),
+};
 ---
 
 <BaseLayout
@@ -23,9 +52,17 @@ const destinations = [
     <p class="font-mono text-15 text-muted">
       <span aria-hidden="true">$ </span>git checkout <span data-path>/</span>
     </p>
-    <p class="mt-2 font-mono text-22 break-words text-text">
+    <p data-fatal class="mt-2 font-mono text-22 break-words text-text">
       {t("en", "notFound.fatal")}
     </p>
+    <div
+      data-similar={JSON.stringify(similar)}
+      hidden
+      class="mt-6 font-mono text-15"
+    >
+      <p data-similar-title class="text-muted"></p>
+      <ul data-similar-list class="mt-2 space-y-1 pl-8"></ul>
+    </div>
 
     <div class="mt-16 grid max-w-content gap-12 md:grid-cols-2">
       {sides.map((locale, index) => (
@@ -57,8 +94,51 @@ const destinations = [
 </BaseLayout>
 
 <script>
+  import { similarPaths } from "../lib/suggest";
+
+  interface Strings {
+    fatal: string;
+    one: string;
+    many: string;
+  }
+  interface Similar {
+    paths: Record<string, string[]>;
+    strings: Record<string, Strings>;
+  }
+
+  const requested = decodeURIComponent(location.pathname);
+
   // Show the path that was actually requested.
   for (const el of document.querySelectorAll("[data-path]")) {
-    el.textContent = decodeURIComponent(location.pathname);
+    el.textContent = requested;
+  }
+
+  // Like git after a mistyped command: name the closest real pages, if any are close.
+  const box = document.querySelector<HTMLElement>("[data-similar]");
+  if (box?.dataset.similar) {
+    const { paths, strings } = JSON.parse(box.dataset.similar) as Similar;
+    const locale = /^\/bs(\/|$)/i.test(requested) ? "bs" : "en";
+    const found = similarPaths(requested, paths[locale] ?? []);
+    const text = strings[locale];
+    if (text) {
+      const fatal = document.querySelector("[data-fatal]");
+      if (fatal) fatal.textContent = text.fatal;
+    }
+    if (found.length > 0 && text) {
+      const title = box.querySelector("[data-similar-title]");
+      const list = box.querySelector("[data-similar-list]");
+      if (title) title.textContent = found.length === 1 ? text.one : text.many;
+      for (const path of found) {
+        const link = document.createElement("a");
+        link.href = path;
+        link.textContent = path;
+        link.className =
+          "text-text underline decoration-line-strong underline-offset-4 hover:decoration-text";
+        const item = document.createElement("li");
+        item.appendChild(link);
+        list?.appendChild(item);
+      }
+      box.hidden = false;
+    }
   }
 </script>
