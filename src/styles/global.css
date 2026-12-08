@@ -27,6 +27,8 @@
     /* Keeps focused elements and anchor targets out from under the sticky header
        (WCAG 2.4.11). The header wraps to up to three rows on narrow phones. */
     scroll-padding-top: 8rem;
+    /* Scrollbar in the theme's own line colours instead of the OS grey. */
+    scrollbar-color: var(--color-line-strong) var(--color-bg);
   }
 
   @media (width >= 40rem) {
@@ -53,6 +55,16 @@
     font-variation-settings: "wdth" 112;
     line-height: 1.1;
     text-wrap: balance;
+  }
+
+  /* No single word left alone on the last line of a paragraph. */
+  :where(p, li, figcaption, blockquote) {
+    text-wrap: pretty;
+  }
+
+  :where(input, textarea, select) {
+    caret-color: var(--color-text);
+    accent-color: var(--color-text);
   }
 
   :focus-visible {
@@ -117,7 +129,9 @@
     color: var(--color-text);
     text-decoration: underline;
     text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease-out;
   }
 
   .prose a:hover {
@@ -178,6 +192,7 @@
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     overflow-x: auto;
+    scrollbar-width: thin;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-frame);
     padding: 1rem 1.25rem;
