@@ -103,7 +103,8 @@ const en = {
   "ask.q3": "What languages does he speak?",
 
   "github.title": "GitHub",
-  "github.lead": "Code for SlotBook, RoomSplit and this site.",
+  "github.lead":
+    "Work from the last six months, in public and private repositories.",
   "github.summary": "Contributions in the last six months: {count}",
   "github.latest": "Latest commit",
   "github.unavailable":
@@ -446,7 +447,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     "ask.q3": "Koje jezike govori?",
 
     "github.title": "GitHub",
-    "github.lead": "Kod za SlotBook, RoomSplit i ovaj sajt.",
+    "github.lead": "Rad iz zadnjih šest mjeseci, u javnim i privatnim repoima.",
     "github.summary": "Doprinosi u zadnjih šest mjeseci: {count}",
     "github.latest": "Zadnji commit",
     "github.unavailable":
