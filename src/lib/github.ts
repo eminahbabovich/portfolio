@@ -50,6 +50,9 @@ export interface SnapshotStore {
   put(key: string, value: string): Promise<void>;
 }
 
+// The calendar is the public one: commits to private repositories count only when the
+// profile setting "Include private contributions on my profile" is on (counts only, no
+// repository names). The commit list asks for public repositories only either way.
 const QUERY = `query ($login: String!) {
   user(login: $login) {
     contributionsCollection {
