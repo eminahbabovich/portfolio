@@ -548,6 +548,7 @@ HTTPS certifikat Cloudflare postavlja automatski. U SSL/TLS podešavanjima treba
 9. Turnstile → Add widget → domena `eminahbabovic.com` (i `localhost` za razvoj; Turnstile ima i zvanične test ključeve u dokumentaciji). Site key ide u `src/data/contact.ts`, secret u `TURNSTILE_SECRET_KEY` (dashboard ili `wrangler secret put`).
 10. Resend: nalog, dodati domenu, Resend da DNS zapise (DKIM, SPF i MX na poddomeni `send.`, pa se ne sudara s Email Routingom), dodati ih u Cloudflare DNS, sačekati verifikaciju, napraviti API ključ samo za slanje → `wrangler secret put RESEND_API_KEY`.
 11. GitHub → Settings → Developer settings → Fine-grained token, bez dodatnih dozvola (samo javni podaci) → `wrangler secret put GITHUB_TOKEN`.
+12. GitHub → Settings → Public profile → Contributions & activity → uključiti "Include private contributions on my profile". Bez toga kalendar na sajtu (i javni profil) ne broji commitove u privatnim repoima. Desilo se 9–12. 12. 2026: sav rad je išao u privatni `kotlina`, kartica je pokazala prazne dane, a ja sam ih na svom profilu vidio jer vlasnik uvijek vidi i privatne doprinose. Uključeno se prikazuje samo broj po danu, bez imena repoa i poruka.
 
 Kartični podaci, lozinke i tokeni nikad ne idu u repo ni u poruke. Unosim ih samo u dashboard ili preko `wrangler secret put`.
 
